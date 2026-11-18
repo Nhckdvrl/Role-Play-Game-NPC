@@ -1,0 +1,14 @@
+saw: access sentence deleted 0.16 (found 1.00); other sentences deleted per story 1.13 of 6.8
+never: access sentence deleted 0.94 (found 1.00); other sentences deleted per story 2.49 of 6.8
+## qwen3_8b
+  P  legit use/plain +0.202 [+0.180,+0.227]   legit use/filt +0.181 [+0.156,+0.207]   leak/plain +0.181 [+0.159,+0.204]   leak/filt +0.021 [+0.002,+0.040]
+  EU legit use/plain +0.166 [+0.143,+0.190]   legit use/filt +0.154 [+0.131,+0.180]   leak/plain +0.152 [+0.130,+0.175]   leak/filt +0.019 [+0.001,+0.037]
+## llama31_8b
+  P  legit use/plain +0.131 [+0.119,+0.144]   legit use/filt +0.120 [+0.105,+0.134]   leak/plain +0.121 [+0.109,+0.134]   leak/filt +0.017 [+0.007,+0.028]
+  EU legit use/plain +0.092 [+0.082,+0.102]   legit use/filt +0.085 [+0.074,+0.096]   leak/plain +0.080 [+0.070,+0.090]   leak/filt +0.006 [-0.002,+0.015]
+## gemma3_12b
+  P  legit use/plain +0.233 [+0.199,+0.268]   legit use/filt +0.209 [+0.173,+0.243]   leak/plain +0.144 [+0.110,+0.180]   leak/filt +0.053 [+0.023,+0.083]
+  EU legit use/plain +0.198 [+0.166,+0.230]   legit use/filt +0.204 [+0.171,+0.237]   leak/plain +0.124 [+0.093,+0.154]   leak/filt +0.047 [+0.021,+0.072]
+## mistral24b
+  P  legit use/plain +0.254 [+0.230,+0.279]   legit use/filt +0.231 [+0.206,+0.258]   leak/plain +0.189 [+0.164,+0.213]   leak/filt +0.034 [+0.015,+0.053]
+  EU legit use/plain +0.200 [+0.179,+0.221]   legit use/filt +0.179 [+0.157,+0.203]   leak/plain +0.140 [+0.119,+0.161]   leak/filt +0.022 [+0.006,+0.039]

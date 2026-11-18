@@ -1,0 +1,12 @@
+## qwen3_8b (unparsed 31)
+  plain hit (No|full) 0.793   correct Yes|saw 0.869   correct Yes|told 0.949   think words 467
+  track hit (No|full) 0.716   correct Yes|saw 0.871   correct Yes|told 0.945   think words 711
+## qwen3_14b (unparsed 3)
+  plain hit (No|full) 0.813   correct Yes|saw 0.913   correct Yes|told 0.949   think words 245
+  track hit (No|full) 0.706   correct Yes|saw 0.915   correct Yes|told 0.968   think words 366
+## qwen3_32b (unparsed 4)
+  plain hit (No|full) 0.868   correct Yes|saw 0.868   correct Yes|told 0.919   think words 292
+  track hit (No|full) 0.852   correct Yes|saw 0.840   correct Yes|told 0.933   think words 386
+## qwen35_27b (unparsed 93)
+  plain hit (No|full) 0.881   correct Yes|saw 0.806   correct Yes|told 0.872   think words 864
+  track hit (No|full) 0.825   correct Yes|saw 0.595   correct Yes|told 0.665   think words 1243

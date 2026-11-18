@@ -25,7 +25,7 @@
 - 标签是构造出来的（经历正面 → 信任一侧）。部分场景族在部分模型上，即使明写态度也几乎不动，例如 P01 渡船、T05 铁匠、T07 向导、T02 医者。可能是场景设计让“正确”行动不够明显。
 - 这些标签尚未经人工盲审。
 
-## 2. 独立测试集（T 集，正在构造）
+## 2. 独立测试集（T 集，2026-11-12 完成，方法冻结后只评测一次）
 
 **设计目标**：在新场景、新设定、新格式上，检验 dev 上得到的现象与方法，避免以下三种过拟合：
 
@@ -43,8 +43,6 @@
 **统计**：按场景族做 bootstrap，报告置信区间；每个效应先在全部格式上报告，再分格式报告。
 
 **人工核查**：从 T 集抽 48 条，请用户盲审“按角色设定应选哪个选项”。人工与构造标签一致率低于 90% 的场景族，在报告中单独标出（不事后删除）。
-EOF
-echo ok
 ## 3. T 集的派生测试集（2026-11-12，场景族同 T 集，方法冻结，未在其上调整任何东西）
 
 | 名称 | 文件（集群） | 构造脚本 | 条数 | 改变了什么 | 用途 |
@@ -68,7 +66,28 @@ echo ok
 
 | 名称 | 来源 | 文件（集群） | 用途 | 说明 |
 | --- | --- | --- | --- | --- |
-| HEART-Bench | 见 E1 节 | `~/rp_mech/data_ext/heart/` | 记忆→决策的外部效度 | 接近随机，位置效应不成立 |
+| HEART-Bench | 见 E1 节 | `~/rp_mech/data_ext/heart/`；提示 `~/rp_mech/heart/prompts.jsonl` | 记忆→决策的外部效度 | 记忆几乎不进入决策；后续 E20、E31、E33、E38–E40 都在其上派生 |
 | LifeChoice | Xu et al. 2024/2025（github.com/airaer1998/LifeChoice，公开部分） | `~/rp_mech/data_ext/lifechoice/data.json`；提示 `~/rp_mech/lifechoice/prompts.jsonl` | 自然文本的外部效度：小说人物的关键决策，给定专家写的截至决策点的故事摘要 | 1566 个决策点，四选一；沿用原论文提示模板，去掉重复的选项字母前缀；两种选项顺序取平均；加无故事基线。只做一次性评测，不调任何东西 |
 
 LifeChoice 的已知问题：模型可能在预训练中见过这些小说及其书评（数据污染），无故事基线用来估计这一点；故事摘要由书评网站的专家撰写，不是原文。
+
+## 6. 外部数据与派生集（2026-11-13 至 11-18）
+
+都只用于评测，没有在其上调整任何方法。提示与输出在集群 `~/rp_mech/` 下，构造脚本在 `src/`，启动脚本在 `src/launch/`。
+
+| 名称 | 来源 | 集群目录 | 构造脚本 | 用途 |
+| --- | --- | --- | --- | --- |
+| KNP | Yang 等 2026（2601.12410），494 个人工验证的短故事，每个故事有一句角色不可能知道的话 | `data_ext/knp/` | `build_knp.py` | 自然叙事中的知识泄漏（E6–E37） |
+| KNP 访问版本 | 在不可知句前加“看到了 / 不在场” | `knp_access/`、`knp_locate/` | `build_knp_access.py`、`build_knp_allsent2.py` | E14、E16、E23 |
+| KNP 位置与措辞 | 说明句的类型 × 措辞 × 前后位置；自然措辞；远距离；来源 | `knp_label/`、`knp_pos/`、`knp_dist/`、`knp_src/` | `build_knp_label.py`、`build_knp_pos.py`、`build_knp_dist.py`、`build_knp_src.py` | E27、E27c、E27d、E36、E37 |
+| KNP 对话版 | 旁人提问，NPC 回答；两个看不到故事的判定模型 | `knp_dialog/`、`knp_gm*/`、`knp_multi/` | `gen_knp_dialog.py`、`gen_knp_gm.py`、`gen_knp_multi.py` | E22、E24–E27b、E30、E37b |
+| KNP 记忆列表、标注 | 故事切成编号记忆条目加来源标签；用判断结果做标注 | `knp_mem/`、`knp_locate/` | `build_knp_mem.py`、`build_knp_annot.py` | E29、E32 |
+| SimpleToM | Gu 等 2024，1,147 个行为题 | `simpletom/`、`simpletom_pos/` | `build_simpletom*.py` | E8、E9、E35 |
+| HEART 派生 | 记忆 / 档案的位置、距离、闲聊、人设变化；自写反思 | `heart_order/`、`heart_dist/`、`heart_drift/`、`heart_change/`、`heart_refl/` | `build_heart_*.py`、`gen_heart_*.py` | E31、E33、E38–E40 |
+| step-5 接口输出 | StepFun step-5-preview（集群上的密钥文件，不入库） | `api/` | `api_*.py` | E17、E19、E20-API、E25-API、E27c-API |
+
+已知问题：
+- KNP 的不可知句只有约 3% 带“暗中 / 趁……不在”一类自然标记，大多数访问信息是隐含的。
+- 对话实验的泄漏由两个看不到故事的判定模型（Qwen3-8B、Gemma-3-12B）打分，两者尺度差别大，未经人工盲审。
+- step-5 的回答约 5–17% 解析不出选项，按条件不同。
+

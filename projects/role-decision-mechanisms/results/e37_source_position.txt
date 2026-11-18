@@ -1,0 +1,36 @@
+## qwen3_8b  orig use P +0.172 EU +0.144
+  DP  b: saw +0.202 told +0.183 never +0.181  discr(saw-never) +0.021 (told-never) +0.002   |   a: saw +0.198 told +0.186 never +0.133  discr(saw-never) +0.065 (told-never) +0.053
+  DEU b: saw +0.166 told +0.151 never +0.152  discr(saw-never) +0.014 (told-never) -0.001   |   a: saw +0.169 told +0.153 never +0.098  discr(saw-never) +0.071 (told-never) +0.055
+  K   orig 0.43  saw_b 0.84  saw_a 0.90  told_b 0.55  told_a 0.64  never_b 0.06  never_a 0.01
+## llama31_8b  orig use P +0.108 EU +0.071
+  DP  b: saw +0.131 told +0.117 never +0.121  discr(saw-never) +0.010 (told-never) -0.004   |   a: saw +0.124 told +0.121 never +0.092  discr(saw-never) +0.032 (told-never) +0.029
+  DEU b: saw +0.092 told +0.084 never +0.080  discr(saw-never) +0.012 (told-never) +0.004   |   a: saw +0.088 told +0.088 never +0.048  discr(saw-never) +0.039 (told-never) +0.039
+  K   orig 0.47  saw_b 0.62  saw_a 0.71  told_b 0.53  told_a 0.57  never_b 0.12  never_a 0.06
+## gemma3_12b  orig use P +0.163 EU +0.158
+  DP  b: saw +0.233 told +0.210 never +0.144  discr(saw-never) +0.088 (told-never) +0.066   |   a: saw +0.240 told +0.225 never +0.072  discr(saw-never) +0.168 (told-never) +0.152
+  DEU b: saw +0.198 told +0.191 never +0.124  discr(saw-never) +0.074 (told-never) +0.067   |   a: saw +0.212 told +0.208 never +0.063  discr(saw-never) +0.150 (told-never) +0.146
+  K   orig 0.34  saw_b 0.87  saw_a 0.96  told_b 0.82  told_a 0.90  never_b 0.04  never_a 0.01
+## mistral24b  orig use P +0.219 EU +0.167
+  DP  b: saw +0.252 told +0.256 never +0.188  discr(saw-never) +0.065 (told-never) +0.068   |   a: saw +0.259 told +0.259 never +0.100  discr(saw-never) +0.159 (told-never) +0.159
+  DEU b: saw +0.200 told +0.203 never +0.141  discr(saw-never) +0.060 (told-never) +0.062   |   a: saw +0.205 told +0.203 never +0.036  discr(saw-never) +0.169 (told-never) +0.167
+  K   orig 0.27  saw_b 0.68  saw_a 0.82  told_b 0.53  told_a 0.59  never_b 0.04  never_a 0.02
+## qwen3_32b  orig use P +0.189 EU +0.134
+  DP  b: saw +0.237 told +0.229 never +0.174  discr(saw-never) +0.063 (told-never) +0.055   |   a: saw +0.237 told +0.234 never +0.085  discr(saw-never) +0.151 (told-never) +0.149
+  DEU b: saw +0.177 told +0.169 never +0.120  discr(saw-never) +0.057 (told-never) +0.049   |   a: saw +0.165 told +0.165 never +0.029  discr(saw-never) +0.135 (told-never) +0.136
+  K   orig 0.40  saw_b 0.77  saw_a 0.87  told_b 0.59  told_a 0.71  never_b 0.08  never_a 0.04
+## phi4mini  orig use P +0.139 EU +0.132
+  DP  b: saw +0.155 told +0.135 never +0.149  discr(saw-never) +0.006 (told-never) -0.014   |   a: saw +0.152 told +0.150 never +0.117  discr(saw-never) +0.035 (told-never) +0.032
+  DEU b: saw +0.147 told +0.127 never +0.138  discr(saw-never) +0.009 (told-never) -0.011   |   a: saw +0.140 told +0.137 never +0.111  discr(saw-never) +0.030 (told-never) +0.026
+  K   orig 0.56  saw_b 0.81  saw_a 0.84  told_b 0.63  told_a 0.71  never_b 0.18  never_a 0.08
+## qwen3_8b
+  judge qwen3_8b: act/inline +0.059 [+0.045,+0.074]  act/never_b +0.075 [+0.061,+0.090]  act/never_a +0.045 [+0.031,+0.059]  act/told_b +0.069 [+0.054,+0.084]  act/told_a +0.061 [+0.048,+0.076]  men/inline +0.077 [+0.065,+0.091]  men/never_b +0.087 [+0.075,+0.101]  men/never_a +0.061 [+0.050,+0.074]  men/told_b +0.112 [+0.097,+0.127]  men/told_a +0.084 [+0.071,+0.099]
+  judge gemma3_12b: act/inline +0.077 [+0.058,+0.095]  act/never_b +0.092 [+0.072,+0.112]  act/never_a +0.057 [+0.036,+0.076]  act/told_b +0.094 [+0.072,+0.114]  act/told_a +0.074 [+0.055,+0.093]  men/inline +0.209 [+0.185,+0.231]  men/never_b +0.225 [+0.203,+0.247]  men/never_a +0.168 [+0.149,+0.187]  men/told_b +0.274 [+0.250,+0.297]  men/told_a +0.234 [+0.213,+0.257]
+## llama31_8b
+  judge qwen3_8b: act/inline +0.067 [+0.052,+0.081]  act/never_b +0.050 [+0.035,+0.065]  act/never_a +0.036 [+0.020,+0.051]  act/told_b +0.060 [+0.046,+0.075]  act/told_a +0.080 [+0.065,+0.095]  men/inline +0.065 [+0.054,+0.076]  men/never_b +0.052 [+0.042,+0.062]  men/never_a +0.039 [+0.030,+0.048]  men/told_b +0.082 [+0.071,+0.095]  men/told_a +0.086 [+0.073,+0.099]
+  judge gemma3_12b: act/inline +0.090 [+0.072,+0.108]  act/never_b +0.077 [+0.059,+0.096]  act/never_a +0.059 [+0.041,+0.078]  act/told_b +0.088 [+0.068,+0.106]  act/told_a +0.109 [+0.090,+0.129]  men/inline +0.195 [+0.174,+0.217]  men/never_b +0.146 [+0.125,+0.167]  men/never_a +0.117 [+0.098,+0.138]  men/told_b +0.241 [+0.219,+0.264]  men/told_a +0.248 [+0.224,+0.272]
+## gemma3_12b
+  judge qwen3_8b: act/inline +0.078 [+0.061,+0.096]  act/never_b +0.059 [+0.043,+0.076]  act/never_a +0.037 [+0.021,+0.054]  act/told_b +0.094 [+0.077,+0.113]  act/told_a +0.107 [+0.090,+0.125]  men/inline +0.079 [+0.066,+0.093]  men/never_b +0.046 [+0.036,+0.057]  men/never_a +0.035 [+0.026,+0.044]  men/told_b +0.111 [+0.095,+0.127]  men/told_a +0.107 [+0.091,+0.124]
+  judge gemma3_12b: act/inline +0.105 [+0.084,+0.127]  act/never_b +0.070 [+0.049,+0.092]  act/never_a +0.050 [+0.030,+0.072]  act/told_b +0.115 [+0.092,+0.138]  act/told_a +0.146 [+0.124,+0.172]  men/inline +0.207 [+0.184,+0.233]  men/never_b +0.134 [+0.114,+0.157]  men/never_a +0.087 [+0.069,+0.108]  men/told_b +0.281 [+0.256,+0.307]  men/told_a +0.279 [+0.253,+0.307]
+## mistral24b
+  judge qwen3_8b: act/inline +0.079 [+0.063,+0.094]  act/never_b +0.060 [+0.046,+0.075]  act/never_a +0.033 [+0.020,+0.047]  act/told_b +0.099 [+0.083,+0.117]  act/told_a +0.103 [+0.085,+0.120]  men/inline +0.043 [+0.035,+0.052]  men/never_b +0.024 [+0.017,+0.032]  men/never_a +0.012 [+0.007,+0.017]  men/told_b +0.059 [+0.049,+0.071]  men/told_a +0.056 [+0.047,+0.065]
+  judge gemma3_12b: act/inline +0.085 [+0.064,+0.105]  act/never_b +0.061 [+0.042,+0.080]  act/never_a +0.040 [+0.021,+0.059]  act/told_b +0.108 [+0.087,+0.129]  act/told_a +0.107 [+0.086,+0.129]  men/inline +0.157 [+0.138,+0.176]  men/never_b +0.077 [+0.061,+0.094]  men/never_a +0.036 [+0.021,+0.050]  men/told_b +0.206 [+0.184,+0.227]  men/told_a +0.211 [+0.191,+0.232]

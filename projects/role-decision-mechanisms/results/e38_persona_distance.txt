@@ -1,0 +1,5 @@
+## qwen3_8b  nomem f0 0.255 f12 0.266  pre_f0 0.448 (gain +0.193)  pre_f4 0.441 (gain +0.186)  pre_f12 0.418 (gain +0.152)  post_f12 0.397 (gain +0.132)
+## llama31_8b  nomem f0 0.267 f12 0.272  pre_f0 0.386 (gain +0.119)  pre_f4 0.430 (gain +0.163)  pre_f12 0.423 (gain +0.152)  post_f12 0.371 (gain +0.100)
+## gemma3_12b  nomem f0 0.279 f12 0.274  pre_f0 0.576 (gain +0.296)  pre_f4 0.585 (gain +0.306)  pre_f12 0.524 (gain +0.250)  post_f12 0.544 (gain +0.270)
+## mistral24b  nomem f0 0.278 f12 0.273  pre_f0 0.561 (gain +0.283)  pre_f4 0.566 (gain +0.288)  pre_f12 0.534 (gain +0.261)  post_f12 0.499 (gain +0.225)
+## qwen3_32b  nomem f0 0.267 f12 0.257  pre_f0 0.533 (gain +0.267)  pre_f4 0.538 (gain +0.271)  pre_f12 0.522 (gain +0.265)  post_f12 0.530 (gain +0.273)

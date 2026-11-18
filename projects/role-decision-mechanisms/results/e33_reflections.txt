@@ -1,0 +1,59 @@
+## qwen3_8b  (n=673 questions)
+  nomem         acc 0.255  P(correct) 0.255
+  mem           acc 0.270  P(correct) 0.265  gain +0.016 [+0.002,+0.029]
+  mem_refl      acc 0.286  P(correct) 0.279  gain +0.031 [+0.016,+0.048]
+  mem_sum       acc 0.285  P(correct) 0.280  gain +0.030 [+0.016,+0.045]
+  sum_only      acc 0.288  P(correct) 0.280  gain +0.033 [+0.021,+0.046]
+## qwen3_8b  (n=673 questions)
+  nomem         acc 0.255  P(correct) 0.255
+  mem           acc 0.270  P(correct) 0.265  gain +0.016 [+0.002,+0.029]
+  mem_pat       acc 0.299  P(correct) 0.293  gain +0.045 [+0.029,+0.061]
+  pat_only      acc 0.301  P(correct) 0.293  gain +0.046 [+0.029,+0.063]
+## llama31_8b  (n=673 questions)
+  nomem         acc 0.267  P(correct) 0.264
+  mem           acc 0.267  P(correct) 0.268  gain -0.001 [-0.016,+0.013]
+  mem_refl      acc 0.292  P(correct) 0.279  gain +0.025 [+0.007,+0.043]
+  mem_sum       acc 0.278  P(correct) 0.277  gain +0.010 [-0.006,+0.027]
+  sum_only      acc 0.270  P(correct) 0.273  gain +0.002 [-0.007,+0.013]
+## llama31_8b  (n=673 questions)
+  nomem         acc 0.267  P(correct) 0.264
+  mem           acc 0.267  P(correct) 0.268  gain -0.001 [-0.016,+0.013]
+  mem_pat       acc 0.299  P(correct) 0.282  gain +0.031 [+0.014,+0.048]
+  pat_only      acc 0.286  P(correct) 0.281  gain +0.019 [+0.004,+0.033]
+## gemma3_12b  (n=673 questions)
+  nomem         acc 0.279  P(correct) 0.280
+  mem           acc 0.310  P(correct) 0.309  gain +0.030 [+0.007,+0.053]
+  mem_refl      acc 0.324  P(correct) 0.328  gain +0.045 [+0.020,+0.071]
+  mem_sum       acc 0.341  P(correct) 0.336  gain +0.062 [+0.036,+0.088]
+  sum_only      acc 0.330  P(correct) 0.331  gain +0.051 [+0.028,+0.073]
+## gemma3_12b  (n=673 questions)
+  nomem         acc 0.279  P(correct) 0.280
+  mem           acc 0.310  P(correct) 0.309  gain +0.030 [+0.007,+0.053]
+  mem_pat       acc 0.349  P(correct) 0.346  gain +0.070 [+0.042,+0.098]
+  pat_only      acc 0.375  P(correct) 0.368  gain +0.096 [+0.066,+0.126]
+## mistral24b  (n=673 questions)
+  nomem         acc 0.278  P(correct) 0.268
+  mem           acc 0.290  P(correct) 0.278  gain +0.012 [-0.002,+0.026]
+  mem_refl      acc 0.310  P(correct) 0.293  gain +0.032 [+0.013,+0.050]
+  mem_sum       acc 0.305  P(correct) 0.290  gain +0.027 [+0.010,+0.047]
+  sum_only      acc 0.297  P(correct) 0.286  gain +0.019 [+0.004,+0.036]
+## mistral24b  (n=673 questions)
+  nomem         acc 0.278  P(correct) 0.268
+  mem           acc 0.290  P(correct) 0.278  gain +0.012 [-0.002,+0.026]
+  mem_pat       acc 0.323  P(correct) 0.305  gain +0.045 [+0.026,+0.066]
+  pat_only      acc 0.325  P(correct) 0.305  gain +0.048 [+0.030,+0.066]
+## qwen3_32b  (n=673 questions)
+  nomem         acc 0.268  P(correct) 0.268
+  mem           acc 0.286  P(correct) 0.287  gain +0.018 [+0.001,+0.035]
+  mem_refl      acc 0.325  P(correct) 0.321  gain +0.057 [+0.038,+0.077]
+  mem_sum       acc 0.324  P(correct) 0.317  gain +0.056 [+0.036,+0.074]
+  sum_only      acc 0.312  P(correct) 0.301  gain +0.044 [+0.027,+0.059]
+## qwen3_32b  (n=673 questions)
+  nomem         acc 0.267  P(correct) 0.268
+  mem           acc 0.285  P(correct) 0.286  gain +0.019 [+0.002,+0.036]
+  mem_pat       acc 0.333  P(correct) 0.325  gain +0.066 [+0.046,+0.087]
+  pat_only      acc 0.327  P(correct) 0.316  gain +0.060 [+0.040,+0.080]
+qwen3_8b     reader self: K_mem 0.666  K_sum 0.603   reader gemma: K_mem 0.737  K_sum 0.632
+llama31_8b   reader self: K_mem 0.564  K_sum 0.617   reader gemma: K_mem 0.737  K_sum 0.702
+gemma3_12b   reader self: K_mem 0.737  K_sum 0.700   reader gemma: K_mem 0.737  K_sum 0.700
+mistral24b   reader self: K_mem 0.713  K_sum 0.604   reader gemma: K_mem 0.737  K_sum 0.650

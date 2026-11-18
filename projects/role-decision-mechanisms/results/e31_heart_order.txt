@@ -1,0 +1,30 @@
+## qwen3_8b  (n=673 questions)
+  nomem         acc 0.255  P(correct) 0.255
+  mem_pre       acc 0.270  P(correct) 0.265  gain +0.016 [+0.002,+0.029]
+  mem_post      acc 0.260  P(correct) 0.259  gain +0.005 [-0.009,+0.019]
+  profile_pre   acc 0.448  P(correct) 0.432  gain +0.193 [+0.168,+0.219]
+  profile_post  acc 0.422  P(correct) 0.411  gain +0.167 [+0.142,+0.194]
+## llama31_8b  (n=673 questions)
+  nomem         acc 0.267  P(correct) 0.264
+  mem_pre       acc 0.267  P(correct) 0.268  gain -0.001 [-0.016,+0.013]
+  mem_post      acc 0.276  P(correct) 0.266  gain +0.009 [-0.006,+0.024]
+  profile_pre   acc 0.386  P(correct) 0.367  gain +0.119 [+0.097,+0.142]
+  profile_post  acc 0.348  P(correct) 0.335  gain +0.081 [+0.062,+0.101]
+## gemma3_12b  (n=673 questions)
+  nomem         acc 0.279  P(correct) 0.280
+  mem_pre       acc 0.310  P(correct) 0.309  gain +0.030 [+0.007,+0.053]
+  mem_post      acc 0.322  P(correct) 0.320  gain +0.042 [+0.016,+0.068]
+  profile_pre   acc 0.576  P(correct) 0.575  gain +0.296 [+0.261,+0.334]
+  profile_post  acc 0.557  P(correct) 0.553  gain +0.278 [+0.238,+0.316]
+## mistral24b  (n=673 questions)
+  nomem         acc 0.276  P(correct) 0.268
+  mem_pre       acc 0.290  P(correct) 0.277  gain +0.014 [-0.001,+0.030]
+  mem_post      acc 0.288  P(correct) 0.277  gain +0.012 [-0.004,+0.028]
+  profile_pre   acc 0.562  P(correct) 0.473  gain +0.286 [+0.253,+0.319]
+  profile_post  acc 0.544  P(correct) 0.468  gain +0.268 [+0.233,+0.300]
+## qwen3_32b  (n=673 questions)
+  nomem         acc 0.268  P(correct) 0.268
+  mem_pre       acc 0.287  P(correct) 0.286  gain +0.019 [+0.003,+0.036]
+  mem_post      acc 0.280  P(correct) 0.282  gain +0.012 [-0.005,+0.030]
+  profile_pre   acc 0.533  P(correct) 0.499  gain +0.264 [+0.234,+0.297]
+  profile_post  acc 0.519  P(correct) 0.491  gain +0.250 [+0.223,+0.282]

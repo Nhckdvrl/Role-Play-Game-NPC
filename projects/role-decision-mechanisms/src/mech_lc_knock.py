@@ -15,6 +15,9 @@ MAXTOK = int(os.environ.get("MAXTOK", "100000"))
 kw = {"fix_mistral_regex": True} if "mistral" in model_dir.lower() else {}
 tok = AutoTokenizer.from_pretrained(model_dir, **kw)
 model = AutoModelForCausalLM.from_pretrained(model_dir, dtype=torch.bfloat16, device_map="cuda:0", attn_implementation="eager")
+if __import__("os").environ.get("LORA"):
+    from peft import PeftModel
+    model = PeftModel.from_pretrained(model, __import__("os").environ["LORA"]).merge_and_unload()
 model.eval()
 layers = layers_of(model); NL = len(layers)
 Q = [(i * NL // 4, (i + 1) * NL // 4 - 1) for i in range(4)]

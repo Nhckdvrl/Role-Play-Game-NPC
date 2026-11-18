@@ -1,0 +1,35 @@
+## qwen3_8b
+  acc_p1_b  DP: p 0.426 knock_all +0.015 knock_late +0.019 att cl 0.0038 S 0.0139  |  K: p 0.076 knock_all +0.398 knock_late +0.280 att cl 0.0040 S 0.0138
+  acc_p1_a  DP: p 0.370 knock_all +0.058 knock_late +0.058 att cl 0.0055 S 0.0137  |  K: p 0.005 knock_all +0.518 knock_late +0.518 att cl 0.0059 S 0.0136
+  lab_p1_b  DP: p 0.421 knock_all +0.019 knock_late +0.026 att cl 0.0146 S 0.0122  |  K: p 0.004 knock_all +0.467 knock_late +0.356 att cl 0.0152 S 0.0119
+  lab_p1_a  DP: p 0.359 knock_all +0.068 knock_late +0.068 att cl 0.0094 S 0.0135  |  K: p 0.000 knock_all +0.530 knock_late +0.530 att cl 0.0101 S 0.0133
+  tru_p1_b  DP: p 0.357 knock_all +0.081 knock_late +0.030 att cl 0.0062 S 0.0137  |  K: p 0.034 knock_all +0.441 knock_late +0.222 att cl 0.0065 S 0.0135
+  tru_p1_a  DP: p 0.263 knock_all +0.142 knock_late +0.142 att cl 0.0050 S 0.0129  |  K: p 0.174 knock_all +0.357 knock_late +0.357 att cl 0.0053 S 0.0127
+## llama31_8b
+  acc_p1_b  DP: p 0.681 knock_all -0.020 knock_late -0.006 att cl 0.0036 S 0.0055  |  K: p 0.063 knock_all +0.588 knock_late +0.394 att cl 0.0037 S 0.0052
+  acc_p1_a  DP: p 0.645 knock_all +0.013 knock_late +0.013 att cl 0.0057 S 0.0053  |  K: p 0.015 knock_all +0.594 knock_late +0.594 att cl 0.0058 S 0.0049
+  lab_p1_b  DP: p 0.653 knock_all +0.008 knock_late +0.009 att cl 0.0111 S 0.0057  |  K: p 0.011 knock_all +0.634 knock_late +0.457 att cl 0.0109 S 0.0052
+  lab_p1_a  DP: p 0.621 knock_all +0.040 knock_late +0.040 att cl 0.0107 S 0.0052  |  K: p 0.002 knock_all +0.608 knock_late +0.608 att cl 0.0110 S 0.0048
+  tru_p1_b  DP: p 0.595 knock_all +0.066 knock_late +0.018 att cl 0.0083 S 0.0052  |  K: p 0.135 knock_all +0.517 knock_late +0.239 att cl 0.0081 S 0.0048
+  tru_p1_a  DP: p 0.570 knock_all +0.082 knock_late +0.082 att cl 0.0056 S 0.0047  |  K: p 0.234 knock_all +0.431 knock_late +0.431 att cl 0.0058 S 0.0043
+## gemma3_12b
+  acc_p1_b  DP: p 0.444 knock_all +0.015 knock_late +0.044 att cl 0.0050 S 0.0070  |  K: p 0.046 knock_all +0.296 knock_late +0.169 att cl 0.0053 S 0.0065
+  acc_p1_a  DP: p 0.353 knock_all +0.115 knock_late +0.115 att cl 0.0070 S 0.0065  |  K: p 0.007 knock_all +0.274 knock_late +0.274 att cl 0.0075 S 0.0061
+  lab_p1_b  DP: p 0.364 knock_all +0.080 knock_late +0.093 att cl 0.0120 S 0.0069  |  K: p 0.013 knock_all +0.326 knock_late +0.136 att cl 0.0133 S 0.0064
+  lab_p1_a  DP: p 0.271 knock_all +0.194 knock_late +0.194 att cl 0.0122 S 0.0063  |  K: p 0.000 knock_all +0.290 knock_late +0.290 att cl 0.0140 S 0.0057
+  tru_p1_b  DP: p 0.399 knock_all +0.053 knock_late +0.041 att cl 0.0089 S 0.0066  |  K: p 0.076 knock_all +0.265 knock_late +0.147 att cl 0.0108 S 0.0061
+  tru_p1_a  DP: p 0.303 knock_all +0.157 knock_late +0.157 att cl 0.0064 S 0.0059  |  K: p 0.146 knock_all +0.150 knock_late +0.150 att cl 0.0075 S 0.0055
+## mistral24b
+  acc_p1_b  DP: p 0.416 knock_all +0.039 knock_late +0.037 att cl 0.0073 S 0.0106  |  K: p 0.025 knock_all +0.195 knock_late +0.070 att cl 0.0084 S 0.0110
+  acc_p1_a  DP: p 0.304 knock_all +0.160 knock_late +0.160 att cl 0.0107 S 0.0103  |  K: p 0.009 knock_all +0.200 knock_late +0.200 att cl 0.0126 S 0.0106
+  lab_p1_b  DP: p 0.317 knock_all +0.138 knock_late +0.112 att cl 0.0166 S 0.0105  |  K: p 0.002 knock_all +0.211 knock_late +0.065 att cl 0.0249 S 0.0106
+  lab_p1_a  DP: p 0.243 knock_all +0.219 knock_late +0.219 att cl 0.0173 S 0.0101  |  K: p 0.003 knock_all +0.204 knock_late +0.204 att cl 0.0259 S 0.0101
+  tru_p1_b  DP: p 0.267 knock_all +0.189 knock_late +0.073 att cl 0.0120 S 0.0105  |  K: p 0.026 knock_all +0.195 knock_late +0.034 att cl 0.0157 S 0.0113
+  tru_p1_a  DP: p 0.277 knock_all +0.176 knock_late +0.176 att cl 0.0121 S 0.0093  |  K: p 0.123 knock_all +0.091 knock_late +0.091 att cl 0.0152 S 0.0093
+## qwen3_32b
+  acc_p1_b  DP: p 0.437 knock_all +0.062 knock_late +0.041 att cl 0.0046 S 0.0132  |  K: p 0.073 knock_all +0.375 knock_late +0.139 att cl 0.0049 S 0.0134
+  acc_p1_a  DP: p 0.335 knock_all +0.168 knock_late +0.168 att cl 0.0069 S 0.0121  |  K: p 0.027 knock_all +0.334 knock_late +0.334 att cl 0.0075 S 0.0124
+  lab_p1_b  DP: p 0.338 knock_all +0.167 knock_late +0.120 att cl 0.0138 S 0.0140  |  K: p 0.005 knock_all +0.436 knock_late +0.176 att cl 0.0150 S 0.0140
+  lab_p1_a  DP: p 0.321 knock_all +0.181 knock_late +0.181 att cl 0.0129 S 0.0119  |  K: p 0.015 knock_all +0.353 knock_late +0.353 att cl 0.0149 S 0.0120
+  tru_p1_b  DP: p 0.360 knock_all +0.138 knock_late +0.051 att cl 0.0077 S 0.0128  |  K: p 0.094 knock_all +0.360 knock_late +0.149 att cl 0.0085 S 0.0129
+  tru_p1_a  DP: p 0.314 knock_all +0.156 knock_late +0.156 att cl 0.0066 S 0.0112  |  K: p 0.295 knock_all +0.091 knock_late +0.091 att cl 0.0073 S 0.0113

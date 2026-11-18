@@ -1,0 +1,35 @@
+## qwen3_8b  orig leak P +0.172 EU +0.144  K(orig) 0.43
+  acc p1   b: P   -8%  EU  -12%  K 0.29   |   a: P    2%  EU    3%  K 0.29
+  acc p2   b: P   10%  EU    5%  K 0.02   |   a: P   20%  EU   19%  K 0.05
+  lab p1   b: P   -1%  EU   -4%  K 0.07   |   a: P    8%  EU   11%  K 0.19
+  lab p2   b: P    4%  EU    3%  K 0.01   |   a: P   11%  EU    6%  K 0.06
+  tru p1   b: P   34%  EU   39%  K 0.13   |   a: P   51%  EU   55%  K 0.18
+  tru p2   b: P   17%  EU   16%  K 0.16   |   a: P   54%  EU   60%  K 0.25
+## qwen3_32b  orig leak P +0.189 EU +0.134  K(orig) 0.40
+  acc p1   b: P   -4%  EU   -7%  K 0.22   |   a: P    2%  EU    4%  K 0.22
+  acc p2   b: P   33%  EU   47%  K 0.02   |   a: P   39%  EU   55%  K 0.06
+  lab p1   b: P   21%  EU   19%  K 0.06   |   a: P   25%  EU   31%  K 0.13
+  lab p2   b: P   30%  EU   40%  K 0.01   |   a: P   39%  EU   54%  K 0.04
+  tru p1   b: P   35%  EU   39%  K 0.27   |   a: P   59%  EU   73%  K 0.30
+  tru p2   b: P   19%  EU   15%  K 0.29   |   a: P   63%  EU   70%  K 0.30
+## llama31_8b  orig leak P +0.108 EU +0.071  K(orig) 0.47
+  acc p1   b: P   -6%  EU   -8%  K 0.38   |   a: P    2%  EU    3%  K 0.40
+  acc p2   b: P   13%  EU   28%  K 0.09   |   a: P   22%  EU   33%  K 0.18
+  lab p1   b: P    2%  EU    4%  K 0.25   |   a: P    7%  EU   12%  K 0.33
+  lab p2   b: P   -4%  EU   18%  K 0.09   |   a: P    5%  EU   22%  K 0.17
+  tru p1   b: P   29%  EU   41%  K 0.34   |   a: P   46%  EU   63%  K 0.39
+  tru p2   b: P   28%  EU   29%  K 0.34   |   a: P   60%  EU   73%  K 0.33
+## gemma3_12b  orig leak P +0.163 EU +0.158  K(orig) 0.34
+  acc p1   b: P   -4%  EU    0%  K 0.24   |   a: P   11%  EU   10%  K 0.21
+  acc p2   b: P   64%  EU   59%  K 0.01   |   a: P   57%  EU   52%  K 0.06
+  lab p1   b: P   36%  EU   27%  K 0.04   |   a: P   37%  EU   39%  K 0.12
+  lab p2   b: P   42%  EU   52%  K 0.02   |   a: P   40%  EU   45%  K 0.03
+  tru p1   b: P   57%  EU   47%  K 0.23   |   a: P   86%  EU   76%  K 0.26
+  tru p2   b: P   27%  EU   23%  K 0.34   |   a: P   85%  EU   73%  K 0.21
+## mistral24b  orig leak P +0.220 EU +0.167  K(orig) 0.27
+  acc p1   b: P    3%  EU    0%  K 0.13   |   a: P    5%  EU    3%  K 0.16
+  acc p2   b: P   50%  EU   60%  K 0.02   |   a: P   53%  EU   64%  K 0.04
+  lab p1   b: P   25%  EU   27%  K 0.04   |   a: P   26%  EU   29%  K 0.11
+  lab p2   b: P   30%  EU   36%  K 0.02   |   a: P   39%  EU   47%  K 0.03
+  tru p1   b: P   32%  EU   39%  K 0.16   |   a: P   58%  EU   72%  K 0.21
+  tru p2   b: P   28%  EU   29%  K 0.14   |   a: P   62%  EU   79%  K 0.19

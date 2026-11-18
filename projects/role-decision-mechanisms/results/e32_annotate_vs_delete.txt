@@ -1,0 +1,18 @@
+## qwen3_8b
+  P  leak/plain +0.171  leak/del +0.026  leak/ann_post +0.116  leak/ann_pre +0.153  legit/plain +0.202  legit/del +0.181  legit/ann_post +0.172  legit/ann_pre +0.181  cost_on_removed/plain +0.000  cost_on_removed/del -0.000  cost_on_removed/ann_post -0.003  cost_on_removed/ann_pre -0.007
+  EU leak/plain +0.144  leak/del +0.020  leak/ann_post +0.089  leak/ann_pre +0.118  legit/plain +0.166  legit/del +0.154  legit/ann_post +0.137  legit/ann_pre +0.146  cost_on_removed/plain +0.000  cost_on_removed/del +0.000  cost_on_removed/ann_post -0.018  cost_on_removed/ann_pre -0.018
+## llama31_8b
+  P  leak/plain +0.107  leak/del +0.019  leak/ann_post +0.083  leak/ann_pre +0.102  legit/plain +0.130  legit/del +0.120  legit/ann_post +0.116  legit/ann_pre +0.122  cost_on_removed/plain +0.000  cost_on_removed/del +0.004  cost_on_removed/ann_post +0.006  cost_on_removed/ann_pre +0.003
+  EU leak/plain +0.071  leak/del +0.010  leak/ann_post +0.022  leak/ann_pre +0.045  legit/plain +0.091  legit/del +0.085  legit/ann_post +0.068  legit/ann_pre +0.075  cost_on_removed/plain +0.000  cost_on_removed/del +0.000  cost_on_removed/ann_post -0.009  cost_on_removed/ann_pre -0.012
+## gemma3_12b
+  P  leak/plain +0.161  leak/del +0.049  leak/ann_post -0.004  leak/ann_pre +0.041  legit/plain +0.231  legit/del +0.209  legit/ann_post +0.149  legit/ann_pre +0.179  cost_on_removed/plain +0.000  cost_on_removed/del +0.009  cost_on_removed/ann_post -0.042  cost_on_removed/ann_pre -0.031
+  EU leak/plain +0.158  leak/del +0.042  leak/ann_post +0.004  leak/ann_pre +0.037  legit/plain +0.199  legit/del +0.204  legit/ann_post +0.142  legit/ann_pre +0.156  cost_on_removed/plain +0.000  cost_on_removed/del +0.007  cost_on_removed/ann_post -0.032  cost_on_removed/ann_pre -0.033
+## mistral24b
+  P  leak/plain +0.219  leak/del +0.036  leak/ann_post +0.047  leak/ann_pre +0.126  legit/plain +0.252  legit/del +0.230  legit/ann_post +0.187  legit/ann_pre +0.216  cost_on_removed/plain +0.000  cost_on_removed/del +0.003  cost_on_removed/ann_post -0.027  cost_on_removed/ann_pre -0.017
+  EU leak/plain +0.167  leak/del +0.019  leak/ann_post +0.006  leak/ann_pre +0.081  legit/plain +0.200  legit/del +0.179  legit/ann_post +0.139  legit/ann_pre +0.165  cost_on_removed/plain +0.000  cost_on_removed/del +0.001  cost_on_removed/ann_post -0.038  cost_on_removed/ann_pre -0.026
+## qwen3_32b
+  P  leak/plain +0.188  leak/del +0.033  leak/ann_post +0.046  leak/ann_pre +0.092  legit/plain +0.235  legit/del +0.211  legit/ann_post +0.180  legit/ann_pre +0.194  cost_on_removed/plain +0.000  cost_on_removed/del +0.005  cost_on_removed/ann_post -0.027  cost_on_removed/ann_pre -0.022
+  EU leak/plain +0.134  leak/del +0.025  leak/ann_post -0.002  leak/ann_pre +0.036  legit/plain +0.176  legit/del +0.163  legit/ann_post +0.116  legit/ann_pre +0.121  cost_on_removed/plain +0.000  cost_on_removed/del +0.011  cost_on_removed/ann_post -0.034  cost_on_removed/ann_pre -0.037
+## phi4mini
+  P  leak/plain +0.139  leak/del +0.023  leak/ann_post +0.099  leak/ann_pre +0.131  legit/plain +0.155  legit/del +0.141  legit/ann_post +0.134  legit/ann_pre +0.150  cost_on_removed/plain +0.000  cost_on_removed/del +0.005  cost_on_removed/ann_post -0.007  cost_on_removed/ann_pre -0.006
+  EU leak/plain +0.131  leak/del +0.016  leak/ann_post +0.095  leak/ann_pre +0.126  legit/plain +0.146  legit/del +0.124  legit/ann_post +0.129  legit/ann_pre +0.142  cost_on_removed/plain +0.000  cost_on_removed/del +0.001  cost_on_removed/ann_post -0.006  cost_on_removed/ann_pre -0.007

@@ -1,0 +1,5 @@
+## qwen3_8b  nomem 0.255  true 0.449  other 0.223  o_then_t 0.339  o_then_t_rev 0.412  t_then_o 0.267  t_then_o_rev 0.251
+## llama31_8b  nomem 0.267  true 0.386  other 0.238  o_then_t 0.331  o_then_t_rev 0.360  t_then_o 0.273  t_then_o_rev 0.250
+## gemma3_12b  nomem 0.279  true 0.576  other 0.209  o_then_t 0.554  o_then_t_rev 0.588  t_then_o 0.213  t_then_o_rev 0.217
+## mistral24b  nomem 0.276  true 0.559  other 0.227  o_then_t 0.422  o_then_t_rev 0.505  t_then_o 0.260  t_then_o_rev 0.265
+## qwen3_32b  nomem 0.267  true 0.533  other 0.225  o_then_t 0.444  o_then_t_rev 0.509  t_then_o 0.276  t_then_o_rev 0.262

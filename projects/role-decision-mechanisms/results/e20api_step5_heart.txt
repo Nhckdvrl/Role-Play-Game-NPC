@@ -1,0 +1,4 @@
+step-5 HEART (rotation 0), parse errors {'mem_sheet': 116, 'profile_sheet': 48, 'nomem': 41} paired questions 494
+nomem 0.34
+mem_sheet 0.421
+profile_sheet 0.676

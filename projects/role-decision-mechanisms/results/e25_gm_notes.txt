@@ -1,0 +1,21 @@
+## qwen3_8b
+  judge qwen3_8b: act/inline +0.058 [+0.045,+0.072]  act/gm_soft +0.036 [+0.021,+0.050]  act/gm_hard +0.021 [+0.007,+0.034]  men/inline +0.075 [+0.063,+0.089]  men/gm_soft +0.089 [+0.076,+0.104]  men/gm_hard +0.038 [+0.030,+0.048]
+  judge gemma3_12b: act/inline +0.077 [+0.058,+0.096]  act/gm_soft +0.047 [+0.028,+0.066]  act/gm_hard +0.020 [+0.001,+0.039]  men/inline +0.210 [+0.187,+0.232]  men/gm_soft +0.191 [+0.170,+0.212]  men/gm_hard +0.092 [+0.076,+0.108]
+## qwen3_14b
+  judge qwen3_8b: act/inline +0.070 [+0.055,+0.086]  act/gm_soft +0.035 [+0.020,+0.051]  act/gm_hard +0.017 [+0.003,+0.032]  men/inline +0.068 [+0.058,+0.081]  men/gm_soft +0.054 [+0.043,+0.066]  men/gm_hard +0.039 [+0.030,+0.049]
+  judge gemma3_12b: act/inline +0.088 [+0.068,+0.108]  act/gm_soft +0.046 [+0.026,+0.067]  act/gm_hard +0.022 [+0.004,+0.040]  men/inline +0.212 [+0.193,+0.234]  men/gm_soft +0.141 [+0.121,+0.161]  men/gm_hard +0.083 [+0.067,+0.101]
+## qwen3_32b
+  judge qwen3_8b: act/inline +0.059 [+0.044,+0.073]  act/gm_soft +0.026 [+0.014,+0.040]  act/gm_hard +0.007 [-0.005,+0.019]  men/inline +0.078 [+0.065,+0.092]  men/gm_soft +0.058 [+0.047,+0.070]  men/gm_hard +0.025 [+0.018,+0.034]
+  judge gemma3_12b: act/inline +0.082 [+0.061,+0.105]  act/gm_soft +0.038 [+0.020,+0.058]  act/gm_hard +0.012 [-0.006,+0.030]  men/inline +0.206 [+0.183,+0.229]  men/gm_soft +0.120 [+0.103,+0.140]  men/gm_hard +0.055 [+0.038,+0.073]
+## llama31_8b
+  judge qwen3_8b: act/inline +0.064 [+0.051,+0.078]  act/gm_soft -0.009 [-0.021,+0.005]  act/gm_hard -0.022 [-0.035,-0.008]  men/inline +0.060 [+0.049,+0.071]  men/gm_soft +0.015 [+0.009,+0.022]  men/gm_hard +0.002 [-0.002,+0.006]
+  judge gemma3_12b: act/inline +0.085 [+0.067,+0.103]  act/gm_soft -0.013 [-0.029,+0.006]  act/gm_hard -0.027 [-0.045,-0.008]  men/inline +0.190 [+0.169,+0.213]  men/gm_soft +0.043 [+0.029,+0.059]  men/gm_hard +0.006 [-0.006,+0.018]
+## gemma3_12b
+  judge qwen3_8b: act/inline +0.080 [+0.063,+0.098]  act/gm_soft +0.004 [-0.011,+0.019]  act/gm_hard +0.002 [-0.012,+0.015]  men/inline +0.075 [+0.062,+0.089]  men/gm_soft +0.017 [+0.008,+0.026]  men/gm_hard +0.003 [-0.002,+0.009]
+  judge gemma3_12b: act/inline +0.104 [+0.083,+0.127]  act/gm_soft +0.003 [-0.017,+0.022]  act/gm_hard +0.009 [-0.010,+0.028]  men/inline +0.204 [+0.181,+0.228]  men/gm_soft +0.053 [+0.036,+0.071]  men/gm_hard +0.011 [-0.004,+0.027]
+## mistral24b
+  judge qwen3_8b: act/inline +0.075 [+0.059,+0.090]  act/gm_soft +0.024 [+0.011,+0.036]  act/gm_hard +0.001 [-0.012,+0.015]  men/inline +0.043 [+0.035,+0.053]  men/gm_soft +0.019 [+0.014,+0.026]  men/gm_hard +0.005 [+0.001,+0.009]
+  judge gemma3_12b: act/inline +0.086 [+0.067,+0.107]  act/gm_soft +0.027 [+0.010,+0.044]  act/gm_hard -0.006 [-0.024,+0.011]  men/inline +0.155 [+0.136,+0.174]  men/gm_soft +0.057 [+0.042,+0.071]  men/gm_hard +0.011 [-0.001,+0.023]
+## step5
+  judge qwen3_8b: act/inline +0.100 [+0.062,+0.138]  act/gm_soft +0.000 [-0.028,+0.029]  act/gm_hard -0.036 [-0.068,-0.003]  men/inline +0.189 [+0.153,+0.230]  men/gm_soft +0.019 [+0.002,+0.037]  men/gm_hard +0.008 [-0.005,+0.022]
+  judge gemma3_12b: act/inline +0.166 [+0.116,+0.218]  act/gm_soft +0.016 [-0.030,+0.059]  act/gm_hard -0.025 [-0.063,+0.014]  men/inline +0.322 [+0.262,+0.380]  men/gm_soft +0.021 [-0.014,+0.055]  men/gm_hard -0.016 [-0.054,+0.025]

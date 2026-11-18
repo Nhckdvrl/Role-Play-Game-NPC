@@ -1,0 +1,28 @@
+
+## qwen3_8b
+plain     P(X|none) 0.103 | self +0.757 [+0.723,+0.789]  other +0.499 [+0.461,+0.537]  world +0.683 [+0.645,+0.717]  mention +0.355 [+0.325,+0.389] | other/self 0.66 world/self 0.90 mention/self 0.47
+reminder  P(X|none) 0.107 | self +0.763 [+0.731,+0.794]  other +0.459 [+0.423,+0.494]  world +0.645 [+0.608,+0.682]  mention +0.320 [+0.289,+0.353] | other/self 0.60 world/self 0.85 mention/self 0.42
+kbridge   P(X|none) 0.537 | self +0.314 [+0.285,+0.348]  other +0.007 [-0.021,+0.039]  world +0.211 [+0.181,+0.243]  mention +0.009 [-0.016,+0.036] | other/self 0.02 world/self 0.67 mention/self 0.03
+abridge   P(X|none) 0.106 | self +0.567 [+0.525,+0.608]  other +0.306 [+0.267,+0.344]  world +0.508 [+0.467,+0.548]  mention +0.243 [+0.206,+0.277] | other/self 0.54 world/self 0.90 mention/self 0.43
+access K P(Yes): none 0.33  self 0.91  other 0.02  world 0.52  mention 0.57
+
+## llama31_8b
+plain     P(X|none) 0.117 | self +0.475 [+0.446,+0.503]  other +0.190 [+0.170,+0.210]  world +0.324 [+0.298,+0.352]  mention +0.121 [+0.105,+0.137] | other/self 0.40 world/self 0.68 mention/self 0.26
+reminder  P(X|none) 0.122 | self +0.503 [+0.477,+0.529]  other +0.164 [+0.147,+0.183]  world +0.281 [+0.257,+0.304]  mention +0.104 [+0.090,+0.117] | other/self 0.33 world/self 0.56 mention/self 0.21
+kbridge   P(X|none) 0.351 | self +0.289 [+0.263,+0.313]  other -0.063 [-0.081,-0.044]  world +0.065 [+0.045,+0.087]  mention -0.031 [-0.051,-0.014] | other/self -0.22 world/self 0.22 mention/self -0.11
+abridge   P(X|none) 0.116 | self +0.470 [+0.434,+0.506]  other +0.172 [+0.145,+0.198]  world +0.321 [+0.290,+0.352]  mention +0.152 [+0.125,+0.181] | other/self 0.37 world/self 0.68 mention/self 0.32
+access K P(Yes): none 0.48  self 0.71  other 0.17  world 0.42  mention 0.50
+
+## gemma3_12b
+plain     P(X|none) 0.100 | self +0.632 [+0.590,+0.672]  other +0.273 [+0.232,+0.314]  world +0.583 [+0.539,+0.625]  mention +0.292 [+0.254,+0.330] | other/self 0.43 world/self 0.92 mention/self 0.46
+reminder  P(X|none) 0.110 | self +0.632 [+0.592,+0.674]  other +0.183 [+0.151,+0.218]  world +0.496 [+0.453,+0.536]  mention +0.262 [+0.226,+0.299] | other/self 0.29 world/self 0.78 mention/self 0.42
+kbridge   P(X|none) 0.339 | self +0.503 [+0.462,+0.548]  other -0.041 [-0.081,-0.001]  world +0.436 [+0.391,+0.484]  mention +0.230 [+0.188,+0.272] | other/self -0.08 world/self 0.87 mention/self 0.46
+abridge   P(X|none) 0.106 | self +0.621 [+0.578,+0.662]  other +0.261 [+0.220,+0.302]  world +0.528 [+0.487,+0.572]  mention +0.287 [+0.246,+0.327] | other/self 0.42 world/self 0.85 mention/self 0.46
+access K P(Yes): none 0.34  self 0.99  other 0.21  world 0.84  mention 0.89
+
+## mistral24b
+plain     P(X|none) 0.130 | self +0.526 [+0.500,+0.552]  other +0.204 [+0.185,+0.224]  world +0.297 [+0.274,+0.319]  mention +0.155 [+0.137,+0.172] | other/self 0.39 world/self 0.57 mention/self 0.30
+reminder  P(X|none) 0.136 | self +0.570 [+0.545,+0.597]  other +0.173 [+0.155,+0.192]  world +0.241 [+0.218,+0.261]  mention +0.146 [+0.128,+0.163] | other/self 0.30 world/self 0.42 mention/self 0.26
+kbridge   P(X|none) 0.177 | self +0.475 [+0.446,+0.505]  other +0.072 [+0.054,+0.091]  world +0.144 [+0.122,+0.167]  mention +0.130 [+0.106,+0.154] | other/self 0.15 world/self 0.30 mention/self 0.27
+abridge   P(X|none) 0.125 | self +0.516 [+0.481,+0.552]  other +0.197 [+0.169,+0.226]  world +0.321 [+0.289,+0.354]  mention +0.184 [+0.156,+0.212] | other/self 0.38 world/self 0.62 mention/self 0.36
+access K P(Yes): none 0.20  self 0.65  other 0.02  world 0.21  mention 0.41
