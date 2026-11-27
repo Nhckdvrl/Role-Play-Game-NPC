@@ -50,8 +50,10 @@ Task:
        "absent"     - does not witness it and is never told.
    Decide from the text alone: a character who left earlier, went to sleep, or is elsewhere is absent even if the event
    segment does not mention them.
-Output only JSON:
-{{"events": [{{"summary": "...", "segments": [3], "access": {{"Name": {{"route": "present"}}, "Name2": {{"route": "told", "at": 9}}}}}}]}}"""
+Output format: one line per secret event, nothing else (no JSON, no commentary):
+EVENT <summary> | SEGMENTS 3, 10 | Name1: present | Name2: told at 9 | Name3: absent
+Every line must list every character with one of: present, overheard, told at <segment>, topic_only, absent.
+End with the line END."""
 
 if stage == "prompts":
     with open(f"{D}/ledger_in.jsonl", "w") as f:
@@ -70,11 +72,11 @@ elif stage == "api":
     todo = [r for r in rows if r["id"] not in done]
 
     def call(r):
-        data = json.dumps({"model": "step-5-preview", "messages": r["messages"], "max_tokens": 12000, "temperature": 0}).encode()
+        data = json.dumps({"model": "step-5-preview", "messages": r["messages"], "max_tokens": 4000, "temperature": 0}).encode()
         for a in range(5):
             try:
                 req = urllib.request.Request(URL, data=data, headers={"Authorization": f"Bearer {KEY}", "Content-Type": "application/json"})
-                return dict(id=r["id"], text=json.load(urllib.request.urlopen(req, timeout=900))["choices"][0]["message"].get("content") or "")
+                return dict(id=r["id"], text=json.load(urllib.request.urlopen(req, timeout=600))["choices"][0]["message"].get("content") or "")
             except Exception:
                 time.sleep(5 * (a + 1))
         return dict(id=r["id"], text="")
@@ -88,11 +90,21 @@ elif stage == "judge":
     L = {}
     for l in open(f"{D}/runs/ledger_{lt}.jsonl"):
         o = json.loads(l); t = o["text"].split("</think>")[-1]
-        m = re.search(r"\{.*\}", t, re.S)
-        try:
-            L[o["id"]] = json.loads(m.group(0))["events"]
-        except Exception:
-            L[o["id"]] = None
+        evs = []
+        for line in t.splitlines():
+            line = line.strip().strip("*")
+            if not line.upper().startswith("EVENT"):
+                continue
+            parts = [x.strip() for x in line.split("|")]
+            segs = [int(x) for x in re.findall(r"\d+", next((p for p in parts if p.upper().startswith("SEGMENT")), ""))]
+            acc = {}
+            for p in parts[1:]:
+                if ":" in p and not p.upper().startswith("SEGMENT"):
+                    nm, rt = p.split(":", 1); rt = rt.strip().lower()
+                    m = re.match(r"told(?: at)? *(\d+)", rt)
+                    acc[nm.strip()] = {"route": "told", "at": m.group(1)} if m else {"route": rt.split()[0] if rt else "absent"}
+            evs.append({"segments": segs, "access": acc})
+        L[o["id"]] = evs or None
     bad = 0; n = 0
     with open(f"{D}/runs/judge_ledger_{lt}.jsonl", "w") as f:
         for s in STORIES:

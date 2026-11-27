@@ -1,6 +1,6 @@
 # role-decision-mechanisms：NPC 的知识、经历与人设如何转化为决策
 
-> 状态（2026-11-27）：E1–E42、判定模型盲审、多视角数据已完成，进入方法阶段（[METHOD_PROTOCOL.md](METHOD_PROTOCOL.md)）。**总览见 [SUMMARY.md](SUMMARY.md) 第 0 节**，论证主线见 [ARGUMENT_DRAFT.md](ARGUMENT_DRAFT.md)，全部实验见 [EXPERIMENTS_LOG.md](EXPERIMENTS_LOG.md)。
+> 状态（2026-11-27 晚）：E1–E42、判定模型盲审、多视角数据已完成；方法阶段第一轮（开发集）完成，暂停讨论（[DISCUSSION_2026-11-27.md](DISCUSSION_2026-11-27.md)）。**总览见 [SUMMARY.md](SUMMARY.md) 第 0 节**，论证主线见 [ARGUMENT_DRAFT.md](ARGUMENT_DRAFT.md)，全部实验见 [EXPERIMENTS_LOG.md](EXPERIMENTS_LOG.md)。
 
 核心问题：NPC 的身份、知识边界、价值与经历，如何（以及为何没有）转化为它的行动与对话？失败时模型内部发生了什么？怎样修复？
 
@@ -18,6 +18,7 @@
 | [FEEDBACK_REVIEW_2026-11-20.md](FEEDBACK_REVIEW_2026-11-20.md) | 对 Gemini（两轮）、Grok 反馈的评估：吸收的品味、引用核实、细节修正 |
 | [MECH_A_PROTOCOL.md](MECH_A_PROTOCOL.md) | 机制研究 A 规约：寻址 × 查询类型 × 位置，事先写定判读标准；已运行（E41 行为、E42 白盒） |
 | [METHOD_PROTOCOL.md](METHOD_PROTOCOL.md) | 方法阶段规约：外部编译 vs 反事实特权自蒸馏，数据、指标、留出测试与判读 |
+| [DISCUSSION_2026-11-27.md](DISCUSSION_2026-11-27.md) | 讨论稿：从出发点到方法阶段第一轮的来龙去脉（现象、位置规律、盲审、机制研究 A、方法准备与第一轮结果）、现在能说什么，以及待讨论的问题与下一步 |
 | [ARGUMENT_DRAFT.md](ARGUMENT_DRAFT.md) | 论证主线：主张、证据链、替代解释、与文献的关系、候选贡献、开放问题 |
 | [EXPERIMENTS_LOG.md](EXPERIMENTS_LOG.md) | 全部实验的设计、数字与更正，按时间顺序 |
 | [DATA.md](DATA.md) | 数据来源、版本、dev / test 划分与已知问题 |

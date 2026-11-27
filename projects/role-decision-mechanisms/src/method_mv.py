@@ -136,7 +136,7 @@ elif stage == "analyze":
             for l in open(f"{D}/runs/{f}"):
                 o = json.loads(l); m = meta.get(o["id"])
                 if m is None:  # trained-model runs (method_cpsd.py score ... VER): full-story rows with ver rewritten
-                    p = o["id"].split("|"); v = p[2]; p[2] = "full"; m = meta.get("|".join(p))
+                    p = o["id"].split("|"); v = p[2]; p[2] = "view" if v.endswith("_view") else "full"; m = meta.get("|".join(p))
                     if m is None:
                         continue
                     m = dict(m, ver=v)

@@ -278,6 +278,18 @@
 | [mv_api_qc.py](mv_api_qc.py) | Second, independent blind auditor for the multi-view narratives (build_mv.py): step-5 answers, for every QC item in |
 | [analyze_mv.py](analyze_mv.py) | Base-model behaviour on the multi-view narratives (build_mv.py prompts).  usage: analyze_mv.py TAG [TAG ...] |
 
+## 方法阶段（2026-11-27 起，METHOD_PROTOCOL.md）
+
+| 文件 | 说明 |
+| --- | --- |
+| [method_mv.py](method_mv.py) | Method stage on the multi-view narratives (METHOD_PROTOCOL.md): baselines, external compilation, analysis. |
+| [method_probe.py](method_probe.py) | EC-probe (METHOD_PROTOCOL.md v2, section 4): read "does X know this segment?" from the model's own hidden state at |
+| [method_ledger.py](method_ledger.py) | EC-ledger (METHOD_PROTOCOL.md v2, section 4): one structured extraction per story -> event / witness ledger shared by |
+| [method_knp.py](method_knp.py) | KNP as a method-stage transfer set (METHOD_PROTOCOL.md section 9, v2 addendum): every third item (sorted by item |
+| [method_cpsd.py](method_cpsd.py) | CPSD-direct (METHOD_PROTOCOL.md section 4): counterfactual privileged self-distillation of the decision. |
+| [build_flip.py](build_flip.py) | Access-counterfactual pairs for the MV train / dev splits (EXPERIMENTS_LOG M4): for a probe's character and event, |
+| [gen_think.py](gen_think.py) | Greedy generation with thinking enabled (Qwen3) for judge prompts.  usage: gen_think.py MODEL IN.jsonl OUT.jsonl [max_tokens] |
+
 ## 其他
 
 | 文件 | 说明 |

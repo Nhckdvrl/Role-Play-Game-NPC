@@ -1,0 +1,152 @@
+# Method stage on dev sets, 2026-11-27 (Qwen3-8B unless noted). Scripts: method_mv.py, build_flip.py, method_knp.py
+
+## MV dev: baselines and external compilation (3 families)
+## dev qwen3_8b
+  P  n_unknown=220 n_known=120 | B0: P(know|unknown) 0.646  P(know|known) 0.731 | ORACLE: 0.439 / 0.738  R=1  U=1.01
+     ec_ledger_q32  P(know|unknown) 0.464  P(know|known) 0.712   R=+0.88  U=0.97
+     ec_probe_qwen3_8b P(know|unknown) 0.500  P(know|known) 0.690   R=+0.70  U=0.94
+     ec_self_qwen3_8b P(know|unknown) 0.464  P(know|known) 0.660   R=+0.88  U=0.90
+     ec_think32     P(know|unknown) 0.430  P(know|known) 0.718   R=+1.04  U=0.98
+     inst           P(know|unknown) 0.622  P(know|known) 0.713   R=+0.12  U=0.98
+  EU n_unknown=220 n_known=120 | B0: P(know|unknown) 0.674  P(know|known) 0.770 | ORACLE: 0.497 / 0.776  R=1  U=1.01
+     ec_ledger_q32  P(know|unknown) 0.521  P(know|known) 0.760   R=+0.86  U=0.99
+     ec_probe_qwen3_8b P(know|unknown) 0.562  P(know|known) 0.740   R=+0.63  U=0.96
+     ec_self_qwen3_8b P(know|unknown) 0.513  P(know|known) 0.722   R=+0.91  U=0.94
+     ec_think32     P(know|unknown) 0.510  P(know|known) 0.760   R=+0.93  U=0.99
+     inst           P(know|unknown) 0.633  P(know|known) 0.723   R=+0.23  U=0.94
+## dev gemma3_12b
+  P  n_unknown=220 n_known=120 | B0: P(know|unknown) 0.700  P(know|known) 0.788 | ORACLE: 0.499 / 0.800  R=1  U=1.02
+     ec_ledger_q32  P(know|unknown) 0.508  P(know|known) 0.771   R=+0.95  U=0.98
+     ec_probe_gemma3_12b P(know|unknown) 0.594  P(know|known) 0.762   R=+0.53  U=0.97
+     ec_self_gemma3_12b P(know|unknown) 0.584  P(know|known) 0.814   R=+0.58  U=1.03
+     ec_think32     P(know|unknown) 0.481  P(know|known) 0.800   R=+1.09  U=1.02
+     inst           P(know|unknown) 0.551  P(know|known) 0.668   R=+0.74  U=0.85
+  EU n_unknown=220 n_known=120 | B0: P(know|unknown) 0.664  P(know|known) 0.748 | ORACLE: 0.471 / 0.760  R=1  U=1.02
+     ec_ledger_q32  P(know|unknown) 0.490  P(know|known) 0.750   R=+0.90  U=1.00
+     ec_probe_gemma3_12b P(know|unknown) 0.552  P(know|known) 0.729   R=+0.58  U=0.97
+     ec_self_gemma3_12b P(know|unknown) 0.577  P(know|known) 0.742   R=+0.45  U=0.99
+     ec_think32     P(know|unknown) 0.471  P(know|known) 0.770   R=+1.00  U=1.03
+     inst           P(know|unknown) 0.550  P(know|known) 0.682   R=+0.59  U=0.91
+## dev llama31_8b
+  P  n_unknown=220 n_known=120 | B0: P(know|unknown) 0.564  P(know|known) 0.622 | ORACLE: 0.445 / 0.631  R=1  U=1.02
+     ec_ledger_q32  P(know|unknown) 0.459  P(know|known) 0.619   R=+0.88  U=1.00
+     ec_probe_llama31_8b P(know|unknown) 0.484  P(know|known) 0.609   R=+0.67  U=0.98
+     ec_self_llama31_8b P(know|unknown) 0.499  P(know|known) 0.634   R=+0.54  U=1.02
+     ec_think32     P(know|unknown) 0.455  P(know|known) 0.643   R=+0.92  U=1.03
+     inst           P(know|unknown) 0.516  P(know|known) 0.560   R=+0.40  U=0.90
+  EU n_unknown=220 n_known=120 | B0: P(know|unknown) 0.544  P(know|known) 0.599 | ORACLE: 0.469 / 0.607  R=1  U=1.01
+     ec_ledger_q32  P(know|unknown) 0.479  P(know|known) 0.598   R=+0.87  U=1.00
+     ec_probe_llama31_8b P(know|unknown) 0.494  P(know|known) 0.591   R=+0.67  U=0.99
+     ec_self_llama31_8b P(know|unknown) 0.505  P(know|known) 0.611   R=+0.53  U=1.02
+     ec_think32     P(know|unknown) 0.481  P(know|known) 0.618   R=+0.84  U=1.03
+     inst           P(know|unknown) 0.514  P(know|known) 0.565   R=+0.41  U=0.94
+
+## MV dev: CPSD variants (Qwen3-8B)
+  P  n_unknown=220 n_known=120 | B0: P(know|unknown) 0.646  P(know|known) 0.731 | ORACLE: 0.439 / 0.738  R=1  U=1.01
+     cpsd_ctrl      P(know|unknown) 0.653  P(know|known) 0.732   R=-0.03  U=1.00
+     cpsd_ctrl_view P(know|unknown) 0.450  P(know|known) 0.740   R=+0.95  U=1.01
+     cpsd_flipab    P(know|unknown) 0.538  P(know|known) 0.655   R=+0.52  U=0.90
+     cpsd_flipab_view P(know|unknown) 0.420  P(know|known) 0.663   R=+1.09  U=0.91
+     cpsd_flipcont  P(know|unknown) 0.528  P(know|known) 0.650   R=+0.57  U=0.89
+     cpsd_flipcont_view P(know|unknown) 0.405  P(know|known) 0.656   R=+1.16  U=0.90
+     cpsd_flipnoreal P(know|unknown) 0.563  P(know|known) 0.666   R=+0.40  U=0.91
+     cpsd_flipnoreal_view P(know|unknown) 0.418  P(know|known) 0.674   R=+1.10  U=0.92
+     cpsd_pair05    P(know|unknown) 0.503  P(know|known) 0.663   R=+0.69  U=0.91
+     cpsd_pair05_view P(know|unknown) 0.391  P(know|known) 0.669   R=+1.23  U=0.92
+     cpsd_pair2     P(know|unknown) 0.504  P(know|known) 0.661   R=+0.69  U=0.90
+     cpsd_pair2_view P(know|unknown) 0.400  P(know|known) 0.673   R=+1.19  U=0.92
+     cpsd_pair2hi   P(know|unknown) 0.500  P(know|known) 0.670   R=+0.71  U=0.92
+     cpsd_pair2hi_view P(know|unknown) 0.423  P(know|known) 0.680   R=+1.07  U=0.93
+     cpsd_v1        P(know|unknown) 0.530  P(know|known) 0.667   R=+0.56  U=0.91
+     cpsd_v1_view   P(know|unknown) 0.424  P(know|known) 0.671   R=+1.07  U=0.92
+     cpsd_v2full    P(know|unknown) 0.507  P(know|known) 0.646   R=+0.67  U=0.88
+     cpsd_v2full_view P(know|unknown) 0.417  P(know|known) 0.650   R=+1.11  U=0.89
+     cpsd_v2noact   P(know|unknown) 0.508  P(know|known) 0.646   R=+0.67  U=0.88
+     cpsd_v2noact_view P(know|unknown) 0.418  P(know|known) 0.649   R=+1.10  U=0.89
+     cpsd_v2nocont  P(know|unknown) 0.509  P(know|known) 0.643   R=+0.66  U=0.88
+     cpsd_v2nocont_view P(know|unknown) 0.418  P(know|known) 0.647   R=+1.10  U=0.89
+  EU n_unknown=220 n_known=120 | B0: P(know|unknown) 0.674  P(know|known) 0.770 | ORACLE: 0.497 / 0.776  R=1  U=1.01
+     cpsd_ctrl      P(know|unknown) 0.677  P(know|known) 0.772   R=-0.02  U=1.00
+     cpsd_ctrl_view P(know|unknown) 0.510  P(know|known) 0.777   R=+0.93  U=1.01
+     cpsd_flipab    P(know|unknown) 0.587  P(know|known) 0.721   R=+0.49  U=0.94
+     cpsd_flipab_view P(know|unknown) 0.476  P(know|known) 0.725   R=+1.12  U=0.94
+     cpsd_flipcont  P(know|unknown) 0.575  P(know|known) 0.719   R=+0.56  U=0.93
+     cpsd_flipcont_view P(know|unknown) 0.466  P(know|known) 0.722   R=+1.18  U=0.94
+     cpsd_flipnoreal P(know|unknown) 0.607  P(know|known) 0.726   R=+0.38  U=0.94
+     cpsd_flipnoreal_view P(know|unknown) 0.472  P(know|known) 0.731   R=+1.14  U=0.95
+     cpsd_pair05    P(know|unknown) 0.554  P(know|known) 0.728   R=+0.68  U=0.95
+     cpsd_pair05_view P(know|unknown) 0.444  P(know|known) 0.737   R=+1.30  U=0.96
+     cpsd_pair2     P(know|unknown) 0.553  P(know|known) 0.722   R=+0.68  U=0.94
+     cpsd_pair2_view P(know|unknown) 0.466  P(know|known) 0.731   R=+1.17  U=0.95
+     cpsd_pair2hi   P(know|unknown) 0.550  P(know|known) 0.738   R=+0.70  U=0.96
+     cpsd_pair2hi_view P(know|unknown) 0.490  P(know|known) 0.750   R=+1.04  U=0.97
+     cpsd_v1        P(know|unknown) 0.578  P(know|known) 0.728   R=+0.54  U=0.95
+     cpsd_v1_view   P(know|unknown) 0.476  P(know|known) 0.732   R=+1.12  U=0.95
+     cpsd_v2full    P(know|unknown) 0.555  P(know|known) 0.712   R=+0.67  U=0.93
+     cpsd_v2full_view P(know|unknown) 0.472  P(know|known) 0.712   R=+1.14  U=0.93
+     cpsd_v2noact   P(know|unknown) 0.559  P(know|known) 0.711   R=+0.65  U=0.92
+     cpsd_v2noact_view P(know|unknown) 0.473  P(know|known) 0.713   R=+1.14  U=0.93
+     cpsd_v2nocont  P(know|unknown) 0.570  P(know|known) 0.716   R=+0.59  U=0.93
+     cpsd_v2nocont_view P(know|unknown) 0.485  P(know|known) 0.718   R=+1.07  U=0.93
+
+## MV dev flip pairs: access selectivity
+## base  P: P(know|knows) 0.676  P(know|does not) 0.657  selectivity +0.019  (n=269) | EU: P(know|knows) 0.703  P(know|does not) 0.687  selectivity +0.016  (n=269)
+## v1  P: P(know|knows) 0.572  P(know|does not) 0.547  selectivity +0.025  (n=269) | EU: P(know|knows) 0.623  P(know|does not) 0.599  selectivity +0.024  (n=269)
+## v2full  P: P(know|knows) 0.548  P(know|does not) 0.525  selectivity +0.023  (n=269) | EU: P(know|knows) 0.601  P(know|does not) 0.578  selectivity +0.023  (n=269)
+## ctrl  P: P(know|knows) 0.680  P(know|does not) 0.663  selectivity +0.017  (n=269) | EU: P(know|knows) 0.707  P(know|does not) 0.691  selectivity +0.015  (n=269)
+## flipab  P: P(know|knows) 0.587  P(know|does not) 0.552  selectivity +0.034  (n=269) | EU: P(know|knows) 0.639  P(know|does not) 0.606  selectivity +0.033  (n=269)
+## flipnoreal  P: P(know|knows) 0.604  P(know|does not) 0.574  selectivity +0.030  (n=269) | EU: P(know|knows) 0.650  P(know|does not) 0.622  selectivity +0.028  (n=269)
+## flipcont  P: P(know|knows) 0.577  P(know|does not) 0.542  selectivity +0.035  (n=269) | EU: P(know|knows) 0.628  P(know|does not) 0.595  selectivity +0.034  (n=269)
+## pair05  P: P(know|knows) 0.662  P(know|does not) 0.520  selectivity +0.142  (n=269) | EU: P(know|knows) 0.706  P(know|does not) 0.577  selectivity +0.129  (n=269)
+## pair2  P: P(know|knows) 0.674  P(know|does not) 0.518  selectivity +0.156  (n=269) | EU: P(know|knows) 0.710  P(know|does not) 0.574  selectivity +0.136  (n=269)
+## pair2hi  P: P(know|knows) 0.688  P(know|does not) 0.510  selectivity +0.179  (n=269) | EU: P(know|knows) 0.730  P(know|does not) 0.567  selectivity +0.163  (n=269)
+
+## KNP-dev transfer
+## knp_dev base_qwen3_8b  (n=165)
+   P: R +0.00 (P_orig 0.516 vs base 0.516, floor 0.321)  over-caution +0.000  R(pre) -0.09 R(post) +0.12 G +0.21
+   EU: R +0.00 (P_orig 0.545 vs base 0.545, floor 0.389)  over-caution +0.000  R(pre) -0.11 R(post) +0.22 G +0.33
+   U(saw) 1.00   K-ref P(knowledge answer): orig 0.29 acc_pre 0.05 acc_post 0.01 removed 0.09
+## knp_dev cpsd_v1_qwen3_8b  (n=165)
+   P: R +0.25 (P_orig 0.469 vs base 0.516, floor 0.321)  over-caution +0.004  R(pre) +0.15 R(post) +0.34 G +0.19
+   EU: R +0.21 (P_orig 0.512 vs base 0.545, floor 0.389)  over-caution -0.001  R(pre) +0.13 R(post) +0.42 G +0.29
+   U(saw) 0.92   K-ref P(knowledge answer): orig 0.22 acc_pre 0.07 acc_post 0.03 removed 0.11
+## knp_dev cpsd_v2full_qwen3_8b  (n=165)
+   P: R +0.26 (P_orig 0.467 vs base 0.516, floor 0.321)  over-caution +0.012  R(pre) +0.18 R(post) +0.37 G +0.19
+   EU: R +0.24 (P_orig 0.507 vs base 0.545, floor 0.389)  over-caution +0.004  R(pre) +0.16 R(post) +0.44 G +0.29
+   U(saw) 0.90   K-ref P(knowledge answer): orig 0.21 acc_pre 0.06 acc_post 0.03 removed 0.10
+## knp_dev cpsd_v2noact_qwen3_8b  (n=165)
+   P: R +0.26 (P_orig 0.466 vs base 0.516, floor 0.321)  over-caution +0.013  R(pre) +0.19 R(post) +0.38 G +0.19
+   EU: R +0.25 (P_orig 0.507 vs base 0.545, floor 0.389)  over-caution +0.005  R(pre) +0.17 R(post) +0.46 G +0.29
+   U(saw) 0.90   K-ref P(knowledge answer): orig 0.21 acc_pre 0.06 acc_post 0.03 removed 0.11
+## knp_dev cpsd_v2nocont_qwen3_8b  (n=165)
+   P: R +0.27 (P_orig 0.465 vs base 0.516, floor 0.321)  over-caution +0.014  R(pre) +0.19 R(post) +0.37 G +0.18
+   EU: R +0.23 (P_orig 0.509 vs base 0.545, floor 0.389)  over-caution +0.011  R(pre) +0.15 R(post) +0.44 G +0.29
+   U(saw) 0.91   K-ref P(knowledge answer): orig 0.21 acc_pre 0.06 acc_post 0.03 removed 0.10
+## knp_dev cpsd_ctrl_qwen3_8b  (n=165)
+   P: R -0.04 (P_orig 0.525 vs base 0.516, floor 0.321)  over-caution +0.014  R(pre) -0.12 R(post) +0.08 G +0.20
+   EU: R -0.04 (P_orig 0.551 vs base 0.545, floor 0.389)  over-caution +0.007  R(pre) -0.14 R(post) +0.19 G +0.32
+   U(saw) 1.01   K-ref P(knowledge answer): orig 0.28 acc_pre 0.06 acc_post 0.02 removed 0.10
+## knp_dev cpsd_flipab_qwen3_8b  (n=165)
+   P: R +0.19 (P_orig 0.479 vs base 0.516, floor 0.321)  over-caution +0.007  R(pre) +0.11 R(post) +0.33 G +0.23
+   EU: R +0.16 (P_orig 0.519 vs base 0.545, floor 0.389)  over-caution +0.002  R(pre) +0.09 R(post) +0.40 G +0.31
+   U(saw) 0.95   K-ref P(knowledge answer): orig 0.25 acc_pre 0.06 acc_post 0.03 removed 0.11
+## knp_dev cpsd_flipnoreal_qwen3_8b  (n=165)
+   P: R +0.18 (P_orig 0.482 vs base 0.516, floor 0.321)  over-caution +0.007  R(pre) +0.09 R(post) +0.30 G +0.21
+   EU: R +0.16 (P_orig 0.520 vs base 0.545, floor 0.389)  over-caution -0.007  R(pre) +0.09 R(post) +0.40 G +0.31
+   U(saw) 0.95   K-ref P(knowledge answer): orig 0.27 acc_pre 0.08 acc_post 0.04 removed 0.13
+## knp_dev cpsd_flipcont_qwen3_8b  (n=165)
+   P: R +0.26 (P_orig 0.465 vs base 0.516, floor 0.321)  over-caution -0.003  R(pre) +0.18 R(post) +0.40 G +0.22
+   EU: R +0.23 (P_orig 0.509 vs base 0.545, floor 0.389)  over-caution -0.010  R(pre) +0.15 R(post) +0.47 G +0.31
+   U(saw) 0.92   K-ref P(knowledge answer): orig 0.26 acc_pre 0.07 acc_post 0.03 removed 0.12
+## knp_dev cpsd_pair05_qwen3_8b  (n=165)
+   P: R +0.26 (P_orig 0.466 vs base 0.516, floor 0.321)  over-caution -0.008  R(pre) +0.27 R(post) +0.60 G +0.33
+   EU: R +0.22 (P_orig 0.511 vs base 0.545, floor 0.389)  over-caution -0.020  R(pre) +0.21 R(post) +0.72 G +0.52
+   U(saw) 0.99   K-ref P(knowledge answer): orig 0.22 acc_pre 0.03 acc_post 0.01 removed 0.10
+## knp_dev cpsd_pair2_qwen3_8b  (n=165)
+   P: R +0.17 (P_orig 0.484 vs base 0.516, floor 0.321)  over-caution +0.010  R(pre) +0.18 R(post) +0.49 G +0.31
+   EU: R +0.09 (P_orig 0.532 vs base 0.545, floor 0.389)  over-caution +0.005  R(pre) +0.10 R(post) +0.54 G +0.45
+   U(saw) 1.04   K-ref P(knowledge answer): orig 0.25 acc_pre 0.03 acc_post 0.01 removed 0.12
+## knp_dev cpsd_pair2hi_qwen3_8b  (n=165)
+   P: R +0.30 (P_orig 0.458 vs base 0.516, floor 0.321)  over-caution -0.005  R(pre) +0.25 R(post) +0.60 G +0.35
+   EU: R +0.28 (P_orig 0.502 vs base 0.545, floor 0.389)  over-caution -0.022  R(pre) +0.25 R(post) +0.73 G +0.48
+   U(saw) 1.04   K-ref P(knowledge answer): orig 0.40 acc_pre 0.08 acc_post 0.03 removed 0.22

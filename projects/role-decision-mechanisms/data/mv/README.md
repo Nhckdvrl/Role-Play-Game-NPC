@@ -14,3 +14,5 @@
 | `mv_split.json` | 按生成批次的划分：train / dev / test = 45 / 9 / 10 批，探针 1,781 / 340 / 372。**test 留出，不在其上调任何东西** |
 
 每个故事的字段：`segments`（`sid`、`text`、`carries`）、`events`（每个角色的 `access.route` 与 `evidence_sid`）、`probes`（问题、知情 / 不知情两个选项、`correct`）。某角色的干净视图 = 删去所有 `carries` 含该角色不知道的事件的段落（`build_mv.view`）。
+| `flip_prompt.md` | 访问反事实对的编辑规格（Sonnet 5.5 子 agent） |
+| `flips.jsonl` | 访问反事实对：1,674 处（train 1,405、dev 269），每条含编辑后的完整故事、该角色的干净视图、翻转后的路线与正确答案（`src/build_flip.py`） |
