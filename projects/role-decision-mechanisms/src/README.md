@@ -289,6 +289,9 @@
 | [method_cpsd.py](method_cpsd.py) | CPSD-direct (METHOD_PROTOCOL.md section 4): counterfactual privileged self-distillation of the decision. |
 | [build_flip.py](build_flip.py) | Access-counterfactual pairs for the MV train / dev splits (EXPERIMENTS_LOG M4): for a probe's character and event, |
 | [gen_think.py](gen_think.py) | Greedy generation with thinking enabled (Qwen3) for judge prompts.  usage: gen_think.py MODEL IN.jsonl OUT.jsonl [max_tokens] |
+| [check_feedback_flip.py](check_feedback_flip.py) | 外部反馈复查（FEEDBACK_REVIEW_2026-11-27 第 2.1–2.2 节）：MV dev 翻转对的选择性按翻转方向拆开，按故事聚类 bootstrap，含干净视图参考值 |
+| [check_feedback_flip_sides.py](check_feedback_flip_sides.py) | 同上：每对两边（知道版 / 不知道版）的 P(知情选项) 在训练前后的变化 |
+| [check_feedback_overlap.py](check_feedback_overlap.py) | 同上第 2.3 节：底座泄漏与"知情选项—秘密段"词汇重合的关系（是否为上下文夹带） |
 
 ## 其他
 

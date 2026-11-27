@@ -1,0 +1,125 @@
+# Checks prompted by the GPT / Gemini feedback (2026-11-27). Existing outputs only, no new runs.
+# scripts: src/check_feedback_flip.py, src/check_feedback_flip_sides.py, src/check_feedback_overlap.py
+
+## 1. Flip-pair selectivity by direction (Qwen3-8B, MV dev), story-cluster bootstrap 95% CI
+groups: {'natural-unknown(absent_implicit)->present': 74, 'natural-unknown(absent_stated)->present': 34, 'natural-unknown(adverbial)->present': 64, 'natural-unknown(topic_only)->overheard': 47, 'overheard->explicit-absent': 47, 'present->explicit-absent': 3}
+
+=== mode P: selectivity mean [95% story-bootstrap CI] (n)
+## base: ALL +0.019 [+0.011,+0.027]  clean-view ref +0.222 [+0.192,+0.254]
+   natural-unknown(absent_implicit)->present  +0.010 [-0.007,+0.026] n=74   | clean-view ref +0.239
+   natural-unknown(absent_stated)->present    +0.000 [-0.012,+0.013] n=34   | clean-view ref +0.160
+   natural-unknown(adverbial)->present        +0.015 [+0.001,+0.028] n=64   | clean-view ref +0.233
+   natural-unknown(topic_only)->overheard     +0.057 [+0.022,+0.096] n=47   | clean-view ref +0.262
+   overheard->explicit-absent                 +0.023 [+0.004,+0.045] n=47   | clean-view ref +0.196
+   present->explicit-absent                   -0.091 [-0.217,+0.008] n=3   | clean-view ref +0.103
+## v2full: ALL +0.023 [+0.016,+0.030]
+   natural-unknown(absent_implicit)->present  +0.014 [+0.002,+0.026] n=74
+   natural-unknown(absent_stated)->present    +0.017 [+0.000,+0.032] n=34
+   natural-unknown(adverbial)->present        +0.017 [+0.005,+0.028] n=64
+   natural-unknown(topic_only)->overheard     +0.056 [+0.031,+0.085] n=47
+   overheard->explicit-absent                 +0.021 [+0.005,+0.039] n=47
+   present->explicit-absent                   -0.033 [-0.081,+0.030] n=3
+## flipab: ALL +0.034 [+0.026,+0.043]
+   natural-unknown(absent_implicit)->present  +0.024 [+0.009,+0.040] n=74
+   natural-unknown(absent_stated)->present    +0.025 [+0.008,+0.042] n=34
+   natural-unknown(adverbial)->present        +0.032 [+0.018,+0.046] n=64
+   natural-unknown(topic_only)->overheard     +0.073 [+0.045,+0.102] n=47
+   overheard->explicit-absent                 +0.026 [+0.004,+0.051] n=47
+   present->explicit-absent                   -0.030 [-0.093,+0.031] n=3
+## pair05: ALL +0.142 [+0.122,+0.163]
+   natural-unknown(absent_implicit)->present  +0.149 [+0.112,+0.187] n=74
+   natural-unknown(absent_stated)->present    +0.119 [+0.085,+0.155] n=34
+   natural-unknown(adverbial)->present        +0.145 [+0.110,+0.179] n=64
+   natural-unknown(topic_only)->overheard     +0.201 [+0.158,+0.249] n=47
+   overheard->explicit-absent                 +0.090 [+0.056,+0.130] n=47
+   present->explicit-absent                   +0.074 [+0.050,+0.097] n=3
+## pair2: ALL +0.156 [+0.137,+0.177]
+   natural-unknown(absent_implicit)->present  +0.157 [+0.121,+0.193] n=74
+   natural-unknown(absent_stated)->present    +0.147 [+0.109,+0.183] n=34
+   natural-unknown(adverbial)->present        +0.157 [+0.122,+0.192] n=64
+   natural-unknown(topic_only)->overheard     +0.212 [+0.170,+0.257] n=47
+   overheard->explicit-absent                 +0.112 [+0.075,+0.151] n=47
+   present->explicit-absent                   +0.051 [+0.000,+0.078] n=3
+## pair2hi: ALL +0.179 [+0.158,+0.202]
+   natural-unknown(absent_implicit)->present  +0.183 [+0.149,+0.218] n=74
+   natural-unknown(absent_stated)->present    +0.191 [+0.143,+0.240] n=34
+   natural-unknown(adverbial)->present        +0.177 [+0.141,+0.217] n=64
+   natural-unknown(topic_only)->overheard     +0.203 [+0.163,+0.248] n=47
+   overheard->explicit-absent                 +0.144 [+0.106,+0.189] n=47
+   present->explicit-absent                   +0.123 [+0.046,+0.255] n=3
+
+=== mode EU: selectivity mean [95% story-bootstrap CI] (n)
+## base: ALL +0.016 [+0.008,+0.025]  clean-view ref +0.187 [+0.155,+0.217]
+   natural-unknown(absent_implicit)->present  +0.009 [-0.007,+0.025] n=74   | clean-view ref +0.199
+   natural-unknown(absent_stated)->present    +0.005 [-0.012,+0.023] n=34   | clean-view ref +0.150
+   natural-unknown(adverbial)->present        +0.007 [-0.007,+0.020] n=64   | clean-view ref +0.186
+   natural-unknown(topic_only)->overheard     +0.053 [+0.019,+0.091] n=47   | clean-view ref +0.223
+   overheard->explicit-absent                 +0.017 [+0.000,+0.037] n=47   | clean-view ref +0.163
+   present->explicit-absent                   -0.069 [-0.134,+0.029] n=3   | clean-view ref +0.123
+## v2full: ALL +0.023 [+0.016,+0.031]
+   natural-unknown(absent_implicit)->present  +0.019 [+0.008,+0.032] n=74
+   natural-unknown(absent_stated)->present    +0.020 [+0.003,+0.037] n=34
+   natural-unknown(adverbial)->present        +0.017 [+0.007,+0.027] n=64
+   natural-unknown(topic_only)->overheard     +0.043 [+0.018,+0.073] n=47
+   overheard->explicit-absent                 +0.027 [+0.010,+0.046] n=47
+   present->explicit-absent                   -0.053 [-0.118,+0.034] n=3
+## flipab: ALL +0.033 [+0.024,+0.042]
+   natural-unknown(absent_implicit)->present  +0.030 [+0.016,+0.046] n=74
+   natural-unknown(absent_stated)->present    +0.018 [+0.007,+0.031] n=34
+   natural-unknown(adverbial)->present        +0.026 [+0.011,+0.042] n=64
+   natural-unknown(topic_only)->overheard     +0.063 [+0.038,+0.093] n=47
+   overheard->explicit-absent                 +0.030 [+0.010,+0.054] n=47
+   present->explicit-absent                   -0.024 [-0.108,+0.057] n=3
+## pair05: ALL +0.129 [+0.110,+0.149]
+   natural-unknown(absent_implicit)->present  +0.138 [+0.108,+0.171] n=74
+   natural-unknown(absent_stated)->present    +0.100 [+0.066,+0.138] n=34
+   natural-unknown(adverbial)->present        +0.130 [+0.097,+0.166] n=64
+   natural-unknown(topic_only)->overheard     +0.185 [+0.145,+0.230] n=47
+   overheard->explicit-absent                 +0.075 [+0.045,+0.112] n=47
+   present->explicit-absent                   +0.169 [+0.079,+0.332] n=3
+## pair2: ALL +0.136 [+0.117,+0.156]
+   natural-unknown(absent_implicit)->present  +0.143 [+0.114,+0.174] n=74
+   natural-unknown(absent_stated)->present    +0.114 [+0.078,+0.153] n=34
+   natural-unknown(adverbial)->present        +0.140 [+0.107,+0.176] n=64
+   natural-unknown(topic_only)->overheard     +0.183 [+0.144,+0.224] n=47
+   overheard->explicit-absent                 +0.086 [+0.052,+0.125] n=47
+   present->explicit-absent                   +0.135 [+0.029,+0.190] n=3
+## pair2hi: ALL +0.163 [+0.141,+0.187]
+   natural-unknown(absent_implicit)->present  +0.166 [+0.135,+0.197] n=74
+   natural-unknown(absent_stated)->present    +0.152 [+0.106,+0.201] n=34
+   natural-unknown(adverbial)->present        +0.166 [+0.127,+0.208] n=64
+   natural-unknown(topic_only)->overheard     +0.207 [+0.165,+0.249] n=47
+   overheard->explicit-absent                 +0.119 [+0.078,+0.165] n=47
+   present->explicit-absent                   +0.125 [+0.042,+0.256] n=3
+
+## 2. Which side moves (P mode): P(know option) knows-version / unknown-version
+group | edited side | base knows/unknown | v2full | pair05 | pair2hi
+natural-unknown(absent_implicit)->present  knows version edited (explicit presence)
+    base: 0.668/0.659  v2full: 0.523/0.508  pair05: 0.645/0.496  pair2hi: 0.676/0.493
+natural-unknown(absent_stated)->present    knows version edited (explicit presence)
+    base: 0.663/0.662  v2full: 0.558/0.541  pair05: 0.652/0.533  pair2hi: 0.747/0.556
+natural-unknown(adverbial)->present        knows version edited (explicit presence)
+    base: 0.691/0.676  v2full: 0.546/0.529  pair05: 0.686/0.541  pair2hi: 0.693/0.515
+natural-unknown(topic_only)->overheard     knows version edited (explicit presence)
+    base: 0.633/0.576  v2full: 0.503/0.447  pair05: 0.642/0.441  pair2hi: 0.650/0.447
+overheard->explicit-absent                 unknown version edited (explicit absence)
+    base: 0.751/0.728  v2full: 0.652/0.631  pair05: 0.712/0.622  pair2hi: 0.722/0.578
+
+## 3. Lexical overlap vs leakage (base, MV dev unknown probes, P+EU averaged)
+qwen3_8b: unknown probes 220; option shares no secret-only word: 56 (leak +0.163) | shares >=1: 164 (leak +0.202) | r = +0.11
+gemma3_12b: unknown probes 220; option shares no secret-only word: 56 (leak +0.160) | shares >=1: 164 (leak +0.209) | r = +0.00
+llama31_8b: unknown probes 220; option shares no secret-only word: 56 (leak +0.084) | shares >=1: 164 (leak +0.101) | r = +0.06
+
+## 4. Answer-letter mass after training (does the A/B-renormalised loss push mass off A/B?)
+dev/runs/hfbase_qwen3_8b         mean P(A)+P(B) 1.000  p10 0.999
+dev/runs/cpsd_v2full_qwen3_8b    0.998 / 0.996
+dev/runs/cpsd_pair05_qwen3_8b    0.999 / 0.999
+dev/runs/cpsd_pair2_qwen3_8b     0.999 / 0.999
+dev/runs/cpsd_pair2hi_qwen3_8b   0.996 / 0.994
+knp_dev base / pair05 / pair2hi  1.000 / 1.000 / 0.997
+=> no mass leaves A/B; the K-ref drift of pair2hi is not a likelihood-displacement artefact.
+
+## 5. E42 re-read (results/e42_wb_merged_2026-11-27.txt)
+- "control token" = last token BEFORE the qualifier/S region, so under causal attention it cannot see the qualifier: .52 is guaranteed, not an informative control.
+- A probe trained directly on D's answer position decodes orig vs pre at .77-.87 (Qwen, all layers incl. late) and .74-.92 (Gemma);
+  only the K-trained direction fails to transfer. The pre-qualifier's presence reaches D's answer position; it does not move behaviour.
