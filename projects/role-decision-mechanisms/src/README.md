@@ -259,6 +259,25 @@
 | [analyze_track.py](analyze_track.py) | Analyze E34. usage: analyze_track.py JUDGE_TAG [...] -> per prompt: P(No \| full) = hit, P(Yes \| saw), P(Yes \| told). |
 | [analyze_values_test.py](analyze_values_test.py) | Held-out value slice (VT): K and decision sens by owner/form, overall and per format; bootstrap CI over 12 families. |
 
+## 机制研究 A、盲审与多视角数据（E41–E42，2026-11-20 起）
+
+| 文件 | 说明 |
+| --- | --- |
+| [build_knp_addr.py](build_knp_addr.py) | Mechanism study A (MECH_A_PROTOCOL.md), behavioural part: does a query that addresses the secret S let a qualifier placed |
+| [analyze_knp_addr.py](analyze_knp_addr.py) | Analyze mechanism study A (build_knp_addr.py; MECH_A_PROTOCOL.md sections 3, 4 and 9). |
+| [mech_addr_wb.py](mech_addr_wb.py) | E42: white-box part of mechanism study A (MECH_A_PROTOCOL.md section 5), on the KNP access-qualifier stimuli |
+| [analyze_addr_wb.py](analyze_addr_wb.py) | Analysis of E42 (mech_addr_wb.py).  usage: analyze_addr_wb.py TAG[+TAG2] [...]   (reads ~/rp_mech/knp_addr/wb/) |
+| [build_audit.py](build_audit.py) | Audit sets for the judge models, labelled by two closed frontier models (blind, independent) plus a subset read |
+| [build_audit2.py](build_audit2.py) | Audit round 2 (2026-11-20): calibrate the story-blind "mention" judges condition by condition across the dialogue |
+| [build_audit3.py](build_audit3.py) | Audit round 3 (2026-11-20): more samples for the buckets that dominate the variance of the round-2 estimates. |
+| [build_audit_adj.py](build_audit_adj.py) | Blind adjudication set for audit rounds 2-3: every item where Sonnet 5.5 and step-5 disagree, mixed with a random |
+| [api_audit.py](api_audit.py) | Blind audit with a closed frontier model through an OpenAI-compatible chat API (one auditor per run). |
+| [analyze_audit.py](analyze_audit.py) | Analyze the API audits (and Claude's blind read when present). |
+| [analyze_audit2.py](analyze_audit2.py) | Analyze audit rounds 2 + 3 (build_audit2.py, build_audit3.py: same population, buckets and weights; round 3 adds |
+| [build_mv.py](build_mv.py) | Multi-view narratives with knowledge ground truth (training / dev data for the compilation methods, NEXT_STEPS step 2). |
+| [mv_api_qc.py](mv_api_qc.py) | Second, independent blind auditor for the multi-view narratives (build_mv.py): step-5 answers, for every QC item in |
+| [analyze_mv.py](analyze_mv.py) | Base-model behaviour on the multi-view narratives (build_mv.py prompts).  usage: analyze_mv.py TAG [TAG ...] |
+
 ## 其他
 
 | 文件 | 说明 |

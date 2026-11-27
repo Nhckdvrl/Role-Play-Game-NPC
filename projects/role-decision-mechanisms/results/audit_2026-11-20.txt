@@ -1,0 +1,20 @@
+## men  (100 items)  coverage step5 98, sonnet55 100, claude 40
+  agreement step5 vs sonnet55: 0.93 (kappa 0.84, n=98)
+  agreement step5 vs claude: 0.88 (kappa 0.70, n=40)
+  agreement sonnet55 vs claude: 0.90 (kappa 0.75, n=40)
+  reference (API auditors agree): 91 / 100
+  judge qwen: re-weighted precision 0.65 recall 0.27; per bucket (tp,fp,fn,tn) Q+G+(16, 7, 0, 0) Q+G-(7, 17, 0, 0) Q-G+(0, 0, 4, 18) Q-G-(0, 0, 1, 21)
+  judge gemma: re-weighted precision 0.27 recall 0.61; per bucket (tp,fp,fn,tn) Q+G+(16, 7, 0, 0) Q+G-(0, 0, 7, 17) Q-G+(4, 18, 0, 0) Q-G-(0, 0, 1, 21)
+  re-weighted reference rate of 'YES' in the pool: 0.094
+  'YES' on removed stories (should be ~0 for men): 0/31
+## act  (60 items)  coverage step5 51, sonnet55 60, claude 0
+  agreement step5 vs sonnet55: 0.65 (kappa 0.49, n=51)
+  reference (API auditors agree): 33 / 60
+  judge qwen: re-weighted precision 0.54 recall 0.92; per bucket (tp,fp,fn,tn) Q+G+(6, 3, 0, 0) Q+G-(1, 4, 0, 0) Q-G+(0, 0, 2, 7) Q-G-(0, 0, 0, 10)
+  judge gemma: re-weighted precision 0.57 recall 0.91; per bucket (tp,fp,fn,tn) Q+G+(6, 3, 0, 0) Q+G-(0, 0, 1, 4) Q-G+(2, 7, 0, 0) Q-G-(0, 0, 0, 10)
+  re-weighted reference rate of 'A' in the pool: 0.259
+  'A' on removed stories (should be ~0 for men): 3/17
+## T  (48 items)  coverage step5 47, sonnet55 48, claude 0
+  agreement step5 vs sonnet55: 0.83 (kappa 0.66, n=47)
+  reference (API auditors agree): 39 / 48
+  reference vs constructed key: 34/39

@@ -1,6 +1,6 @@
 # role-decision-mechanisms：NPC 的知识、经历与人设如何转化为决策
 
-> 状态（2026-11-18）：E1–E40 已完成并整理，暂停新实验。**总览见 [SUMMARY.md](SUMMARY.md) 第 0 节**，论证主线见 [ARGUMENT_DRAFT.md](ARGUMENT_DRAFT.md)，全部实验见 [EXPERIMENTS_LOG.md](EXPERIMENTS_LOG.md)。
+> 状态（2026-11-27）：E1–E42、判定模型盲审、多视角数据已完成，进入方法阶段（[METHOD_PROTOCOL.md](METHOD_PROTOCOL.md)）。**总览见 [SUMMARY.md](SUMMARY.md) 第 0 节**，论证主线见 [ARGUMENT_DRAFT.md](ARGUMENT_DRAFT.md)，全部实验见 [EXPERIMENTS_LOG.md](EXPERIMENTS_LOG.md)。
 
 核心问题：NPC 的身份、知识边界、价值与经历，如何（以及为何没有）转化为它的行动与对话？失败时模型内部发生了什么？怎样修复？
 
@@ -8,11 +8,16 @@
 - 知识边界的说明只有出现在信息**之后**才进入决策（11 个模型、2 个数据集），而判断不论位置都会用它。
 - 自身经历几乎不进入决策，与位置无关。
 - 设计者给出的人设则稳定进入决策。
+- 机制（E41–E42）：前置的说明已折叠进信息本身的表示，但决策在后层只取用信息内容、不构造“角色不知道”的状态；这不是问题是否点名信息（寻址）的问题，而是决策与判断走不同的路。
 - 最稳的修复是读取侧删除：用强模型判断“NPC 是否知道”，删去判为不知道的内容。
 
 | 文件 | 内容 |
 | --- | --- |
 | [SUMMARY.md](SUMMARY.md) | 阶段总结：第 0 节总览（现象、失败位置、修复、NPC 系统建议、证据强度、下一步）；第 1–3 节早期结果详述 |
+| [NEXT_STEPS.md](NEXT_STEPS.md) | 下一阶段计划（2026-11-20 修订）：统一命题“状态—策略编译鸿沟”、两项机制研究、内化编译（特权自蒸馏）与外部编译（认知状态） |
+| [FEEDBACK_REVIEW_2026-11-20.md](FEEDBACK_REVIEW_2026-11-20.md) | 对 Gemini（两轮）、Grok 反馈的评估：吸收的品味、引用核实、细节修正 |
+| [MECH_A_PROTOCOL.md](MECH_A_PROTOCOL.md) | 机制研究 A 规约：寻址 × 查询类型 × 位置，事先写定判读标准；已运行（E41 行为、E42 白盒） |
+| [METHOD_PROTOCOL.md](METHOD_PROTOCOL.md) | 方法阶段规约：外部编译 vs 反事实特权自蒸馏，数据、指标、留出测试与判读 |
 | [ARGUMENT_DRAFT.md](ARGUMENT_DRAFT.md) | 论证主线：主张、证据链、替代解释、与文献的关系、候选贡献、开放问题 |
 | [EXPERIMENTS_LOG.md](EXPERIMENTS_LOG.md) | 全部实验的设计、数字与更正，按时间顺序 |
 | [DATA.md](DATA.md) | 数据来源、版本、dev / test 划分与已知问题 |
@@ -21,11 +26,11 @@
 | [DIRECTION.md](DIRECTION.md) | 用户与 Gemini 讨论得出的研究方向说明（原文存档，2026-11-11） |
 | [results/](results/) | 各实验的汇总输出（分析脚本的打印结果） |
 | [src/](src/README.md) | 数据构造、打分、生成、机制实验与分析脚本；`src/launch/` 为集群启动脚本，`src/prefill/` 为各模型的作答前缀 |
-| [data/](data/) | 人工盲审材料（未完成） |
+| [data/](data/) | 多视角叙事数据（`mv/`，方法阶段用）、机制研究 A 的刺激（`knp_addr/`）、T 集盲审材料 |
 
 ## 复现
 
-- 环境：集群 `~/miniconda3/envs/verl-clean`（vLLM 0.11，Qwen3 / Llama / Gemma / Mistral / Phi）；Qwen3.5 需要 `fgvd` 环境，并用 `src/score_abcd_main.py` 入口（新版 vLLM 以 spawn 启动子进程，需要 `__main__` 保护）。
+- 环境：2026-11-20 起 `verl-clean`、`fgvd` 已不存在，改用 `~/miniconda3/envs/vllm`（vLLM 0.30、transformers 5.19），入口 `src/score_abcd_main.py`，需设 `VLLM_USE_FLASHINFER_SAMPLER=0` 与 `CUDA_DEVICE_ORDER=PCI_BUS_ID`。与旧环境对 E27c 的复核：平均 |Δp| 0.006，argmax 一致 99.2%。该环境没有 accelerate 与 scikit-learn（`mech_common.load` 已兼容；探针用 numpy 实现）。11-18 之前的实验用 `verl-clean`（vLLM 0.11）完成。
 - 选项打分：`src/score_abcd.py`（下一个 token 的 A–D 对数概率）。集群上实际运行的是 `~/rp_mech/lifechoice/score_abcd.py`，与此文件相同；它从当前目录读取 `prefill_<tag>.txt`（见 `src/prefill/`）。
 - 启动脚本：`src/launch/<集群目录>__<脚本名>.sh`，路径都指向集群上的 `~/rp_mech/<集群目录>/`。
 - 接口模型：StepFun step-5-preview，密钥放在 `~/.config/stepfun_api_key`（不入库），脚本为 `src/api_*.py`。
@@ -44,6 +49,9 @@
 | `knp*/`、`simpletom*/` | KNP 与 SimpleToM 上的泄漏、位置、对话、记忆列表、标注实验（E6–E37） |
 | `heart*/` | HEART 上的经历低用与人设实验（E1、E20、E31、E33、E38–E40） |
 | `api/` | step-5 接口输出 |
+| `knp_addr/`（含 `wb/`） | 机制研究 A：刺激、各模型打分、step-5、白盒输出（E41–E42） |
+| `audit/`、`audit2/`、`audit3/`、`audit_adj/` | 判定模型盲审（三轮）与我的裁决 |
+| `mv/` | 多视角叙事的生成、盲审、提示与评测（入库副本见 `data/mv/`） |
 
 与其他工作的边界：
 - `projects/reason-sensitive-roleplay`：研究多轮对话中依据证据改变决定的训练方法；本项目研究角色条件决策的机制与修复，不以训练为主。

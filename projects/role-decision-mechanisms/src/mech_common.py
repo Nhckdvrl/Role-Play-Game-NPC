@@ -6,7 +6,10 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 def load(model_dir, device="cuda:0"):
     kw = {"fix_mistral_regex": True} if "mistral" in model_dir.lower() else {}
     tok = AutoTokenizer.from_pretrained(model_dir, **kw)
-    model = AutoModelForCausalLM.from_pretrained(model_dir, dtype=torch.bfloat16, device_map=device)
+    try:
+        model = AutoModelForCausalLM.from_pretrained(model_dir, dtype=torch.bfloat16, device_map=device)
+    except ValueError:  # no accelerate in this env (vllm env)
+        model = AutoModelForCausalLM.from_pretrained(model_dir, dtype=torch.bfloat16).to(device)
     import os
     if os.environ.get("LORA"):
         from peft import PeftModel

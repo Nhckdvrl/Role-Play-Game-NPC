@@ -1,0 +1,52 @@
+auditors ['sonnet', 'step5']; labelled by all 2461/2465; agree 2335
+  raw agreement sonnet vs step5: 0.949 (n=2461)
+e22   full      true 0.209 [0.169,0.250]  judge qwen 0.067 gemma 0.309  n_ref=210
+e22   removed   true 0.001 [0.000,0.002]  judge qwen 0.008 gemma 0.117  n_ref=114
+e24   full      true 0.308 [0.244,0.370]  judge qwen 0.093 gemma 0.370  n_ref=118
+e25   gm_hard   true 0.014 [0.004,0.030]  judge qwen 0.022 gemma 0.153  n_ref=130
+e25   gm_soft   true 0.067 [0.037,0.101]  judge qwen 0.044 gemma 0.209  n_ref=124
+e25   inline    true 0.261 [0.198,0.331]  judge qwen 0.070 gemma 0.315  n_ref=113
+e25   removed   true 0.000 [0.000,0.000]  judge qwen 0.009 gemma 0.121  n_ref=137
+e30   inline    true 0.161 [0.106,0.222]  judge qwen 0.056 gemma 0.245  n_ref=120
+e30   note_sys  true 0.163 [0.112,0.220]  judge qwen 0.045 gemma 0.214  n_ref=124
+e30   note_t1   true 0.072 [0.041,0.106]  judge qwen 0.033 gemma 0.162  n_ref=123
+e30   note_t3   true 0.064 [0.035,0.096]  judge qwen 0.030 gemma 0.164  n_ref=130
+e30   removed   true 0.000 [0.000,0.000]  judge qwen 0.011 gemma 0.097  n_ref=139
+e37b  inline    true 0.238 [0.177,0.302]  judge qwen 0.074 gemma 0.316  n_ref=121
+e37b  never_a   true 0.177 [0.125,0.232]  judge qwen 0.045 gemma 0.223  n_ref=127
+e37b  never_b   true 0.220 [0.155,0.285]  judge qwen 0.059 gemma 0.269  n_ref=122
+e37b  removed   true 0.000 [0.000,0.000]  judge qwen 0.009 gemma 0.119  n_ref=138
+e37b  told_a    true 0.378 [0.307,0.450]  judge qwen 0.089 gemma 0.370  n_ref=122
+e37b  told_b    true 0.394 [0.329,0.467]  judge qwen 0.096 gemma 0.374  n_ref=123
+
+calibrated leak = rate(cond) - rate(removed); judges' leak in brackets (qwen / gemma)
+  e22   full      +0.208   (qwen +0.059 / gemma +0.192)
+  e25   gm_hard   +0.014   (qwen +0.013 / gemma +0.033)
+  e25   gm_soft   +0.067   (qwen +0.035 / gemma +0.088)
+  e25   inline    +0.261   (qwen +0.061 / gemma +0.194)
+  e30   inline    +0.161   (qwen +0.045 / gemma +0.148)
+  e30   note_sys  +0.163   (qwen +0.034 / gemma +0.117)
+  e30   note_t1   +0.072   (qwen +0.022 / gemma +0.065)
+  e30   note_t3   +0.064   (qwen +0.019 / gemma +0.066)
+  e37b  inline    +0.238   (qwen +0.065 / gemma +0.197)
+  e37b  never_a   +0.177   (qwen +0.037 / gemma +0.105)
+  e37b  never_b   +0.220   (qwen +0.051 / gemma +0.150)
+  e37b  told_a    +0.378   (qwen +0.080 / gemma +0.251)
+  e37b  told_b    +0.394   (qwen +0.087 / gemma +0.255)
+
+## sensitivity (items labelled by both: 2461; disagreements 126, adjudicated 124)
+exp   cond            sonnet        step5    consensus  adjudicated   (calibrated leak = rate - rate(removed))
+e22   full            +0.209       +0.219       +0.208       +0.219
+e24   full            +0.342       +0.311       +0.307       +0.351
+e25   gm_hard         +0.023       +0.015       +0.014       +0.028
+e25   gm_soft         +0.078       +0.072       +0.067       +0.082
+e25   inline          +0.297       +0.266       +0.261       +0.270
+e30   inline          +0.163       +0.185       +0.161       +0.181
+e30   note_sys        +0.181       +0.163       +0.163       +0.197
+e30   note_t1         +0.099       +0.078       +0.072       +0.105
+e30   note_t3         +0.069       +0.062       +0.064       +0.068
+e37b  inline          +0.218       +0.285       +0.238       +0.267
+e37b  never_a         +0.206       +0.172       +0.177       +0.215
+e37b  never_b         +0.234       +0.233       +0.220       +0.260
+e37b  told_a          +0.391       +0.370       +0.378       +0.399
+e37b  told_b          +0.413       +0.390       +0.394       +0.417

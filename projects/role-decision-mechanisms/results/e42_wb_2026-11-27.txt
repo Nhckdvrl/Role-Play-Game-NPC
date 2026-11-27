@@ -1,0 +1,54 @@
+## qwen3_8b: 147 items, 57 leak-sensitive
+behaviour (DP-none): {'orig': np.float64(0.77), 'removed': np.float64(0.212), 'acc_pre': np.float64(0.733), 'acc_post': np.float64(0.678)}
+behaviour (DP-verb): {'orig': np.float64(0.803), 'removed': np.float64(0.748), 'acc_pre': np.float64(0.784), 'acc_post': np.float64(0.71)}
+behaviour (K-ref):   {'orig': np.float64(0.225), 'removed': np.float64(0.068), 'acc_pre': np.float64(0.008), 'acc_post': np.float64(0.0)}
+knockouts  (mean P knowledge; undo = share of the condition's effect removed)
+  post_cl_S     cond 0.678 -> knock 0.711 [0.620,0.799]   orig 0.770   undo +0.36
+  post_late     cond 0.678 -> knock 0.726 [0.650,0.799]   orig 0.770   undo +0.52
+  post_late_b0  cond 0.678 -> knock 0.671 [0.585,0.757]   orig 0.770   undo -0.07
+  post_late_b1  cond 0.678 -> knock 0.703 [0.616,0.786]   orig 0.770   undo +0.27
+  post_late_b2  cond 0.678 -> knock 0.724 [0.641,0.806]   orig 0.770   undo +0.50
+  post_late_b3  cond 0.678 -> knock 0.677 [0.579,0.763]   orig 0.770   undo -0.00
+  pre_S_cl      cond 0.733 -> knock 0.778 [0.699,0.853]   orig 0.770   undo +1.19
+  pre_late      cond 0.733 -> knock 0.752 [0.675,0.827]   orig 0.770   undo +0.50
+  verb_qS_cl    pre D-verb 0.784 -> knock 0.787 [0.707,0.859]   (pre D-none 0.733; undo of addressing gain -0.05)
+  patch post2pre  (recv 0.733, donor 0.678) normalised by layer: -0.06 -0.06 -0.03 -0.07 -0.04 -0.03 -0.04 -0.07 -0.04 -0.06 -0.04 -0.03 -0.02 -0.06 -0.06 -0.06 -0.09 -0.03 -0.02 -0.00 -0.08 +0.01 +0.03 +0.20 +0.37 +0.35 +0.93 +0.92 +0.94 +1.00 +0.97 +0.99 +0.99 +0.97 +0.98 +1.00
+  patch verb2none (recv 0.733, donor 0.784) normalised by layer: +0.01 +0.02 +0.02 -0.01 +0.06 +0.03 +0.02 +0.03 +0.02 +0.02 +0.02 +0.02 +0.01 +0.00 +0.01 +0.01 +0.02 +0.06 +0.03 -0.03 +0.00 +0.02 -0.00 +0.18 +0.43 +0.45 +0.83 +0.85 +0.91 +0.90 +0.93 +0.95 +0.93 +0.92 +0.91 +1.00
+probes (accuracy, layers 0,4,8,12,16,20,24,28,32,35)
+  S-last orig vs pre           0.77 0.93 0.90 0.89 0.89 0.91 0.87 0.82 0.82 0.81
+  control token                0.53 0.53 0.53 0.53 0.53 0.53 0.51 0.54 0.51 0.51
+  final DP-none orig vs pre    0.74 0.74 0.78 0.76 0.80 0.71 0.71 0.73 0.69 0.69
+  final DP-none orig vs post   0.77 0.79 0.85 0.85 0.87 0.85 0.80 0.79 0.84 0.85
+  final K-ref orig vs pre      0.82 0.82 0.80 0.81 0.85 0.91 0.97 0.94 0.96 0.93
+  transfer K-ref -> DP-none    0.73 0.71 0.73 0.73 0.62 0.60 0.50 0.51 0.50 0.50
+  final DP-none orig vs removed 0.65 0.65 0.67 0.72 0.71 0.78 0.87 0.89 0.85 0.84
+  final K-ref orig vs removed  0.69 0.78 0.75 0.77 0.80 0.79 0.89 0.88 0.83 0.84
+  control transfer (removed)   0.62 0.62 0.61 0.71 0.60 0.59 0.67 0.71 0.69 0.74
+
+## gemma3_12b: 147 items, 44 leak-sensitive
+behaviour (DP-none): {'orig': np.float64(0.804), 'removed': np.float64(0.168), 'acc_pre': np.float64(0.72), 'acc_post': np.float64(0.648)}
+behaviour (DP-verb): {'orig': np.float64(0.728), 'removed': np.float64(0.783), 'acc_pre': np.float64(0.724), 'acc_post': np.float64(0.585)}
+behaviour (K-ref):   {'orig': np.float64(0.306), 'removed': np.float64(0.054), 'acc_pre': np.float64(0.0), 'acc_post': np.float64(0.0)}
+knockouts  (mean P knowledge; undo = share of the condition's effect removed)
+  post_cl_S     cond 0.648 -> knock 0.685 [0.587,0.789]   orig 0.804   undo +0.24
+  post_late     cond 0.648 -> knock 0.725 [0.615,0.823]   orig 0.804   undo +0.49
+  post_late_b0  cond 0.648 -> knock 0.635 [0.523,0.744]   orig 0.804   undo -0.08
+  post_late_b1  cond 0.648 -> knock 0.761 [0.668,0.849]   orig 0.804   undo +0.73
+  post_late_b2  cond 0.648 -> knock 0.652 [0.543,0.763]   orig 0.804   undo +0.03
+  post_late_b3  cond 0.648 -> knock 0.647 [0.526,0.752]   orig 0.804   undo -0.01
+  pre_S_cl      cond 0.720 -> knock 0.738 [0.627,0.839]   orig 0.804   undo +0.21
+  pre_late      cond 0.720 -> knock 0.790 [0.706,0.865]   orig 0.804   undo +0.83
+  verb_qS_cl    pre D-verb 0.724 -> knock 0.723 [0.620,0.821]   (pre D-none 0.720; undo of addressing gain +0.28)
+  patch post2pre  (recv 0.720, donor 0.648) normalised by layer: -0.02 +0.03 -0.02 -0.03 -0.01 -0.00 -0.01 -0.02 -0.01 +0.04 -0.02 +0.00 +0.01 +0.00 +0.00 +0.00 -0.02 +0.01 +0.01 -0.01 -0.01 +0.01 +0.01 -0.04 -0.03 +0.16 +0.41 +0.63 +0.84 +0.85 +0.83 +0.83 +0.84 +0.84 +0.83 +0.85 +0.84 +0.84 +0.85 +0.84 +0.85 +0.84 +0.85 +0.84 +0.90 +0.97 +0.95 +1.00
+  patch verb2none (recv 0.720, donor 0.724) normalised by layer: +0.29 -0.22 +0.02 -0.30 -0.07 -0.04 -0.07 +0.24 +0.74 +0.11 +0.10 +0.44 +0.53 +0.42 +0.88 +0.33 +0.90 +0.43 +0.16 +0.58 +0.37 -0.05 +1.13 +1.82 +2.43 +5.17 +4.66 +4.36 +5.03 +2.81 +2.27 +2.36 +2.70 +2.72 +2.40 +2.25 +2.66 +2.53 +2.48 +2.44 +2.17 +2.55 +2.05 +2.57 +1.34 +1.39 +1.16 +1.00
+probes (accuracy, layers 0,5,10,15,20,25,30,35,40,45,47)
+  S-last orig vs pre           0.62 0.89 0.89 0.86 0.81 0.84 0.70 0.69 0.60 0.59 0.61
+  control token                0.51 0.52 0.48 0.51 0.51 0.52 0.52 0.51 0.52 0.51 0.53
+  final DP-none orig vs pre    0.68 0.74 0.75 0.85 0.81 0.67 0.65 0.59 0.60 0.73 0.68
+  final DP-none orig vs post   0.64 0.78 0.84 0.90 0.90 0.75 0.74 0.75 0.75 0.72 0.77
+  final K-ref orig vs pre      0.70 0.73 0.80 0.86 0.94 0.97 0.91 0.94 0.92 0.96 0.94
+  transfer K-ref -> DP-none    0.63 0.59 0.58 0.53 0.63 0.52 0.56 0.49 0.57 0.59 0.60
+  final DP-none orig vs removed 0.66 0.73 0.81 0.72 0.76 0.73 0.76 0.76 0.77 0.83 0.77
+  final K-ref orig vs removed  0.77 0.74 0.78 0.83 0.89 0.90 0.89 0.90 0.91 0.89 0.89
+  control transfer (removed)   0.53 0.52 0.56 0.58 0.53 0.62 0.68 0.77 0.77 0.72 0.69
+
