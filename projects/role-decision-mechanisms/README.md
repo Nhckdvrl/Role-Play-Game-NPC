@@ -1,6 +1,6 @@
 # role-decision-mechanisms：NPC 的知识、经历与人设如何转化为决策
 
-> 状态（2026-11-27 晚）：E1–E42、判定模型盲审、多视角数据已完成；方法阶段第一轮（开发集）完成，暂停讨论（[DISCUSSION_2026-11-27.md](DISCUSSION_2026-11-27.md)）。**总览见 [SUMMARY.md](SUMMARY.md) 第 0 节**，论证主线见 [ARGUMENT_DRAFT.md](ARGUMENT_DRAFT.md)，全部实验见 [EXPERIMENTS_LOG.md](EXPERIMENTS_LOG.md)。
+> 状态（2026-11-27 晚）：E1–E42、判定模型盲审、多视角数据已完成；方法阶段第一轮（开发集）完成，暂停讨论（[DISCUSSION_2026-11-27.md](DISCUSSION_2026-11-27.md)）；11-28 完成外部意见评估与阶段 1–3，最新讨论稿见 [DISCUSSION_2026-11-28.md](DISCUSSION_2026-11-28.md)。**总览见 [SUMMARY.md](SUMMARY.md) 第 0 节**，论证主线见 [ARGUMENT_DRAFT.md](ARGUMENT_DRAFT.md)，全部实验见 [EXPERIMENTS_LOG.md](EXPERIMENTS_LOG.md)。
 
 核心问题：NPC 的身份、知识边界、价值与经历，如何（以及为何没有）转化为它的行动与对话？失败时模型内部发生了什么？怎样修复？
 
@@ -16,9 +16,11 @@
 | [SUMMARY.md](SUMMARY.md) | 阶段总结：第 0 节总览（现象、失败位置、修复、NPC 系统建议、证据强度、下一步）；第 1–3 节早期结果详述 |
 | [NEXT_STEPS.md](NEXT_STEPS.md) | 下一阶段计划（2026-11-20 修订）：统一命题“状态—策略编译鸿沟”、两项机制研究、内化编译（特权自蒸馏）与外部编译（认知状态） |
 | [FEEDBACK_REVIEW_2026-11-20.md](FEEDBACK_REVIEW_2026-11-20.md) | 对 Gemini（两轮）、Grok 反馈的评估：吸收的品味、引用核实、细节修正 |
+| [FEEDBACK_REVIEW_2026-11-28.md](FEEDBACK_REVIEW_2026-11-28.md) | 第三、四轮外部意见的评估：条件化还是修正、旁白注的含义（第四轮撤回"第二条路"）、修补数字的正确读法、训练数据偏斜、角色视角下的不可区分性与信息影响矩阵、定稿的阶段 4 计划（第 6.8 节） |
 | [FEEDBACK_REVIEW_2026-11-27.md](FEEDBACK_REVIEW_2026-11-27.md) | 对 GPT、Gemini 关于 11-27 讨论稿意见的核查与批判性评估：论文核查总表、用现有数据做的复查（配对损失的选择性来自显式在场线索、E42 对照更正）、逐条取舍、修订后的下一步与待决问题 |
 | [MECH_A_PROTOCOL.md](MECH_A_PROTOCOL.md) | 机制研究 A 规约：寻址 × 查询类型 × 位置，事先写定判读标准；已运行（E41 行为、E42 白盒） |
 | [METHOD_PROTOCOL.md](METHOD_PROTOCOL.md) | 方法阶段规约：外部编译 vs 反事实特权自蒸馏，数据、指标、留出测试与判读 |
+| [DISCUSSION_2026-11-28.md](DISCUSSION_2026-11-28.md) | 最新讨论稿：外部意见与阶段 1–3 之后的现状（对自然访问不敏感、识别 vs 执行、后置组合、训练捷径、外部编译迁移）、撤回的说法、论文草案结构与待决问题 |
 | [DISCUSSION_2026-11-27.md](DISCUSSION_2026-11-27.md) | 讨论稿：从出发点到方法阶段第一轮的来龙去脉（现象、位置规律、盲审、机制研究 A、方法准备与第一轮结果）、现在能说什么，以及待讨论的问题与下一步 |
 | [ARGUMENT_DRAFT.md](ARGUMENT_DRAFT.md) | 论证主线：主张、证据链、替代解释、与文献的关系、候选贡献、开放问题 |
 | [EXPERIMENTS_LOG.md](EXPERIMENTS_LOG.md) | 全部实验的设计、数字与更正，按时间顺序 |

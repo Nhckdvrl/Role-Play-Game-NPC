@@ -292,6 +292,12 @@
 | [check_feedback_flip.py](check_feedback_flip.py) | 外部反馈复查（FEEDBACK_REVIEW_2026-11-27 第 2.1–2.2 节）：MV dev 翻转对的选择性按翻转方向拆开，按故事聚类 bootstrap，含干净视图参考值 |
 | [check_feedback_flip_sides.py](check_feedback_flip_sides.py) | 同上：每对两边（知道版 / 不知道版）的 P(知情选项) 在训练前后的变化 |
 | [check_feedback_overlap.py](check_feedback_overlap.py) | 同上第 2.3 节：底座泄漏与"知情选项—秘密段"词汇重合的关系（是否为上下文夹带） |
+| [stage1_selectivity.py](stage1_selectivity.py) | 分阶段计划阶段 1：三个家族的翻转对选择性，按方向、两边分别报 |
+| [method_oracle.py](method_oracle.py) | 阶段 2：K 提示（kbuild）、oracle 阶梯（ladder：正确 / 错误访问说明 × 位置、自己的 K、访问表）、analyze、交叉表（cross：写明 / 隐含 × 底座 K 对 / 错） |
+| [mech_scope.py](mech_scope.py) | 阶段 3：交叉作用域（同一角色两个事件，说明只加给一个，前 / 后 / 末尾） |
+| [mech_addr_wb2.py](mech_addr_wb2.py) | 阶段 3：E42 补实验（等长对照、S 之后的对照 token、K 与 D 的说明句→S 切断、说明句末 token 的反事实修补） |
+| [analyze_addr_wb2.py](analyze_addr_wb2.py) | 上一项的分析 |
+| [method_knp_ec.py](method_knp_ec.py) | 外部编译（32B 事件—见证账本）在 KNP-dev 上：提示、删句、R / U |
 
 ## 其他
 

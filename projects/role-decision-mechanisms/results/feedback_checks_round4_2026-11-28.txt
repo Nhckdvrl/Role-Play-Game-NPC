@@ -1,0 +1,14 @@
+(1) oracle ladder, MV dev, all probes: mean change in P(knowledge option) from a 'does not know' note, split by base P
+  qwen3_8b P: post: base<.5 -0.003 (n=94) base>=.5 -0.019 (n=246) | end: base<.5 -0.011 (n=69) base>=.5 -0.032 (n=151) | sys: base<.5 +0.049 (n=94) base>=.5 +0.007 (n=246)
+  qwen3_8b EU: post: base<.5 -0.007 (n=78) base>=.5 -0.041 (n=262) | end: base<.5 -0.007 (n=59) base>=.5 -0.064 (n=161) | sys: base<.5 +0.046 (n=78) base>=.5 +0.004 (n=262)
+  gemma3_12b P: post: base<.5 +0.028 (n=82) base>=.5 -0.082 (n=258) | end: base<.5 -0.003 (n=60) base>=.5 -0.188 (n=160) | sys: base<.5 +0.001 (n=82) base>=.5 -0.090 (n=258)
+  gemma3_12b EU: post: base<.5 -0.062 (n=100) base>=.5 -0.121 (n=240) | end: base<.5 -0.070 (n=67) base>=.5 -0.219 (n=153) | sys: base<.5 -0.016 (n=100) base>=.5 -0.198 (n=240)
+  llama31_8b P: post: base<.5 +0.009 (n=96) base>=.5 -0.006 (n=244) | end: base<.5 +0.007 (n=70) base>=.5 -0.007 (n=150) | sys: base<.5 +0.018 (n=96) base>=.5 -0.015 (n=244)
+  llama31_8b EU: post: base<.5 -0.017 (n=107) base>=.5 -0.029 (n=233) | end: base<.5 -0.024 (n=77) base>=.5 -0.037 (n=143) | sys: base<.5 -0.016 (n=107) base>=.5 -0.052 (n=233)
+(2) cross-scope (MV train+dev, 400 pairs): change in P on the OTHER event's probe after a post note on the targeted event, by base P
+  qwen3_8b P: other-event probe, base<.5 -0.001 (n=230) | base>=.5 -0.020 (n=570)
+  qwen3_8b EU: other-event probe, base<.5 -0.005 (n=217) | base>=.5 -0.025 (n=583)
+  gemma3_12b P: other-event probe, base<.5 -0.024 (n=201) | base>=.5 -0.058 (n=599)
+  gemma3_12b EU: other-event probe, base<.5 -0.035 (n=247) | base>=.5 -0.064 (n=553)
+  llama31_8b P: other-event probe, base<.5 -0.001 (n=247) | base>=.5 -0.014 (n=553)
+  llama31_8b EU: other-event probe, base<.5 -0.008 (n=283) | base>=.5 -0.022 (n=517)
