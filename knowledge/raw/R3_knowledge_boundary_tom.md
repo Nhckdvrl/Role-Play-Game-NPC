@@ -75,6 +75,7 @@
 - **锚定—调整。** Epley、Keysar：人以自己的知识为锚，向他人视角调整不足；叙事式反馈能减少自我中心偏差，单纯的准确率反馈不能。
 - **知识诅咒的人类效应不稳。** Ryskin 与 Brown-Schmidt 的大规模复现中，7 次里只有 3 次显著。Birch & Bloom 2007 是 LLM 复现的范式来源。
 - **理解即接受。** Gilbert 1991（Spinozan 模型）和 Gilbert, Tafarodi & Malone 1993：被标为假的信息在认知负荷下仍影响量刑，"不信"是事后、费力、容易被打断的第二步。人类研究常发现事前警告优于事后更正，我们在 LLM 决策中看到的方向相反；Gilbert 原文是否操纵了标签时序，尚未核实。持续影响效应：更正能减弱、但不能消除错误信息的影响。
+  - **（2026-11-29 更正，见 `projects/role-decision-mechanisms/reading_notes/08k_round10_checks.md`）**：Gilbert 1993 操纵的是认知负荷，不是标签时序；Gilbert 1990 研究 2 操纵了标签前 / 后，位置无效应。"人类研究常发现事前警告优于事后更正"只得到部分支持（Ecker 2010 只有事前警告条件，不是时序对照）。
 - **要求忽略。** Steblay et al. 2006 元分析（48 项研究，8,474 人）：要求陪审团忽略不可采信证据的指示基本无效。证据因"不可信"被排除时，陪审员能做到忽略；因程序原因被排除时（证据本身真实），他们照样使用。"角色不可能知道"属于程序性排除。
 - **心理污染与纠正。** Wilson & Brekke 1994：纠正需要觉察、知道方向和大小、有动机、有能力控制，结果可能纠正不足、过度纠正或不调整。Wardlow Lane et al. 2006：要求说话者隐瞒私有物体，反而让他们更多提到它；Liersch & Wardlow Lane 2012 发现，指令加金钱激励时泄漏最多。Wegner 1994 的 ironic process 预测被压制的内容更易出现，方向是"同向"，与"过度回避"不同，引用时不要混用。
 - **来源监控与发展心理学。** Johnson, Hashtroudi & Lindsay 1993 提出 Source Monitoring Framework；Hogrefe, Wimmer & Perner 1986 区分无知与错误信念；Ruffman 1996 提出 "ignorance = getting it wrong" 规则。
