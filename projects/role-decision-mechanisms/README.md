@@ -1,6 +1,11 @@
 # role-decision-mechanisms：NPC 的知识、经历与人设如何转化为决策
 
-> 状态（2026-11-27 晚）：E1–E42、判定模型盲审、多视角数据已完成；方法阶段第一轮（开发集）完成，暂停讨论（[DISCUSSION_2026-11-27.md](DISCUSSION_2026-11-27.md)）；11-28 完成外部意见评估与阶段 1–3，讨论稿见 [DISCUSSION_2026-11-28.md](DISCUSSION_2026-11-28.md)；11-28 晚完成第三、四轮意见评估与阶段 4（推理部分），讨论稿见 [DISCUSSION_2026-11-28b.md](DISCUSSION_2026-11-28b.md)；第五轮之后的集中讨论稿见 [DISCUSSION_2026-11-28c.md](DISCUSSION_2026-11-28c.md)。**总览见 [SUMMARY.md](SUMMARY.md) 第 0 节**，论证主线见 [ARGUMENT_DRAFT.md](ARGUMENT_DRAFT.md)，全部实验见 [EXPERIMENTS_LOG.md](EXPERIMENTS_LOG.md)。
+> 状态（2026-11-29 晚）：
+> - **第一部分（现象与机制）**：Freeze 1 在预注册的留出测试集上一次运行，C1–C5 全部通过（[FREEZE1_PROTOCOL.md](FREEZE1_PROTOCOL.md)，结果 `results/freeze1_test_2026-11-29.txt`）。
+> - **第二部分（学习与调用）**：在开发数据上，两个家族都显示：行动监督比认知监督迁移更广；训练后的模型不会依据问题选择视角（门控 / 过度应用）；行动、世界、信念三类问题对照训练可修复；合成数据与自然金标准数据合并后收益都保留。
+> - **当前讨论稿**：[DISCUSSION_2026-11-29b.md](DISCUSSION_2026-11-29b.md)（按知识库重写）；第十轮外部意见评估见 [FEEDBACK_REVIEW_2026-11-29c.md](FEEDBACK_REVIEW_2026-11-29c.md)。
+> - **Freeze 2**（训练方法）：规约见 [FREEZE2_PROTOCOL.md](FREEZE2_PROTOCOL.md)。
+> - **领域认知**：见仓库知识库 [knowledge/](../../knowledge/README.md)。总览见 [SUMMARY.md](SUMMARY.md) 第 0 节（截至 11-28），全部实验见 [EXPERIMENTS_LOG.md](EXPERIMENTS_LOG.md)。
 
 核心问题：NPC 的身份、知识边界、价值与经历，如何（以及为何没有）转化为它的行动与对话？失败时模型内部发生了什么？怎样修复？
 
@@ -21,7 +26,8 @@
 | [MECH_A_PROTOCOL.md](MECH_A_PROTOCOL.md) | 机制研究 A 规约：寻址 × 查询类型 × 位置，事先写定判读标准；已运行（E41 行为、E42 白盒） |
 | [METHOD_PROTOCOL.md](METHOD_PROTOCOL.md) | 方法阶段规约：外部编译 vs 反事实特权自蒸馏，数据、指标、留出测试与判读 |
 | [DISCUSSION_2026-11-29b.md](DISCUSSION_2026-11-29b.md) | 最新集中讨论稿：视角选择（门控 / 过度应用，两个家族）、三类问题对照训练修复、内容迁移金标准与合成数据的互补、最终配方 |
-| [FREEZE2_PROTOCOL.md](FREEZE2_PROTOCOL.md) | Freeze 2 规约草案（训练方法；M1–M4；diag7 类型级留出包装、KNP-test、MV test） |
+| [FEEDBACK_REVIEW_2026-11-29c.md](FEEDBACK_REVIEW_2026-11-29c.md) | 第十轮外部意见评估：双柱结构、M2 两个失败方向、同预算对照、阈值校准、人类时序文献更正 |
+| [FREEZE2_PROTOCOL.md](FREEZE2_PROTOCOL.md) | Freeze 2 规约（训练方法；M1–M4；diag7 类型级留出包装、KNP-test、MV test） |
 | [FEEDBACK_REVIEW_2026-11-29b.md](FEEDBACK_REVIEW_2026-11-29b.md) | 第九轮外部意见评估：文献核查、DiD、MV 按访问类型、diag6、任务接口移植 |
 | [DISCUSSION_2026-11-29.md](DISCUSSION_2026-11-29.md) | 集中讨论稿：Freeze 1 测试结果（C1–C5 全部通过）、训练迁移被扮演框架下的模板门控、外壳多样化修复、内容迁移仍是开放问题、种子 |
 | [FREEZE1_PROTOCOL.md](FREEZE1_PROTOCOL.md) | Freeze 1 规约（现象与机制，测试集一次运行）；结果 results/freeze1_test_2026-11-29.txt |

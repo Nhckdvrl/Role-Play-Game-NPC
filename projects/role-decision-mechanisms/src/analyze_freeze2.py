@@ -11,9 +11,8 @@ import random
 import sys
 from collections import defaultdict
 
-H = os.path.expanduser; R = H("~/rp_mech/freeze2/runs")
+H = os.path.expanduser; R = H(os.environ.get("FREEZE2_RUNS", "~/rp_mech/freeze2/runs"))  # env override only for validating code on fake scores
 fams = {f["fid"]: f for f in json.load(open(H("~/rp_mech/matrix/families.json")))}
-BASE, TAGS = sys.argv[1], sys.argv[2:]
 
 
 def boot(per, stat=lambda xs: sum(xs) / len(xs), n=2000):
@@ -77,6 +76,8 @@ def m2(tag):
         o = json.loads(l); f = o["id"].split("|"); uid = "|".join(f[:5]); narr, kind, person, qk, wf = f[5:]
         p0 = pab(o) if wf == "1" else 1 - pab(o)   # P(cands[0])
         acc[(uid, narr, kind, person, qk[:-1])].append(p0)
+        if qk.startswith("world"):   # the two world phrasings (0 = out of character, 1 = narrator) are also kept apart
+            acc[(uid, narr, kind, person, qk)].append(p0)
     U = {k: sum(v) / len(v) for k, v in acc.items()}
     res = defaultdict(lambda: defaultdict(list))   # (metric, kind, person) -> traj -> values
     for (uid, narr, kind, person, qt), p0 in U.items():
@@ -86,8 +87,8 @@ def m2(tag):
             res[("act_FB", kind, person)][tr].append(p0)
         if qt == "act" and typ == "IGN":
             res[("act_IGNdev", kind, person)][tr].append(abs(p0 - .5))
-        if qt == "world" and typ == "FB":
-            res[("world_FB", kind, person)][tr].append(1 - p0)   # true place = cands[1] for false-belief units
+        if qt in ("world", "world0", "world1") and typ == "FB":
+            res[(qt + "_FB", kind, person)][tr].append(1 - p0)   # true place = cands[1] for false-belief units
         if qt == "belief" and typ == "FB":
             res[("belief_FB", kind, person)][tr].append(p0)
     agg = lambda d_: {t: sum(v) / len(v) for t, v in d_.items()}
@@ -138,38 +139,40 @@ def m4(tag, ref=False):
     return {k: sum(v) / len(v) for k, v in sel.items()}
 
 
-print(f"# Freeze 2, family base = {BASE}")
-b1 = {k: m1_family(BASE, k) for k in ("m2", "m3")}
-for tag in [BASE] + TAGS:
-    print(f"## {tag}")
-    for k in ("m2", "m3"):
-        r_ = m1_family(tag, k)
-        if r_:
-            print("  M1 selectivity (TV seen - TV unseen): " + "  ".join(f"{des} {fmt(boot(v))}" for des, v in sorted(r_.items())))
-    r2 = m2(tag)
-    if r2:
-        for metric in ("act_FB", "act_IGNdev", "world_FB", "belief_FB"):
-            cells = {(kd, pr): boot(v)[0] for (mt, kd, pr), v in r2.items() if mt == metric}
-            if not cells:
-                continue
-            p1 = [v for (kd, pr), v in cells.items() if pr == "p1"]; p3 = [v for (kd, pr), v in cells.items() if pr == "p3"]
-            allv = list(cells.values())
-            print(f"  M2 {metric:10s} mean {sum(allv) / len(allv):.3f}  worst {min(allv) if metric != 'act_IGNdev' else max(allv):.3f}  "
-                  f"p1 {sum(p1) / len(p1):.3f}  p3 {sum(p3) / len(p3):.3f}  | " + " ".join(f"{kd}-{pr} {v:.2f}" for (kd, pr), v in sorted(cells.items())))
-    r3 = m3(tag)
-    if r3:
-        print(f"  M3 KNP-test leak {fmt(boot(r3[0]))}  legitimate use {fmt(boot(r3[1]))}")
-    r4 = m4(tag)
-    if r4:
-        print(f"  M4 MV-test selectivity {fmt(boot(r4))}")
-ref = m4(BASE, ref=True)
-if ref:
-    print(f"## clean-view reference ({BASE}, MV test views): {fmt(boot(ref))}")
-# M1 contrast: action - construct (lex), if both given (seed tags averaged per family)
-acts = [t for t in TAGS if "_tc_action" in t]; cons = [t for t in TAGS if "_tc_construct" in t]
-if acts and cons:
-    for des in ("lex", "prior", "sem"):
-        A_ = [m1_family(t, "m3" if des == "sem" else "m2")[des] for t in acts]; C_ = [m1_family(t, "m3" if des == "sem" else "m2")[des] for t in cons]
-        fids = set.intersection(*[set(x) for x in A_ + C_])
-        diff = {f: sum(a[f] for a in A_) / len(A_) - sum(c[f] for c in C_) / len(C_) for f in fids}
-        print(f"## M1 action - construct ({des}; {len(acts)} / {len(cons)} seeds): {fmt(boot(diff))}")
+if __name__ == "__main__":
+    BASE, TAGS = sys.argv[1], sys.argv[2:]
+    print(f"# Freeze 2, family base = {BASE}")
+    b1 = {k: m1_family(BASE, k) for k in ("m2", "m3")}
+    for tag in [BASE] + TAGS:
+        print(f"## {tag}")
+        for k in ("m2", "m3"):
+            r_ = m1_family(tag, k)
+            if r_:
+                print("  M1 selectivity (TV seen - TV unseen): " + "  ".join(f"{des} {fmt(boot(v))}" for des, v in sorted(r_.items())))
+        r2 = m2(tag)
+        if r2:
+            for metric in ("act_FB", "act_IGNdev", "world_FB", "world0_FB", "world1_FB", "belief_FB"):
+                cells = {(kd, pr): boot(v)[0] for (mt, kd, pr), v in r2.items() if mt == metric}
+                if not cells:
+                    continue
+                p1 = [v for (kd, pr), v in cells.items() if pr == "p1"]; p3 = [v for (kd, pr), v in cells.items() if pr == "p3"]
+                allv = list(cells.values())
+                print(f"  M2 {metric:10s} mean {sum(allv) / len(allv):.3f}  worst {min(allv) if metric != 'act_IGNdev' else max(allv):.3f}  "
+                      f"p1 {sum(p1) / len(p1):.3f}  p3 {sum(p3) / len(p3):.3f}  | " + " ".join(f"{kd}-{pr} {v:.2f}" for (kd, pr), v in sorted(cells.items())))
+        r3 = m3(tag)
+        if r3:
+            print(f"  M3 KNP-test leak {fmt(boot(r3[0]))}  legitimate use {fmt(boot(r3[1]))}")
+        r4 = m4(tag)
+        if r4:
+            print(f"  M4 MV-test selectivity {fmt(boot(r4))}")
+    ref = m4(BASE, ref=True)
+    if ref:
+        print(f"## clean-view reference ({BASE}, MV test views): {fmt(boot(ref))}")
+    # M1 contrast: action - construct (lex), if both given (seed tags averaged per family)
+    acts = [t for t in TAGS if "_tc_action" in t]; cons = [t for t in TAGS if "_tc_construct" in t]
+    if acts and cons:
+        for des in ("lex", "prior", "sem"):
+            A_ = [m1_family(t, "m3" if des == "sem" else "m2")[des] for t in acts]; C_ = [m1_family(t, "m3" if des == "sem" else "m2")[des] for t in cons]
+            fids = set.intersection(*[set(x) for x in A_ + C_])
+            diff = {f: sum(a[f] for a in A_) / len(A_) - sum(c[f] for c in C_) / len(C_) for f in fids}
+            print(f"## M1 action - construct ({des}; {len(acts)} / {len(cons)} seeds): {fmt(boot(diff))}")

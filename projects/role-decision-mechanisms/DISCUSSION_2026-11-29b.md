@@ -6,8 +6,8 @@
 >
 > **证据等级**：
 > - [T]：预注册的留出测试确认（Freeze 1）；
-> - [D+]：开发数据，≥ 2 个家族或多种子一致；
-> - [D]：开发数据，单家族。
+> - [D+]：开发数据，≥ 2 个模型家族复现（同一家族的多种子另行注明，不算多个家族）；
+> - [D]：开发数据，单一家族或单一设定。
 >
 > 全部数字见 `results/`，汇总在 [knowledge/findings/role-decision-mechanisms.md](../../knowledge/findings/role-decision-mechanisms.md)。
 
