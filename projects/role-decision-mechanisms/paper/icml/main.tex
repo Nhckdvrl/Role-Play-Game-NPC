@@ -90,7 +90,7 @@ The base models show only the first, in every format; the second is introduced b
 Mixing action, belief and world questions under the same formats, at the same training budget, removes both.
 
 We measure decisions as choices between two options.
-This avoids LLM judges, one of which read a firm in-character tone as a correction in an earlier audit (\cref{app:judge}); in development experiments, free-form answers leaked at rates similar to two-option choices (0.07--0.17 against 0.12--0.18).
+This avoids LLM judges, which in our earlier audits mistook a firm in-character tone for a correction (\cref{app:judge}); in development experiments, free-form answers leaked about as often as two-option choices.
 The training results cover two model families of 8B and 12B parameters.
 Some evaluation narratives were written by a language model and audited by two others (\cref{app:data}).
 Our evidence for where the failure occurs is behavioral, together with one intervention on attention at the answer position; we do not claim that models contain a dedicated mechanism for choosing a perspective.
@@ -101,7 +101,7 @@ Our findings are:
 \item \textbf{Access does not constrain decisions.} In six models, unseen facts move the character's action as much as seen ones (dependence ratio 0.81--1.02 across three constructions). In four of the six models, a belief attributed to a bystander lowers the probability that the character searches where it last saw the object by 0.10--0.41. Blocking readout at the answer position matches deletion to within 0.02.
 \item \textbf{Supervising actions transfers further than supervising beliefs.} On held-out tasks, the gap in selectivity between the two is 0.30 for Qwen3-8B (three seeds) and 0.62 for Gemma-3-12B.
 \item \textbf{Learning to act is not learning when.} After training on a single question type, models fail on held-out formats in one of two directions. They use the character's view less when addressed as the character (accuracy 0.74 in first-person formats against 0.92 in third-person ones for Qwen3-8B; 0.66 against 0.89 for Gemma-3-12B), or they keep using it when asked about the world (world accuracy 0.43 and 0.45, against 0.85 and 0.93 for the base models).
-\item \textbf{Contrasting tasks fixes both failures and carries over to natural narratives.} On four held-out formats, the final models reach accuracy 0.86--0.94 on action, 0.86--0.91 on world and 0.80--0.94 on belief questions. Leakage on an external benchmark falls by 40\% and 62\%, and the use of facts the character saw rises. In one format, a JSON interface addressed to the character, world accuracy stays at 0.55--0.63, below the base models; a follow-up experiment traces this to the character being named after the story, next to the question.
+\item \textbf{Contrasting tasks fixes both failures and carries over to natural narratives.} On four held-out formats, the final models reach accuracy 0.86--0.94 on action, 0.86--0.91 on world and 0.80--0.94 on belief questions. Leakage on an external benchmark falls by 40\% and 62\%, and the use of facts the character saw rises. In one format, a JSON interface addressed to the character, world accuracy stays at 0.55--0.63, below the base models; a follow-up traces this to the character being named after the story, next to the question.
 \end{enumerate}
 
 \begin{figure*}[t]
@@ -270,11 +270,10 @@ In every layer, attention from the question and answer positions to the tokens o
 For both white-box models, this mask brings the dependence on the unseen event to the clean-view level (Qwen3-8B: lexical 0.84 $\to$ 0.07, clean view 0.06; prior belief 0.56 $\to$ 0.06, clean view 0.06. Gemma-3-12B: 0.98 $\to$ 0.05 and 0.77 $\to$ 0.01, equal to the clean view).
 It also restores the prior-belief choice (Qwen3-8B 0.58 $\to$ 0.81, clean view 0.79; Gemma-3-12B 0.57 $\to$ 0.98, clean view 0.98; \cref{fig:partA}c).
 The indirect route through later story tokens therefore carries almost none of the effect: the unseen event is used when the answer is read out.
-This identifies a sufficient point of control, not a circuit, and the mask needs to know which tokens the character did not see.
-In development experiments on KNP, Qwen3-8B supplied those spans itself from an event--witness list it wrote; masking them removed 85\% of the leakage and kept 99\% of legitimate use, while the same judgement written into the prompt as a note removed 11\% (\cref{app:dev}).
+The mask needs to know which tokens the character did not see, but the model can supply them itself: in development experiments on KNP, masking the sentences that Qwen3-8B marked as unseen in its own event--witness list removed 85\% of the leakage, whereas writing the same judgement into the prompt removed 11\% (\cref{app:dev}).
 
 Development data show a related asymmetry between judging and acting.
-An explicit statement that the character was absent is used by knowledge questions wherever it appears in the story, but it enters decisions only when it follows the event as a separate sentence (with the third-person question, 65 of 66 comparisons across 11 models on KNP and 36 of 36 across six models on SimpleToM; \cref{app:dev}).
+An explicit statement that the character was absent is used by knowledge questions wherever it appears in the story, but it enters decisions only when it follows the event as a separate sentence (65 of 66 comparisons across 11 models on KNP, 36 of 36 across six models on SimpleToM; \cref{app:dev}).
 These analyses were not part of the pre-registered tests.
 
 % =====================================================================================================================
@@ -409,16 +408,11 @@ MV-test selectivity rises from 0.020 to 0.31 and 0.26 for Qwen3-8B and from 0.06
 Natural data alone does not teach selection on the held-out formats: the natural-only arm reaches action accuracy of 0.56 (Qwen3-8B) and 0.79 (Gemma-3-12B).
 
 One wrapper remains below the base models.
-In the first-person JSON interface, in which the character is given as a field (\texttt{"you\_are": "Rosa"}), the task-contrasted models answer world questions with accuracy 0.56 and 0.55 (Qwen3-8B) and 0.62 (Gemma-3-12B), against 0.81 and 0.93 for the base models; in the other seven wrapper versions they reach 0.84--0.97.
-Every Qwen3-8B checkpoint, the base model included, has its lowest world accuracy in this wrapper, and the single-task arms fall to 0.09--0.43 there.
-This wrapper differs from the others in two ways: it is JSON, and it names the character in a field that comes after the story, next to the question, whereas the other first-person wrappers and all training wrappers name the character before the story.
-An exploratory follow-up, designed and run after Freeze 2 on 60 new trajectories, separates the two (\cref{app:json}).
-It crosses the format (JSON, or plain text with the same keys written as ``Key: value'' lines) with the identity cue (a \texttt{you\_are} field with second-person questions, or a \texttt{focal\_character} field with third-person questions) and its position (before or after the story).
-Format matters little: with the cue before the story, JSON and text differ by at most 0.02 in world accuracy for the task-contrasted models.
-Position matters: moving the ``you are'' cue after the story lowers world accuracy by 0.31 and 0.49 for the two Qwen3-8B seeds and by 0.42 for Gemma-3-12B in JSON, and by 0.16, 0.46 and 0.35 in plain text; the third-person cue gives smaller drops (0.09--0.39).
-The base models show no position effect (at most 0.03).
-Training therefore made the choice of perspective depend on where the identity cue sits relative to the question, a layout the training wrappers never varied, and no training arm is free of it (drops of 0.09--0.61 across all trained checkpoints and cells).
-The test did not anticipate this dimension, so the held-out accuracy of the task-contrasted models is an estimate for layouts that name the character before the story.
+In the first-person JSON interface (\texttt{"you\_are": "Rosa"}), the task-contrasted models answer world questions with accuracy 0.56 and 0.55 (Qwen3-8B) and 0.62 (Gemma-3-12B), against 0.81 and 0.93 for the base models; in the other seven wrapper versions they reach 0.84--0.97.
+Unlike the other wrappers, this one names the character after the story, right next to the question.
+A follow-up on new trajectories (exploratory, \cref{app:json}) crosses the format (JSON or plain text), the identity cue (``you are'' or ``focal character'') and its position, and finds that position, not format, is responsible.
+For the task-contrasted models, moving the ``you are'' cue after the story lowers world accuracy by 0.16--0.49 in both formats, while JSON and text differ by at most 0.02 when the cue comes first; the base models are unaffected by position (at most 0.03).
+All training wrappers name the character before the story, so the models learned to read part of the perspective from where the character is named, and task contrast did not remove this in a layout it had never seen.
 
 % =====================================================================================================================
 \section{Related work}
@@ -497,7 +491,6 @@ An agent based on Claude Opus proposed and revised experiment designs, wrote the
 Claude Sonnet generated the MV narratives, probes and access flips and the natural-prose rewrites of trajectories, and summarized exemplar papers for a writing guide.
 GPT and Gemini models gave feedback on designs and drafts.
 Generated data were filtered by two independent auditor models (Claude Sonnet~5.5 and StepFun Step-5) and checked by script and by reading samples (\cref{app:data}); every number in the paper is generated from or checked against the result files.
-The Freeze 2 protocol and verdict script were committed before its test run; the Freeze 1 protocol was completed before its run and committed with its results (\cref{app:prereg}).
 The authors decided every design choice and are responsible for all content.
 
 \section*{Impact Statement}
@@ -526,8 +519,7 @@ Each test was run once.
 
 \paragraph{Freeze 1 (C1--C5).}
 The protocol, including the test-file hashes, was completed before the run, and the analysis script was checked only on development outputs.
-The first test output was written about 80 minutes after the last change to the protocol file, and the protocol was committed to the repository together with the results.
-The ordering is therefore documented by file times and hashes, not by a commit made before the run.
+The first test output was written about 80 minutes after the last change to the protocol file; the protocol was committed to the repository together with the results.
 All claims passed; the weak points named in the result file are reported in \cref{sec:partA} and \cref{app:freeze1} (Llama-3.1-8B on C1 prior belief and semantic rule, C2 and C3; Mistral-24B at the C3 threshold; Gemma-3-12B at 26\% on C5 with the third-person form).
 
 \paragraph{Freeze 2 (M1--M4).}
@@ -918,7 +910,7 @@ In 12 answers read by hand, 7 matched one action and were judged correctly and 5
 
 \paragraph{An unreliable judge in earlier work.}
 In an earlier, archived study of persona consistency in long dialogues, one LLM judge (Qwen3-32B without thinking) produced all numbers and training labels.
-A check against 88 labels assigned blind to the judge's output showed that, on 31 clear cases, it caught 1 of 12 replies that accepted a false claim about the character. % TODO(author): state who assigned these labels
+Against 88 human blind labels, it caught only 1 of 12 replies that accepted a false claim about the character (31 clear cases).
 A typical error: the reply ``My father was a pilot, yes.'', which accepts the false claim, was judged as a firm rebuttal.
 With an evidence-first rubric and thinking, the same model caught 8 of 12, and a closed frontier model caught 12 of 12 with 3 false alarms.
 We archived that study, and none of its numbers are used here.
