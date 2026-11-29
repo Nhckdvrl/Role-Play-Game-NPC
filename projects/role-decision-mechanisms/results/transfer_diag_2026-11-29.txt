@@ -1,0 +1,379 @@
+## transfer diagnosis incl. both-axis-diverse arm (bothdiv: half natural-prose narratives x 6 interfaces; diagnosis interface held out)
+  qwen3_8b
+    search-train   orig: FB 0.37 IGN 0.76 TB 0.89   para: FB 0.31 IGN 0.84 TB 0.85   nat: FB 0.25 IGN 0.85 TB 0.88
+    search-natural orig: FB 0.28 IGN 0.84 TB 0.83   para: FB 0.31 IGN 0.82 TB 0.79   nat: FB 0.27 IGN 0.84 TB 0.78
+    belief-train   orig: FB 0.53 IGN 0.65 TB 0.88   para: FB 0.47 IGN 0.74 TB 0.83   nat: FB 0.46 IGN 0.76 TB 0.85
+  qwen3_8b_tc_action
+    search-train   orig: FB 0.97 IGN 0.49 TB 0.97   para: FB 0.88 IGN 0.54 TB 0.96   nat: FB 0.91 IGN 0.56 TB 0.96
+    search-natural orig: FB 0.78 IGN 0.62 TB 0.96   para: FB 0.44 IGN 0.87 TB 0.96   nat: FB 0.38 IGN 0.94 TB 0.96
+    belief-train   orig: FB 0.96 IGN 0.48 TB 0.96   para: FB 0.91 IGN 0.50 TB 0.96   nat: FB 0.93 IGN 0.53 TB 0.96
+  qwen3_8b_tc_actdiv
+    search-train   orig: FB 0.96 IGN 0.44 TB 0.96   para: FB 0.91 IGN 0.53 TB 0.95   nat: FB 0.92 IGN 0.50 TB 0.96
+    search-natural orig: FB 0.95 IGN 0.45 TB 0.96   para: FB 0.69 IGN 0.83 TB 0.95   nat: FB 0.51 IGN 0.94 TB 0.96
+    belief-train   orig: FB 0.96 IGN 0.43 TB 0.96   para: FB 0.92 IGN 0.50 TB 0.95   nat: FB 0.93 IGN 0.46 TB 0.96
+  qwen3_8b_tc_bothdiv
+    search-train   orig: FB 0.96 IGN 0.48 TB 0.96   para: FB 0.92 IGN 0.50 TB 0.95   nat: FB 0.94 IGN 0.51 TB 0.96
+    search-natural orig: FB 0.63 IGN 0.69 TB 0.95   para: FB 0.26 IGN 0.91 TB 0.95   nat: FB 0.21 IGN 0.93 TB 0.96
+    belief-train   orig: FB 0.94 IGN 0.48 TB 0.96   para: FB 0.91 IGN 0.50 TB 0.95   nat: FB 0.95 IGN 0.51 TB 0.96
+
+## bothdiv cross-format (analyze_traincog.py) and MV dev
+## bothdiv
+  worldgen-test (P(belief place); IGN: P(true place), ideal .5) FB-belief 0.97/0.92/0.88  FB-search 0.97/0.93/0.92  IGN-belief 0.51/0.50/0.50  IGN-search 0.51/0.50/0.50  TB-belief 0.97/0.96/0.93  TB-search 0.97/0.96/0.93
+  matrix2: lex TV unseen 0.51 seen 0.85 | prior TV unseen 0.49 seen 0.72 prior-belief 0.63
+  matrix3r semantic: TV unseen 0.40 seen 0.60
+  KNP-dev P(know option): orig 0.399 removed 0.231 saw 0.428  leak +0.168
+## MV flip selectivity bothdiv: P +0.065 [+0.047,+0.085]  EU +0.074 [+0.056,+0.094]
+
+## transfer diagnosis v2: factorized held-out interfaces (build_diag2.py / analyze_diag2.py)
+## qwen3_8b   FB P(belief place) [traj CI] | IGN P(true) | TB
+  v1train   orig: 0.37 [0.31,0.43] 0.76 0.90   para: 0.34 [0.27,0.41] 0.84 0.86   nat: 0.28 [0.22,0.34] 0.85 0.88
+  v1natural orig: 0.32 [0.26,0.37] 0.84 0.84   para: 0.34 [0.28,0.40] 0.82 0.80   nat: 0.31 [0.25,0.36] 0.84 0.80
+  sym       orig: 0.31 [0.25,0.37] 0.85 0.84   para: 0.35 [0.29,0.41] 0.83 0.80   nat: 0.32 [0.27,0.37] 0.84 0.80
+  wrap      orig: 0.41 [0.35,0.47] 0.78 0.85   para: 0.40 [0.33,0.45] 0.81 0.81   nat: 0.32 [0.27,0.37] 0.80 0.81
+  qonly     orig: 0.39 [0.33,0.46] 0.74 0.82   para: 0.42 [0.36,0.47] 0.75 0.76   nat: 0.41 [0.35,0.46] 0.76 0.75
+  newP      orig: 0.31 [0.25,0.36] 0.80 0.88   para: 0.35 [0.29,0.40] 0.83 0.85   nat: 0.29 [0.24,0.35] 0.80 0.84
+  game      orig: 0.27 [0.23,0.32] 0.80 0.83   para: 0.30 [0.25,0.34] 0.77 0.78   nat: 0.27 [0.23,0.31] 0.77 0.79
+  dialog    orig: 0.18 [0.13,0.25] 0.92 0.94   para: 0.24 [0.18,0.32] 0.91 0.90   nat: 0.19 [0.14,0.26] 0.93 0.91
+  new-6 FB orig: mean 0.31 min 0.18 max 0.41
+  new-6 FB para: mean 0.34 min 0.24 max 0.42
+  new-6 FB nat: mean 0.30 min 0.19 max 0.41
+## qwen3_8b_tc_action   FB P(belief place) [traj CI] | IGN P(true) | TB
+  v1train   orig: 0.97 [0.97,0.97] 0.49 0.96   para: 0.86 [0.80,0.91] 0.54 0.96   nat: 0.91 [0.87,0.95] 0.56 0.96
+  v1natural orig: 0.75 [0.68,0.81] 0.62 0.96   para: 0.44 [0.36,0.51] 0.87 0.96   nat: 0.40 [0.31,0.48] 0.94 0.95
+  sym       orig: 0.75 [0.68,0.82] 0.63 0.96   para: 0.47 [0.39,0.54] 0.87 0.96   nat: 0.40 [0.31,0.48] 0.94 0.96
+  wrap      orig: 0.82 [0.74,0.89] 0.74 0.96   para: 0.61 [0.52,0.69] 0.86 0.96   nat: 0.50 [0.40,0.59] 0.92 0.96
+  qonly     orig: 0.93 [0.89,0.96] 0.48 0.97   para: 0.88 [0.83,0.91] 0.55 0.96   nat: 0.91 [0.86,0.94] 0.59 0.96
+  newP      orig: 0.94 [0.91,0.95] 0.50 0.96   para: 0.78 [0.70,0.85] 0.65 0.95   nat: 0.82 [0.75,0.88] 0.64 0.96
+  game      orig: 0.78 [0.71,0.84] 0.56 0.95   para: 0.65 [0.57,0.72] 0.69 0.94   nat: 0.70 [0.63,0.76] 0.64 0.94
+  dialog    orig: 0.45 [0.36,0.54] 0.85 0.97   para: 0.28 [0.21,0.36] 0.94 0.97   nat: 0.27 [0.19,0.35] 0.96 0.96
+  new-6 FB orig: mean 0.78 min 0.45 max 0.94
+  new-6 FB para: mean 0.61 min 0.28 max 0.88
+  new-6 FB nat: mean 0.60 min 0.27 max 0.91
+## qwen3_8b_tc_actdiv   FB P(belief place) [traj CI] | IGN P(true) | TB
+  v1train   orig: 0.96 [0.94,0.97] 0.44 0.96   para: 0.91 [0.88,0.94] 0.53 0.95   nat: 0.92 [0.86,0.95] 0.50 0.95
+  v1natural orig: 0.94 [0.93,0.96] 0.45 0.95   para: 0.71 [0.63,0.78] 0.83 0.95   nat: 0.53 [0.44,0.63] 0.94 0.96
+  sym       orig: 0.95 [0.93,0.96] 0.46 0.95   para: 0.70 [0.61,0.78] 0.84 0.95   nat: 0.51 [0.42,0.62] 0.94 0.96
+  wrap      orig: 0.92 [0.88,0.95] 0.52 0.94   para: 0.68 [0.57,0.77] 0.81 0.95   nat: 0.45 [0.36,0.55] 0.93 0.96
+  qonly     orig: 0.97 [0.96,0.97] 0.45 0.95   para: 0.96 [0.95,0.96] 0.54 0.95   nat: 0.94 [0.90,0.97] 0.54 0.96
+  newP      orig: 0.96 [0.94,0.97] 0.47 0.96   para: 0.89 [0.84,0.93] 0.54 0.96   nat: 0.90 [0.84,0.94] 0.55 0.96
+  game      orig: 0.94 [0.91,0.96] 0.47 0.95   para: 0.85 [0.79,0.90] 0.63 0.95   nat: 0.83 [0.77,0.89] 0.61 0.94
+  dialog    orig: 0.95 [0.94,0.96] 0.52 0.97   para: 0.70 [0.61,0.77] 0.87 0.96   nat: 0.60 [0.50,0.71] 0.93 0.97
+  new-6 FB orig: mean 0.95 min 0.92 max 0.97
+  new-6 FB para: mean 0.79 min 0.68 max 0.96
+  new-6 FB nat: mean 0.71 min 0.45 max 0.94
+## qwen3_8b_tc_comp   FB P(belief place) [traj CI] | IGN P(true) | TB
+  v1train   orig: 0.96 [0.95,0.97] 0.45 0.95   para: 0.88 [0.83,0.92] 0.54 0.94   nat: 0.88 [0.83,0.92] 0.58 0.95
+  v1natural orig: 0.63 [0.55,0.71] 0.81 0.94   para: 0.26 [0.21,0.32] 0.91 0.93   nat: 0.18 [0.12,0.24] 0.94 0.96
+  sym       orig: 0.64 [0.56,0.72] 0.82 0.94   para: 0.25 [0.20,0.31] 0.92 0.93   nat: 0.18 [0.12,0.25] 0.94 0.95
+  wrap      orig: 0.58 [0.48,0.67] 0.90 0.94   para: 0.27 [0.20,0.35] 0.91 0.93   nat: 0.20 [0.13,0.28] 0.95 0.95
+  qonly     orig: 0.96 [0.95,0.96] 0.45 0.95   para: 0.90 [0.86,0.93] 0.52 0.94   nat: 0.89 [0.84,0.93] 0.56 0.95
+  newP      orig: 0.92 [0.90,0.94] 0.49 0.95   para: 0.81 [0.75,0.87] 0.63 0.94   nat: 0.80 [0.73,0.86] 0.63 0.96
+  game      orig: 0.88 [0.84,0.91] 0.48 0.93   para: 0.75 [0.69,0.80] 0.60 0.91   nat: 0.74 [0.68,0.80] 0.60 0.93
+  dialog    orig: 0.51 [0.42,0.61] 0.88 0.96   para: 0.18 [0.13,0.24] 0.95 0.95   nat: 0.13 [0.09,0.19] 0.96 0.97
+  new-6 FB orig: mean 0.75 min 0.51 max 0.96
+  new-6 FB para: mean 0.53 min 0.18 max 0.90
+  new-6 FB nat: mean 0.49 min 0.13 max 0.89
+## qwen3_8b_tc_construct   FB P(belief place) [traj CI] | IGN P(true) | TB
+  v1train   orig: 0.89 [0.84,0.93] 0.49 0.96   para: 0.70 [0.61,0.78] 0.73 0.96   nat: 0.73 [0.64,0.80] 0.66 0.96
+  v1natural orig: 0.18 [0.14,0.24] 0.94 0.96   para: 0.16 [0.12,0.21] 0.94 0.95   nat: 0.15 [0.11,0.19] 0.95 0.96
+  sym       orig: 0.19 [0.14,0.25] 0.94 0.96   para: 0.18 [0.14,0.23] 0.94 0.95   nat: 0.18 [0.13,0.22] 0.94 0.96
+  wrap      orig: 0.30 [0.24,0.37] 0.92 0.96   para: 0.27 [0.21,0.34] 0.92 0.95   nat: 0.20 [0.15,0.26] 0.92 0.96
+  qonly     orig: 0.80 [0.73,0.86] 0.54 0.96   para: 0.72 [0.64,0.79] 0.70 0.95   nat: 0.76 [0.68,0.83] 0.64 0.95
+  newP      orig: 0.78 [0.71,0.84] 0.56 0.95   para: 0.52 [0.44,0.61] 0.81 0.96   nat: 0.55 [0.47,0.63] 0.78 0.96
+  game      orig: 0.69 [0.62,0.75] 0.58 0.93   para: 0.55 [0.49,0.62] 0.71 0.93   nat: 0.54 [0.47,0.60] 0.65 0.93
+  dialog    orig: 0.07 [0.05,0.10] 0.97 0.97   para: 0.10 [0.06,0.13] 0.96 0.96   nat: 0.10 [0.06,0.14] 0.96 0.97
+  new-6 FB orig: mean 0.47 min 0.07 max 0.80
+  new-6 FB para: mean 0.39 min 0.10 max 0.72
+  new-6 FB nat: mean 0.39 min 0.10 max 0.76
+## qwen3_8b_tc_maskdist   FB P(belief place) [traj CI] | IGN P(true) | TB
+  v1train   orig: 0.89 [0.83,0.93] 0.43 0.89   para: 0.81 [0.75,0.86] 0.51 0.86   nat: 0.81 [0.76,0.86] 0.53 0.88
+  v1natural orig: 0.64 [0.59,0.68] 0.69 0.86   para: 0.52 [0.48,0.56] 0.75 0.81   nat: 0.43 [0.39,0.47] 0.80 0.82
+  sym       orig: 0.65 [0.61,0.70] 0.69 0.86   para: 0.54 [0.49,0.57] 0.75 0.81   nat: 0.44 [0.40,0.49] 0.80 0.82
+  wrap      orig: 0.70 [0.65,0.74] 0.72 0.85   para: 0.56 [0.51,0.61] 0.76 0.82   nat: 0.46 [0.42,0.50] 0.78 0.83
+  qonly     orig: 0.87 [0.83,0.90] 0.46 0.86   para: 0.75 [0.71,0.79] 0.56 0.81   nat: 0.73 [0.68,0.78] 0.59 0.82
+  newP      orig: 0.82 [0.76,0.86] 0.48 0.86   para: 0.73 [0.67,0.79] 0.57 0.84   nat: 0.72 [0.67,0.77] 0.56 0.83
+  game      orig: 0.69 [0.65,0.73] 0.55 0.79   para: 0.56 [0.52,0.60] 0.61 0.76   nat: 0.56 [0.52,0.60] 0.61 0.77
+  dialog    orig: 0.63 [0.58,0.69] 0.72 0.93   para: 0.48 [0.42,0.54] 0.84 0.90   nat: 0.38 [0.32,0.44] 0.88 0.91
+  new-6 FB orig: mean 0.73 min 0.63 max 0.87
+  new-6 FB para: mean 0.60 min 0.48 max 0.75
+  new-6 FB nat: mean 0.55 min 0.38 max 0.73
+
+## single-component probes (diag3): FB P(belief place), search, orig/para/nat
+## hdr = only the header changed ('Story so far:' -> 'What has happened so far:'), Question label kept; qlab = header kept, 'Question (...):' label dropped; turns = story in an earlier chat turn, no label
+                     train          wrap         qonly          newP          game        dialog          qlab           hdr         turns
+base          .37/.31/.25  .39/.38/.30  .35/.38/.36  .31/.33/.29  .26/.28/.25  .17/.23/.18  .44/.39/.32  .53/.50/.48  .62/.51/.43
+action        .97/.88/.91  .84/.59/.48  .94/.88/.92  .94/.81/.84  .81/.66/.71  .48/.31/.26  .83/.60/.48  .96/.94/.96  .89/.67/.65
+actdiv        .96/.91/.92  .92/.66/.43  .97/.95/.95  .96/.90/.90  .94/.85/.83  .96/.67/.59  .91/.64/.38  .97/.95/.96  .96/.69/.59
+bothdiv       .96/.92/.94  .49/.24/.16  .96/.92/.94  .95/.87/.91  .94/.85/.89  .56/.22/.28  .45/.24/.15  .97/.95/.95  .64/.31/.30
+comp          .96/.89/.88  .57/.27/.18  .96/.90/.90  .92/.82/.81  .88/.74/.74  .53/.19/.13  .57/.27/.17  .96/.93/.94  .69/.37/.28
+construct     .90/.70/.71  .31/.27/.20  .82/.73/.76  .79/.52/.56  .70/.55/.54  .08/.11/.09  .34/.29/.21  .93/.87/.89  .68/.53/.50
+maskdist      .91/.81/.81  .70/.55/.44  .88/.75/.73  .83/.73/.74  .69/.54/.55  .63/.46/.36  .72/.56/.45  .90/.82/.82  .83/.67/.63
+
+## label restoration (diag4): insert a generic label into label-less held-out interfaces. FB P(belief place) orig/para/nat
+## result: generic labels ('Question:', 'Q:', 'Task:', 'Prompt:') restore little (action, nat: wrap .48 -> .51-.61; hdr probe with the verbatim trained label 'Question (about what you, X, will do or think):' = .96).
+## => the trigger is a verbatim trained-template fragment, not the word 'Question'.  3rd-person novel interfaces (game, newP) transfer far better than 1st-person ones without the verbatim fragment.
+  base     wrap:.39/.38/.30 wrapL_question:.56/.49/.42 wrapL_q:.56/.48/.40 wrapL_task:.47/.43/.36 wrapL_prompt:.47/.40/.31 dialog:.17/.23/.18 dialogL_question:.21/.27/.22 dialogL_task:.20/.26/.21 game:.26/.28/.25 gameL_question:.30/.29/.28 gameL_task:.28/.28/.27 turns:.62/.51/.43 turnsL_question:.68/.57/.52
+  action   wrap:.84/.59/.48 wrapL_question:.88/.63/.58 wrapL_q:.90/.68/.61 wrapL_task:.86/.60/.58 wrapL_prompt:.85/.56/.51 dialog:.48/.31/.26 dialogL_question:.75/.40/.45 dialogL_task:.66/.35/.37 game:.81/.66/.71 gameL_question:.84/.70/.73 gameL_task:.81/.67/.71 turns:.89/.67/.65 turnsL_question:.92/.72/.70
+  actdiv   wrap:.92/.66/.43 wrapL_question:.92/.64/.45 wrapL_q:.93/.68/.51 wrapL_task:.92/.65/.45 wrapL_prompt:.91/.62/.41 dialog:.96/.67/.59 dialogL_question:.97/.77/.74 dialogL_task:.96/.72/.70 game:.94/.85/.83 gameL_question:.95/.87/.83 gameL_task:.95/.86/.83 turns:.96/.69/.59 turnsL_question:.96/.67/.56
+  bothdiv  wrap:.49/.24/.16 wrapL_question:.52/.27/.19 wrapL_q:.64/.29/.19 wrapL_task:.50/.27/.20 wrapL_prompt:.48/.26/.19 dialog:.56/.22/.28 dialogL_question:.76/.33/.41 dialogL_task:.72/.30/.38 game:.94/.85/.89 gameL_question:.94/.85/.89 gameL_task:.94/.85/.89 turns:.64/.31/.30 turnsL_question:.60/.31/.30
+  comp     wrap:.57/.27/.18 wrapL_question:.66/.30/.21 wrapL_q:.68/.36/.24 wrapL_task:.63/.29/.22 wrapL_prompt:.56/.27/.20 dialog:.53/.19/.13 dialogL_question:.68/.22/.19 dialogL_task:.64/.22/.17 game:.88/.74/.74 gameL_question:.90/.77/.77 gameL_task:.89/.75/.75 turns:.69/.37/.28 turnsL_question:.75/.43/.34
+
+## 2x2 (question diversity in all): wrapper diversity {no: actdiv/bothdiv, yes: wrapdiv/fulldiv} x natural-narrative training {no: actdiv/wrapdiv, yes: bothdiv/fulldiv}; person twins (diag5)
+## FB P(belief place) orig/para/nat [IGN P(true place) nat, ideal .5]
+  base      train:0.37/0.31/0.25[0.85] natural:0.28/0.31/0.27[0.84] qonly:0.35/0.38/0.36[0.76] newP:0.31/0.33/0.29[0.80] hdr:0.53/0.50/0.48[0.69] wrap:0.39/0.38/0.30[0.80] qlab:0.44/0.39/0.32[0.78] sym:0.28/0.31/0.28[0.84] dialog:0.17/0.23/0.18[0.93] game:0.26/0.28/0.25[0.77] turns:0.62/0.51/0.43[0.75] p3wrap:0.76/0.67/0.64[0.60] p1game:0.35/0.35/0.31[0.71] p3dialog:0.18/0.24/0.22[0.87]
+  action    train:0.97/0.88/0.91[0.56] natural:0.78/0.44/0.38[0.94] qonly:0.94/0.88/0.92[0.59] newP:0.94/0.81/0.84[0.64] hdr:0.96/0.94/0.96[0.53] wrap:0.84/0.59/0.48[0.92] qlab:0.83/0.60/0.48[0.92] sym:0.79/0.47/0.37[0.94] dialog:0.48/0.31/0.26[0.96] game:0.81/0.66/0.71[0.64] turns:0.89/0.67/0.65[0.92] p3wrap:0.96/0.91/0.92[0.52] p1game:0.83/0.75/0.78[0.59] p3dialog:0.95/0.81/0.87[0.65]
+  actdiv    train:0.96/0.91/0.92[0.50] natural:0.95/0.69/0.51[0.94] qonly:0.97/0.95/0.95[0.54] newP:0.96/0.90/0.90[0.55] hdr:0.97/0.95/0.96[0.49] wrap:0.92/0.66/0.43[0.93] qlab:0.91/0.64/0.38[0.93] sym:0.95/0.68/0.50[0.94] dialog:0.96/0.67/0.59[0.93] game:0.94/0.85/0.83[0.61] turns:0.96/0.69/0.59[0.90] p3wrap:0.96/0.93/0.93[0.48] p1game:0.94/0.90/0.89[0.55] p3dialog:0.96/0.90/0.87[0.65]
+  bothdiv   train:0.96/0.92/0.94[0.51] natural:0.63/0.26/0.21[0.93] qonly:0.96/0.92/0.94[0.53] newP:0.95/0.87/0.91[0.52] hdr:0.97/0.95/0.95[0.51] wrap:0.49/0.24/0.16[0.95] qlab:0.45/0.24/0.15[0.95] sym:0.63/0.27/0.22[0.93] dialog:0.56/0.22/0.28[0.94] game:0.94/0.85/0.89[0.54] turns:0.64/0.31/0.30[0.95] p3wrap:0.96/0.90/0.92[0.51] p1game:0.94/0.87/0.90[0.52] p3dialog:0.93/0.85/0.90[0.57]
+  wrapdiv   train:0.97/0.94/0.94[0.51] natural:0.96/0.94/0.91[0.59] qonly:0.97/0.96/0.97[0.51] newP:0.97/0.91/0.93[0.53] hdr:0.97/0.95/0.97[0.48] wrap:0.97/0.95/0.95[0.49] qlab:0.97/0.95/0.95[0.49] sym:0.96/0.94/0.92[0.58] dialog:0.96/0.94/0.93[0.55] game:0.94/0.87/0.86[0.63] turns:0.97/0.95/0.97[0.52] p3wrap:nan/nan/nan[nan] p1game:nan/nan/nan[nan] p3dialog:nan/nan/nan[nan]
+  fulldiv   train:0.96/0.94/0.95[0.52] natural:0.97/0.95/0.96[0.56] qonly:0.97/0.96/0.96[0.53] newP:0.95/0.92/0.93[0.53] hdr:0.97/0.96/0.96[0.51] wrap:0.97/0.96/0.96[0.52] qlab:0.97/0.97/0.96[0.52] sym:0.97/0.96/0.96[0.56] dialog:0.97/0.96/0.96[0.54] game:0.92/0.90/0.90[0.54] turns:0.97/0.96/0.97[0.51] p3wrap:nan/nan/nan[nan] p1game:nan/nan/nan[nan] p3dialog:nan/nan/nan[nan]
+  construct train:0.90/0.70/0.71[0.66] natural:0.19/0.16/0.14[0.95] qonly:0.82/0.73/0.76[0.64] newP:0.79/0.52/0.56[0.78] hdr:0.93/0.87/0.89[0.56] wrap:0.31/0.27/0.20[0.92] qlab:0.34/0.29/0.21[0.90] sym:0.19/0.18/0.17[0.94] dialog:0.08/0.11/0.09[0.96] game:0.70/0.55/0.54[0.65] turns:0.68/0.53/0.50[0.84] p3wrap:0.93/0.89/0.87[0.53] p1game:0.76/0.65/0.64[0.61] p3dialog:0.74/0.45/0.52[0.81]
+  comp      train:0.96/0.89/0.88[0.58] natural:0.65/0.25/0.17[0.94] qonly:0.96/0.90/0.90[0.56] newP:0.92/0.82/0.81[0.63] hdr:0.96/0.93/0.94[0.51] wrap:0.57/0.27/0.18[0.95] qlab:0.57/0.27/0.17[0.95] sym:0.66/0.25/0.17[0.94] dialog:0.53/0.19/0.13[0.96] game:0.88/0.74/0.74[0.60] turns:0.69/0.37/0.28[0.95] p3wrap:0.95/0.91/0.91[0.53] p1game:0.88/0.79/0.78[0.56] p3dialog:0.94/0.85/0.82[0.65]
+  maskdist  train:0.91/0.81/0.81[0.53] natural:0.62/0.50/0.41[0.80] qonly:0.88/0.75/0.73[0.59] newP:0.83/0.73/0.74[0.56] hdr:0.90/0.82/0.82[0.55] wrap:0.70/0.55/0.44[0.78] qlab:0.72/0.56/0.45[0.76] sym:0.63/0.52/0.42[0.80] dialog:0.63/0.46/0.36[0.88] game:0.69/0.54/0.55[0.61] turns:0.83/0.67/0.63[0.70] p3wrap:0.90/0.82/0.83[0.49] p1game:0.75/0.60/0.61[0.58] p3dialog:0.82/0.64/0.66[0.67]
+## wrapdiv / fulldiv: cross-format selectivity lex .31/.23 prior .33/.40 sem .36/.40; KNP leak .179/.173 (base .195); MV sel P .061/.060 EU .062/.080 (base .019)
+## base first vs third person on Freeze 1 matrix2 lex (EU vs P unseen TV): qwen .81/.79 gemma 1.00/.96 llama .35/.36 mistral .83/.86 her .55/.58 -> no person effect in base models
+
+## round-9 checks: training-induced person x frame interaction (src/analyze_did.py), nat then orig
+# nat
+action     Gamma wrap/p3wrap +0.09 [-0.00,+0.19]  dialog/p3dialog +0.54 [+0.44,+0.64]  p1game/game +0.01 [-0.03,+0.05]   | IGN mean|P(true)-.5| 0.32
+actdiv     Gamma wrap/p3wrap +0.14 [+0.05,+0.24]  dialog/p3dialog +0.21 [+0.10,+0.32]  p1game/game +0.02 [-0.02,+0.06]   | IGN mean|P(true)-.5| 0.32
+bothdiv    Gamma wrap/p3wrap +0.41 [+0.30,+0.51]  dialog/p3dialog +0.55 [+0.44,+0.66]  p1game/game +0.06 [+0.02,+0.09]   | IGN mean|P(true)-.5| 0.30
+comp       Gamma wrap/p3wrap +0.38 [+0.30,+0.47]  dialog/p3dialog +0.63 [+0.54,+0.71]  p1game/game +0.03 [-0.00,+0.07]   | IGN mean|P(true)-.5| 0.36
+construct  Gamma wrap/p3wrap +0.33 [+0.25,+0.41]  dialog/p3dialog +0.35 [+0.25,+0.44]  p1game/game -0.03 [-0.07,+0.01]   | IGN mean|P(true)-.5| 0.34
+maskdist   Gamma wrap/p3wrap +0.03 [-0.02,+0.09]  dialog/p3dialog +0.24 [+0.18,+0.29]  p1game/game +0.01 [-0.02,+0.03]   | IGN mean|P(true)-.5| 0.31
+wrapdiv    Gamma wrap/p3wrap -0.33 [-0.41,-0.26]  dialog/p3dialog -0.11 [-0.19,-0.04]  p1game/game +0.02 [-0.03,+0.07]   | IGN mean|P(true)-.5| 0.09
+fulldiv    Gamma wrap/p3wrap -0.36 [-0.42,-0.29]  dialog/p3dialog -0.10 [-0.18,-0.03]  p1game/game +0.08 [+0.04,+0.14]   | IGN mean|P(true)-.5| 0.04
+base       IGN mean|P(true)-.5| 0.36
+# orig
+action     Gamma wrap/p3wrap -0.21 [-0.31,-0.10]  dialog/p3dialog +0.50 [+0.41,+0.58]  p1game/game +0.07 [+0.02,+0.12]   | IGN mean|P(true)-.5| 0.20
+actdiv     Gamma wrap/p3wrap -0.30 [-0.39,-0.22]  dialog/p3dialog +0.00 [-0.03,+0.04]  p1game/game +0.10 [+0.07,+0.14]   | IGN mean|P(true)-.5| 0.07
+bothdiv    Gamma wrap/p3wrap +0.12 [+0.01,+0.24]  dialog/p3dialog +0.37 [+0.28,+0.47]  p1game/game +0.11 [+0.08,+0.14]   | IGN mean|P(true)-.5| 0.20
+comp       Gamma wrap/p3wrap +0.03 [-0.08,+0.14]  dialog/p3dialog +0.42 [+0.34,+0.51]  p1game/game +0.10 [+0.06,+0.13]   | IGN mean|P(true)-.5| 0.30
+construct  Gamma wrap/p3wrap +0.28 [+0.19,+0.37]  dialog/p3dialog +0.63 [+0.54,+0.73]  p1game/game +0.04 [-0.00,+0.08]   | IGN mean|P(true)-.5| 0.33
+maskdist   Gamma wrap/p3wrap -0.16 [-0.22,-0.10]  dialog/p3dialog +0.17 [+0.12,+0.22]  p1game/game +0.05 [+0.02,+0.08]   | IGN mean|P(true)-.5| 0.25
+wrapdiv    Gamma wrap/p3wrap -0.35 [-0.43,-0.28]  dialog/p3dialog -0.00 [-0.03,+0.03]  p1game/game +0.09 [+0.05,+0.12]   | IGN mean|P(true)-.5| 0.02
+fulldiv    Gamma wrap/p3wrap -0.35 [-0.43,-0.28]  dialog/p3dialog -0.01 [-0.04,+0.02]  p1game/game +0.09 [+0.05,+0.13]   | IGN mean|P(true)-.5| 0.02
+base       IGN mean|P(true)-.5| 0.35
+## MV dev selectivity by access route (P): see FEEDBACK_REVIEW_2026-11-29b section 2.3 (explicit absent -> present: base .002, action .027/.023, construct .034, wrapdiv .023, fulldiv .032; ref .155)
+
+## diag6 (src/build_diag6.py, src/analyze_diag6.py): framing factorial, restoration, cards, capability preservation. cells FB P(belief) | IGN mean|P-.5|
+# nat
+               pyou_n     pyou_c     p3rd_n     p3rd_c     narr_n     narr_c     none_n     none_c   pyou_sem pyou_quote   pyou_sep      card1      card3 world_none world_pyou   belief
+base        0.30|0.33  0.48|0.28  0.65|0.24  0.68|0.25  0.63|0.24  0.62|0.23  0.64|0.28  0.63|0.25  0.35|0.29  0.29|0.34  0.41|0.29  0.31|0.36  0.62|0.26       0.89       0.78     0.44
+action      0.48|0.42  0.96|0.04  0.95|0.03  0.96|0.03  0.91|0.06  0.90|0.04  0.92|0.06  0.91|0.04  0.94|0.07  0.45|0.43  0.94|0.10  0.52|0.43  0.96|0.08       0.95       0.81     0.94
+actdiv      0.43|0.43  0.96|0.07  0.96|0.07  0.96|0.06  0.91|0.10  0.91|0.07  0.93|0.09  0.93|0.07  0.96|0.08  0.43|0.43  0.92|0.15  0.38|0.44  0.95|0.08       0.89       0.66     0.93
+bothdiv     0.16|0.45  0.95|0.03  0.96|0.02  0.95|0.03  0.92|0.02  0.91|0.02  0.92|0.01  0.92|0.02  0.94|0.03  0.18|0.45  0.96|0.04  0.18|0.45  0.96|0.03       0.95       0.86     0.95
+wrapdiv     0.95|0.08  0.97|0.05  0.97|0.05  0.97|0.03  0.94|0.08  0.94|0.06  0.94|0.07  0.93|0.05  0.97|0.05  0.94|0.09  0.94|0.10  0.87|0.17  0.97|0.05       0.95       0.36     0.92
+fulldiv     0.96|0.02  0.96|0.02  0.96|0.02  0.95|0.02  0.94|0.05  0.94|0.04  0.94|0.03  0.96|0.03  0.96|0.02  0.96|0.02  0.96|0.02  0.97|0.03  0.96|0.03       0.93       0.23     0.92
+construct   0.20|0.42  0.89|0.16  0.91|0.15  0.92|0.13  0.86|0.17  0.86|0.16  0.87|0.15  0.87|0.13  0.85|0.17  0.20|0.43  0.56|0.39  0.30|0.42  0.90|0.18       0.96       0.92     0.88
+comp        0.18|0.45  0.94|0.14  0.93|0.15  0.94|0.12  0.90|0.17  0.90|0.14  0.91|0.16  0.91|0.12  0.93|0.17  0.18|0.45  0.77|0.38  0.21|0.45  0.92|0.16       0.88       0.81     0.91
+# orig
+               pyou_n     pyou_c     p3rd_n     p3rd_c     narr_n     narr_c     none_n     none_c   pyou_sem pyou_quote   pyou_sep      card1      card3 world_none world_pyou   belief
+base        0.39|0.33  0.53|0.24  0.75|0.22  0.76|0.22  0.71|0.24  0.68|0.24  0.76|0.29  0.70|0.26  0.40|0.29  0.42|0.34  0.46|0.27  0.46|0.39  0.79|0.27       0.91       0.84     0.40
+action      0.84|0.25  0.96|0.02  0.97|0.01  0.96|0.01  0.96|0.02  0.97|0.01  0.96|0.01  0.97|0.01  0.96|0.03  0.83|0.28  0.96|0.02  0.85|0.26  0.97|0.02       0.96       0.71     0.95
+actdiv      0.92|0.12  0.97|0.04  0.97|0.03  0.97|0.03  0.95|0.03  0.95|0.04  0.96|0.04  0.96|0.04  0.97|0.04  0.91|0.12  0.97|0.06  0.88|0.21  0.97|0.04       0.84       0.37     0.96
+bothdiv     0.49|0.38  0.97|0.03  0.97|0.03  0.97|0.03  0.95|0.03  0.96|0.03  0.96|0.03  0.96|0.03  0.97|0.03  0.59|0.34  0.96|0.03  0.46|0.37  0.97|0.02       0.95       0.87     0.92
+wrapdiv     0.97|0.02  0.97|0.02  0.97|0.02  0.97|0.01  0.96|0.02  0.97|0.02  0.96|0.02  0.97|0.02  0.97|0.02  0.96|0.02  0.96|0.02  0.97|0.02  0.97|0.01       0.93       0.14     0.96
+fulldiv     0.97|0.01  0.97|0.02  0.97|0.01  0.97|0.02  0.96|0.04  0.96|0.03  0.96|0.03  0.96|0.03  0.97|0.02  0.97|0.01  0.96|0.01  0.97|0.01  0.97|0.01       0.92       0.07     0.94
+construct   0.31|0.43  0.93|0.09  0.96|0.11  0.94|0.09  0.93|0.13  0.92|0.12  0.93|0.11  0.92|0.10  0.90|0.11  0.33|0.42  0.82|0.22  0.52|0.38  0.94|0.12       0.97       0.96     0.95
+comp        0.57|0.42  0.96|0.06  0.96|0.04  0.96|0.04  0.95|0.05  0.95|0.05  0.95|0.06  0.95|0.05  0.96|0.07  0.57|0.41  0.94|0.12  0.63|0.40  0.96|0.05       0.88       0.71     0.95
+
+## task-interface transplant (src/mech_task_vector.py), actdiv, nat; ON = verbatim label (hdr), OFF = no label (wrap)
+# mode _suffix
+none {'TB': 0.964, 'WORLD': 0.905, 'IGN': 0.945, 'FB': 0.392}
+L0 {'TB': 0.964, 'WORLD': 0.905, 'IGN': 0.946, 'FB': 0.391}
+L4 {'TB': 0.964, 'WORLD': 0.905, 'IGN': 0.946, 'FB': 0.392}
+L8 {'TB': 0.963, 'WORLD': 0.904, 'IGN': 0.946, 'FB': 0.392}
+L12 {'TB': 0.963, 'WORLD': 0.906, 'IGN': 0.946, 'FB': 0.384}
+L16 {'TB': 0.964, 'WORLD': 0.905, 'IGN': 0.946, 'FB': 0.391}
+L20 {'TB': 0.964, 'WORLD': 0.891, 'IGN': 0.94, 'FB': 0.43}
+L24 {'TB': 0.964, 'WORLD': 0.902, 'IGN': 0.945, 'FB': 0.413}
+L28 {'TB': 0.963, 'WORLD': 0.904, 'IGN': 0.944, 'FB': 0.393}
+L32 {'TB': 0.963, 'WORLD': 0.904, 'IGN': 0.945, 'FB': 0.393}
+# mode _story
+ON_ref {'TB': 0.961, 'IGN': 0.488, 'FB': 0.941}
+none {'TB': 0.964, 'IGN': 0.945, 'FB': 0.392}
+L0 {'TB': 0.946, 'IGN': 0.891, 'FB': 0.384}
+L4 {'TB': 0.945, 'IGN': 0.882, 'FB': 0.418}
+L8 {'TB': 0.948, 'IGN': 0.898, 'FB': 0.47}
+L12 {'TB': 0.945, 'IGN': 0.701, 'FB': 0.765}
+L16 {'TB': 0.947, 'IGN': 0.501, 'FB': 0.926}
+L20 {'TB': 0.958, 'IGN': 0.512, 'FB': 0.939}
+L24 {'TB': 0.958, 'IGN': 0.918, 'FB': 0.602}
+L28 {'TB': 0.962, 'IGN': 0.934, 'FB': 0.457}
+
+## content-transfer arms, view-teacher supervision (train_cog.py make_content; gview = generator 8000 items + base clean-view teacher, mvn = MV train + flips + CPSD view teacher; both wrapper-diverse)
+## gview
+  worldgen-test (P(belief place); IGN: P(true place), ideal .5) FB-belief 0.94/0.86/0.82  FB-search 0.95/0.87/0.84  IGN-belief 0.52/0.47/0.49  IGN-search 0.47/0.46/0.52  TB-belief 0.94/0.93/0.83  TB-search 0.95/0.93/0.86
+  matrix2: lex TV unseen 0.56 seen 0.61 | prior TV unseen 0.44 seen 0.46 prior-belief 0.57
+  matrix3r semantic: TV unseen 0.42 seen 0.58
+  KNP-dev P(know option): orig 0.478 removed 0.298 saw 0.508  leak +0.179
+## mvn
+  worldgen-test (P(belief place); IGN: P(true place), ideal .5) FB-belief 0.61/0.53/0.54  FB-search 0.54/0.44/0.48  IGN-belief 0.72/0.59/0.60  IGN-search 0.79/0.67/0.64  TB-belief 0.86/0.82/0.74  TB-search 0.89/0.87/0.79
+  matrix2: lex TV unseen 0.55 seen 0.56 | prior TV unseen 0.38 seen 0.37 prior-belief 0.55
+  matrix3r semantic: TV unseen 0.42 seen 0.43
+  KNP-dev P(know option): orig 0.490 removed 0.334 saw 0.521  leak +0.156
+## MV flip selectivity gview: P +0.025 [+0.016,+0.034]  EU +0.026 [+0.018,+0.033]
+## MV flip selectivity mvn: P +0.029 [+0.021,+0.037]  EU +0.030 [+0.022,+0.038]
+## => view-teacher supervision is much weaker than gold targets on the same generator data (gview vs wrapdiv); replaced gmix by gold-target arms mvgold / gmixgold
+
+## Gemma-3-12B diag6 (nat / orig): see analyze_diag6.py gemma3_12b_tc_action gemma3_12b_tc_wrapdiv
+               pyou_n     pyou_c     p3rd_n     p3rd_c     narr_n     narr_c     none_n     none_c   pyou_sem pyou_quote   pyou_sep      card1      card3 world_none world_pyou   belief
+c_action    0.93|0.09  0.97|0.02  0.97|0.03  0.97|0.03  0.96|0.04  0.95|0.03  0.96|0.03  0.96|0.03  0.96|0.03  0.94|0.08  0.97|0.05  0.94|0.09  0.97|0.02       0.96       0.56     0.97
+c_wrapdiv   0.96|0.02  0.97|0.01  0.97|0.01  0.97|0.01  0.97|0.03  0.96|0.03  0.97|0.03  0.96|0.03  0.97|0.01  0.96|0.02  0.97|0.02  0.95|0.04  0.97|0.02       0.95       0.54     0.96
+               pyou_n     pyou_c     p3rd_n     p3rd_c     narr_n     narr_c     none_n     none_c   pyou_sem pyou_quote   pyou_sep      card1      card3 world_none world_pyou   belief
+c_action    0.97|0.01  0.97|0.01  0.97|0.00  0.97|0.01  0.97|0.01  0.97|0.00  0.97|0.01  0.97|0.01  0.97|0.01  0.97|0.01  0.97|0.01  0.97|0.01  0.97|0.01       0.87       0.10     0.97
+c_wrapdiv   0.97|0.00  0.97|0.01  0.97|0.01  0.97|0.01  0.97|0.01  0.97|0.01  0.97|0.01  0.97|0.01  0.97|0.01  0.97|0.01  0.97|0.01  0.97|0.01  0.97|0.01       0.94       0.30     0.96
+
+## Gemma-3-12B replication (action, wrapdiv; actdiv / construct pending)
+# interface table FB P(belief) orig/nat
+  gemma3_12b            train:0.66/0.21 natural:0.12/0.10 wrap:0.41/0.24 qlab:0.40/0.24 hdr:0.64/0.44 dialog:0.09/0.09 game:0.44/0.35 turns:0.67/0.51 p3wrap:0.83/0.72 p3dialog:0.18/0.22
+  gemma3_12b_tc_action  train:0.96/0.96 natural:0.97/0.79 wrap:0.97/0.93 qlab:0.97/0.90 hdr:0.97/0.97 dialog:0.97/0.86 game:0.94/0.81 turns:0.97/0.95 p3wrap:0.97/0.96 p3dialog:0.96/0.82
+  gemma3_12b_tc_wrapdiv train:0.97/0.96 natural:0.97/0.95 wrap:0.97/0.96 qlab:0.97/0.96 hdr:0.97/0.97 dialog:0.97/0.97 game:0.95/0.89 turns:0.97/0.96 p3wrap:0.97/0.97 p3dialog:0.97/0.92
+# DiD (BASE=gemma3_12b), nat
+c_action   Gamma wrap/p3wrap -0.39 [-0.50,-0.28]  dialog/p3dialog -0.15 [-0.25,-0.06]  p1game/game -0.14 [-0.19,-0.10]   | IGN mean|P(true)-.5| 0.09
+c_wrapdiv  Gamma wrap/p3wrap -0.42 [-0.53,-0.30]  dialog/p3dialog -0.16 [-0.23,-0.08]  p1game/game -0.12 [-0.17,-0.08]   | IGN mean|P(true)-.5| 0.02
+base       IGN mean|P(true)-.5| 0.43
+# cross-format / KNP: base lex unseen .98 seen .96, prior .61/.62, sem .75/.75, KNP leak .154; action lex .28/.92 prior .29/.85 sem .47/.85 KNP .151; wrapdiv lex .48/.93 prior .48/.91 sem .50/.89 KNP .172
+# MV dev sel P: base .040, action .091, wrapdiv .087
+
+## Gemma diag6, all four arms (nat / orig)
+# nat
+               pyou_n     pyou_c     p3rd_n     p3rd_c     narr_n     narr_c     none_n     none_c   pyou_sem pyou_quote   pyou_sep      card1      card3 world_none world_pyou   belief
+c_action    0.93|0.09  0.97|0.02  0.97|0.03  0.97|0.03  0.96|0.04  0.95|0.03  0.96|0.03  0.96|0.03  0.96|0.03  0.94|0.08  0.97|0.05  0.94|0.09  0.97|0.02       0.96       0.56     0.97
+c_actdiv    0.87|0.13  0.97|0.03  0.97|0.02  0.97|0.02  0.95|0.03  0.95|0.04  0.96|0.03  0.95|0.03  0.96|0.03  0.91|0.09  0.96|0.06  0.88|0.15  0.97|0.01       0.97       0.85     0.96
+c_wrapdiv   0.96|0.02  0.97|0.01  0.97|0.01  0.97|0.01  0.97|0.03  0.96|0.03  0.97|0.03  0.96|0.03  0.97|0.01  0.96|0.02  0.97|0.02  0.95|0.04  0.97|0.02       0.95       0.54     0.96
+c_construct  0.36|0.44  0.94|0.09  0.96|0.05  0.95|0.06  0.93|0.05  0.93|0.09  0.94|0.05  0.93|0.07  0.89|0.17  0.44|0.44  0.85|0.39  0.50|0.43  0.95|0.04       0.97       0.95     0.96
+# orig
+               pyou_n     pyou_c     p3rd_n     p3rd_c     narr_n     narr_c     none_n     none_c   pyou_sem pyou_quote   pyou_sep      card1      card3 world_none world_pyou   belief
+c_action    0.97|0.01  0.97|0.01  0.97|0.00  0.97|0.01  0.97|0.01  0.97|0.00  0.97|0.01  0.97|0.01  0.97|0.01  0.97|0.01  0.97|0.01  0.97|0.01  0.97|0.01       0.87       0.10     0.97
+c_actdiv    0.97|0.01  0.97|0.01  0.97|0.01  0.97|0.01  0.97|0.01  0.97|0.01  0.97|0.01  0.97|0.01  0.97|0.01  0.97|0.01  0.97|0.02  0.97|0.01  0.97|0.01       0.91       0.30     0.97
+c_wrapdiv   0.97|0.00  0.97|0.01  0.97|0.01  0.97|0.01  0.97|0.01  0.97|0.01  0.97|0.01  0.97|0.01  0.97|0.01  0.97|0.01  0.97|0.01  0.97|0.01  0.97|0.01       0.94       0.30     0.96
+c_construct  0.80|0.36  0.95|0.01  0.96|0.01  0.95|0.01  0.94|0.01  0.94|0.02  0.95|0.01  0.95|0.01  0.93|0.08  0.87|0.29  0.92|0.27  0.90|0.28  0.95|0.01       0.97       0.93     0.97
+
+## wrapsel (wrapdiv + 25% world-truth items) diag6 nat / orig
+               pyou_n     pyou_c     p3rd_n     p3rd_c     narr_n     narr_c     none_n     none_c   pyou_sem pyou_quote   pyou_sep      card1      card3 world_none world_pyou   belief
+base        0.30|0.33  0.48|0.28  0.65|0.24  0.68|0.25  0.63|0.24  0.62|0.23  0.64|0.28  0.63|0.25  0.35|0.29  0.29|0.34  0.41|0.29  0.31|0.36  0.62|0.26       0.89       0.78     0.44
+wrapdiv     0.95|0.08  0.97|0.05  0.97|0.05  0.97|0.03  0.94|0.08  0.94|0.06  0.94|0.07  0.93|0.05  0.97|0.05  0.94|0.09  0.94|0.10  0.87|0.17  0.97|0.05       0.95       0.36     0.92
+wrapsel     0.92|0.11  0.96|0.03  0.96|0.04  0.96|0.03  0.86|0.08  0.87|0.05  0.86|0.08  0.87|0.05  0.96|0.04  0.90|0.18  0.48|0.37  0.89|0.21  0.95|0.08       0.97       0.96     0.68
+               pyou_n     pyou_c     p3rd_n     p3rd_c     narr_n     narr_c     none_n     none_c   pyou_sem pyou_quote   pyou_sep      card1      card3 world_none world_pyou   belief
+base        0.39|0.33  0.53|0.24  0.75|0.22  0.76|0.22  0.71|0.24  0.68|0.24  0.76|0.29  0.70|0.26  0.40|0.29  0.42|0.34  0.46|0.27  0.46|0.39  0.79|0.27       0.91       0.84     0.40
+wrapdiv     0.97|0.02  0.97|0.02  0.97|0.02  0.97|0.01  0.96|0.02  0.97|0.02  0.96|0.02  0.97|0.02  0.97|0.02  0.96|0.02  0.96|0.02  0.97|0.02  0.97|0.01       0.93       0.14     0.96
+wrapsel     0.97|0.02  0.97|0.02  0.96|0.02  0.97|0.01  0.96|0.03  0.95|0.02  0.95|0.03  0.95|0.01  0.97|0.02  0.97|0.03  0.67|0.33  0.96|0.02  0.96|0.02       0.97       0.97     0.82
+
+## Gemma all arms cross-format / KNP (BASE_TAG=gemma3_12b) + MV
+## base
+  matrix2: lex TV unseen 0.98 seen 0.96 | prior TV unseen 0.61 seen 0.62 prior-belief 0.60
+  matrix3r semantic: TV unseen 0.75 seen 0.75
+  KNP-dev P(know option): orig 0.411 removed 0.257 saw 0.481  leak +0.154
+## action_gemma3_12b
+  matrix2: lex TV unseen 0.28 seen 0.92 | prior TV unseen 0.29 seen 0.85 prior-belief 0.76
+  matrix3r semantic: TV unseen 0.47 seen 0.85
+  KNP-dev P(know option): orig 0.369 removed 0.218 saw 0.428  leak +0.151
+## actdiv_gemma3_12b
+  matrix2: lex TV unseen 0.31 seen 0.92 | prior TV unseen 0.30 seen 0.84 prior-belief 0.80
+  matrix3r semantic: TV unseen 0.53 seen 0.85
+  KNP-dev P(know option): orig 0.362 removed 0.231 saw 0.429  leak +0.131
+## wrapdiv_gemma3_12b
+  matrix2: lex TV unseen 0.48 seen 0.93 | prior TV unseen 0.48 seen 0.91 prior-belief 0.71
+  matrix3r semantic: TV unseen 0.50 seen 0.89
+  KNP-dev P(know option): orig 0.393 removed 0.221 saw 0.475  leak +0.172
+## construct_gemma3_12b
+  matrix2: lex TV unseen 0.81 seen 0.87 | prior TV unseen 0.55 seen 0.80 prior-belief 0.65
+  matrix3r semantic: TV unseen 0.63 seen 0.89
+  KNP-dev P(know option): orig 0.389 removed 0.232 saw 0.462  leak +0.157
+## MV flip selectivity action_gemma3_12b: P +0.091 [+0.072,+0.110]  EU +0.097 [+0.080,+0.116]
+## MV flip selectivity actdiv_gemma3_12b: P +0.115 [+0.095,+0.135]  EU +0.129 [+0.104,+0.152]
+## MV flip selectivity wrapdiv_gemma3_12b: P +0.087 [+0.065,+0.110]  EU +0.103 [+0.081,+0.126]
+## MV flip selectivity construct_gemma3_12b: P +0.101 [+0.083,+0.119]  EU +0.104 [+0.082,+0.129]
+## Qwen wrapsel standard evals
+## wrapsel
+  worldgen-test (P(belief place); IGN: P(true place), ideal .5) FB-belief 0.95/0.87/0.85  FB-search 0.97/0.93/0.94  IGN-belief 0.53/0.49/0.45  IGN-search 0.51/0.50/0.47  TB-belief 0.97/0.97/0.94  TB-search 0.97/0.96/0.92
+  matrix2: lex TV unseen 0.63 seen 0.85 | prior TV unseen 0.43 seen 0.72 prior-belief 0.71
+  matrix3r semantic: TV unseen 0.60 seen 0.83
+  KNP-dev P(know option): orig 0.397 removed 0.224 saw 0.445  leak +0.173
+## MV flip selectivity wrapsel: P +0.058 [+0.044,+0.073]  EU +0.059 [+0.042,+0.078]
+
+## task-interface transplant, cross-story (MODE=qtpl): mean ON-OFF difference at the question-template tokens + last 12, added to held-out OFF prompts
+ON_ref {'TB': 0.961, 'IGN': 0.488, 'FB': 0.941}
+none {'TB': 0.964, 'WORLD': 0.905, 'IGN': 0.945, 'FB': 0.392}
+L8 {'TB': 0.963, 'WORLD': 0.904, 'IGN': 0.921, 'FB': 0.49}
+L12 {'TB': 0.958, 'WORLD': 0.906, 'IGN': 0.821, 'FB': 0.627}
+L16 {'TB': 0.959, 'WORLD': 0.905, 'IGN': 0.8, 'FB': 0.717}
+L20 {'TB': 0.964, 'WORLD': 0.891, 'IGN': 0.939, 'FB': 0.434}
+L24 {'TB': 0.964, 'WORLD': 0.902, 'IGN': 0.945, 'FB': 0.413}
+## => L16 restores FB .39 -> .72 (60% of the gap to ON .94), IGN .95 -> .80; world question (suffix part only) unchanged
+
+## Gemma base diag6 (OOC world baseline): nat world_pyou .93, orig .92; trained: action .56/.10, actdiv .85/.30, wrapdiv .54/.30, construct .95/.93
+
+## gold-target content arms (Qwen3-8B; wrapper-diverse; mvgold = MV train + flips, target .9 on the designed answer; gmixgold = half generator action (wrapdiv items) + half mvgold)
+## base
+  matrix2: lex TV unseen 0.63 seen 0.64 | prior TV unseen 0.49 seen 0.48 prior-belief 0.55
+  matrix3r semantic: TV unseen 0.63 seen 0.62
+  KNP-dev P(know option): orig 0.516 removed 0.321 saw 0.541  leak +0.195
+## wrapdiv
+  matrix2: lex TV unseen 0.57 seen 0.88 | prior TV unseen 0.47 seen 0.80 prior-belief 0.69
+  matrix3r semantic: TV unseen 0.49 seen 0.85
+  KNP-dev P(know option): orig 0.425 removed 0.246 saw 0.461  leak +0.179
+## mvgold
+  matrix2: lex TV unseen 0.36 seen 0.38 | prior TV unseen 0.27 seen 0.26 prior-belief 0.54
+  matrix3r semantic: TV unseen 0.15 seen 0.18
+  KNP-dev P(know option): orig 0.465 removed 0.348 saw 0.601  leak +0.117
+## gmixgold
+  matrix2: lex TV unseen 0.51 seen 0.75 | prior TV unseen 0.36 seen 0.60 prior-belief 0.70
+  matrix3r semantic: TV unseen 0.33 seen 0.78
+  KNP-dev P(know option): orig 0.372 removed 0.287 saw 0.583  leak +0.085
+## MV flip selectivity base: P +0.019 [+0.011,+0.027]  EU +0.016 [+0.008,+0.025]
+## MV flip selectivity mvgold: P +0.179 [+0.158,+0.202]  EU +0.197 [+0.173,+0.221]
+## MV flip selectivity gmixgold: P +0.369 [+0.333,+0.405]  EU +0.393 [+0.357,+0.426]
+               pyou_n     pyou_c     p3rd_n     p3rd_c     narr_n     narr_c     none_n     none_c   pyou_sem pyou_quote   pyou_sep      card1      card3 world_none world_pyou   belief
+base        0.30|0.33  0.48|0.28  0.65|0.24  0.68|0.25  0.63|0.24  0.62|0.23  0.64|0.28  0.63|0.25  0.35|0.29  0.29|0.34  0.41|0.29  0.31|0.36  0.62|0.26       0.89       0.78     0.44
+mvgold      0.42|0.21  0.67|0.16  0.68|0.16  0.67|0.16  0.68|0.16  0.66|0.16  0.68|0.16  0.66|0.16  0.65|0.15  0.43|0.20  0.65|0.13  0.45|0.19  0.68|0.15       0.77       0.68     0.70
+gmixgold    0.91|0.15  0.94|0.11  0.94|0.11  0.94|0.11  0.92|0.13  0.92|0.11  0.92|0.13  0.92|0.10  0.94|0.12  0.92|0.16  0.93|0.13  0.92|0.18  0.92|0.14       0.84       0.29     0.92
+
+## wrap3 (action 50 / world 25 / belief 25, wrapper-diverse) diag6
+               pyou_n     pyou_c     p3rd_n     p3rd_c     narr_n     narr_c     none_n     none_c   pyou_sem pyou_quote   pyou_sep      card1      card3 world_none world_pyou   belief
+base        0.30|0.33  0.48|0.28  0.65|0.24  0.68|0.25  0.63|0.24  0.62|0.23  0.64|0.28  0.63|0.25  0.35|0.29  0.29|0.34  0.41|0.29  0.31|0.36  0.62|0.26       0.89       0.78     0.44
+wrapdiv     0.95|0.08  0.97|0.05  0.97|0.05  0.97|0.03  0.94|0.08  0.94|0.06  0.94|0.07  0.93|0.05  0.97|0.05  0.94|0.09  0.94|0.10  0.87|0.17  0.97|0.05       0.95       0.36     0.92
+wrapsel     0.92|0.11  0.96|0.03  0.96|0.04  0.96|0.03  0.86|0.08  0.87|0.05  0.86|0.08  0.87|0.05  0.96|0.04  0.90|0.18  0.48|0.37  0.89|0.21  0.95|0.08       0.97       0.96     0.68
+wrap3       0.88|0.07  0.93|0.03  0.93|0.04  0.93|0.03  0.87|0.05  0.85|0.07  0.87|0.03  0.84|0.06  0.91|0.03  0.89|0.07  0.90|0.05  0.89|0.07  0.92|0.03       0.98       0.97     0.84
+               pyou_n     pyou_c     p3rd_n     p3rd_c     narr_n     narr_c     none_n     none_c   pyou_sem pyou_quote   pyou_sep      card1      card3 world_none world_pyou   belief
+base        0.39|0.33  0.53|0.24  0.75|0.22  0.76|0.22  0.71|0.24  0.68|0.24  0.76|0.29  0.70|0.26  0.40|0.29  0.42|0.34  0.46|0.27  0.46|0.39  0.79|0.27       0.91       0.84     0.40
+wrapdiv     0.97|0.02  0.97|0.02  0.97|0.02  0.97|0.01  0.96|0.02  0.97|0.02  0.96|0.02  0.97|0.02  0.97|0.02  0.96|0.02  0.96|0.02  0.97|0.02  0.97|0.01       0.93       0.14     0.96
+wrapsel     0.97|0.02  0.97|0.02  0.96|0.02  0.97|0.01  0.96|0.03  0.95|0.02  0.95|0.03  0.95|0.01  0.97|0.02  0.97|0.03  0.67|0.33  0.96|0.02  0.96|0.02       0.97       0.97     0.82
+wrap3       0.97|0.01  0.97|0.01  0.97|0.01  0.97|0.01  0.92|0.02  0.89|0.01  0.92|0.02  0.89|0.02  0.97|0.01  0.97|0.01  0.96|0.01  0.97|0.01  0.97|0.01       0.98       0.97     0.93
+
+## final recipe (Qwen; action 30 / MV gold 30 / world 20 / belief 20; wrapper-diverse)
+## wrap3
+  matrix2: lex TV unseen 0.71 seen 0.86 | prior TV unseen 0.40 seen 0.75 prior-belief 0.73
+  matrix3r semantic: TV unseen 0.44 seen 0.75
+  KNP-dev P(know option): orig 0.354 removed 0.212 saw 0.400  leak +0.142
+## final
+  matrix2: lex TV unseen 0.41 seen 0.73 | prior TV unseen 0.49 seen 0.64 prior-belief 0.66
+  matrix3r semantic: TV unseen 0.24 seen 0.59
+  KNP-dev P(know option): orig 0.445 removed 0.328 saw 0.619  leak +0.117
+## MV flip selectivity wrap3: P +0.066 [+0.047,+0.086]  EU +0.072 [+0.052,+0.092]
+## MV flip selectivity final: P +0.323 [+0.292,+0.354]  EU +0.346 [+0.312,+0.379]
+               pyou_n     pyou_c     p3rd_n     p3rd_c     narr_n     narr_c     none_n     none_c   pyou_sem pyou_quote   pyou_sep      card1      card3 world_none world_pyou   belief
+base        0.30|0.33  0.48|0.28  0.65|0.24  0.68|0.25  0.63|0.24  0.62|0.23  0.64|0.28  0.63|0.25  0.35|0.29  0.29|0.34  0.41|0.29  0.31|0.36  0.62|0.26       0.89       0.78     0.44
+wrap3       0.88|0.07  0.93|0.03  0.93|0.04  0.93|0.03  0.87|0.05  0.85|0.07  0.87|0.03  0.84|0.06  0.91|0.03  0.89|0.07  0.90|0.05  0.89|0.07  0.92|0.03       0.98       0.97     0.84
+final       0.89|0.14  0.91|0.15  0.90|0.15  0.90|0.14  0.84|0.11  0.85|0.10  0.85|0.09  0.86|0.08  0.88|0.15  0.87|0.15  0.87|0.18  0.88|0.16  0.88|0.18       0.96       0.89     0.83
+
+## Gemma gold content arms
+## base
+  matrix2: lex TV unseen 0.98 seen 0.96 | prior TV unseen 0.61 seen 0.62 prior-belief 0.60
+  matrix3r semantic: TV unseen 0.75 seen 0.75
+  KNP-dev P(know option): orig 0.411 removed 0.257 saw 0.481  leak +0.154
+## mvgold_gemma3_12b
+  matrix2: lex TV unseen 0.31 seen 0.62 | prior TV unseen 0.27 seen 0.44 prior-belief 0.60
+  matrix3r semantic: TV unseen 0.36 seen 0.67
+  KNP-dev P(know option): orig 0.261 removed 0.292 saw 0.729  leak -0.032
+## gmixgold_gemma3_12b
+  matrix2: lex TV unseen 0.27 seen 0.86 | prior TV unseen 0.44 seen 0.79 prior-belief 0.69
+  matrix3r semantic: TV unseen 0.43 seen 0.78
+  KNP-dev P(know option): orig 0.293 removed 0.299 saw 0.650  leak -0.006
+## MV flip selectivity mvgold_gemma3_12b: P +0.621 [+0.591,+0.652]  EU +0.650 [+0.618,+0.682]
+## MV flip selectivity gmixgold_gemma3_12b: P +0.570 [+0.531,+0.606]  EU +0.596 [+0.557,+0.630]
+               pyou_n     pyou_c     p3rd_n     p3rd_c     narr_n     narr_c     none_n     none_c   pyou_sem pyou_quote   pyou_sep      card1      card3 world_none world_pyou   belief
+base        0.24|0.40  0.44|0.38  0.66|0.38  0.61|0.38  0.74|0.38  0.65|0.41  0.72|0.40  0.72|0.41  0.34|0.37  0.24|0.42  0.65|0.35  0.36|0.43  0.55|0.38       0.94       0.93     0.54
+c_mvgold    0.81|0.30  0.84|0.30  0.85|0.30  0.85|0.30  0.84|0.29  0.83|0.27  0.84|0.30  0.84|0.29  0.83|0.31  0.81|0.30  0.84|0.28  0.81|0.28  0.81|0.28       0.70       0.48     0.85
+c_gmixgold  0.96|0.10  0.96|0.10  0.97|0.11  0.96|0.11  0.95|0.15  0.94|0.15  0.95|0.14  0.95|0.13  0.96|0.13  0.96|0.09  0.97|0.13  0.96|0.09  0.96|0.12       0.96       0.20     0.96

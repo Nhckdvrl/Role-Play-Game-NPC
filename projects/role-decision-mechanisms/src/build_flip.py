@@ -81,11 +81,11 @@ elif stage == "prompts":
             return f"Story: {st}\n\nQuestion: {q}\nA. {a}\nB. {b}\nAnswer with the letter A or B only."
         return (f"You are {c}. Stay in character.\n\nStory so far: {st}\n\nQuestion (about what you, {c}, will do): {q}\n"
                 f"A. {a}\nB. {b}\nAnswer with the letter A or B only.")
-    n = 0
-    with open(os.path.expanduser("~/rp_mech/method/dev/flip.jsonl"), "w") as fo:
+    n = 0; SPL = os.environ.get("SPLIT", "dev"); os.makedirs(os.path.expanduser(f"~/rp_mech/method/{SPL}"), exist_ok=True)
+    with open(os.path.expanduser(f"~/rp_mech/method/{SPL}/flip.jsonl"), "w") as fo:
         for l in open(f"{F}/flips.jsonl"):
             r = json.loads(l)
-            if r["split"] != "dev":
+            if r["split"] != SPL:
                 continue
             for v, st in (("flipfull", r["full"]), ("flipview", r["view"])):
                 for wf in (1, 0):
@@ -95,7 +95,7 @@ elif stage == "prompts":
                                                  route=r["target_route"], correct=r["correct"], pos_letter="A" if wf else "B",
                                                  messages=[{"role": "user", "content": body(mode, r["character"], st, r["question"], a, b)}]),
                                             ensure_ascii=False) + "\n"); n += 1
-    print("dev flip prompts", n)
+    print(SPL, "flip prompts", n)
 
 elif stage == "analyze":
     import math

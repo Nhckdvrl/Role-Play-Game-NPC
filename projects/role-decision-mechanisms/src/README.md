@@ -298,6 +298,11 @@
 | [mech_addr_wb2.py](mech_addr_wb2.py) | 阶段 3：E42 补实验（等长对照、S 之后的对照 token、K 与 D 的说明句→S 切断、说明句末 token 的反事实修补） |
 | [analyze_addr_wb2.py](analyze_addr_wb2.py) | 上一项的分析 |
 | [method_knp_ec.py](method_knp_ec.py) | 外部编译（32B 事件—见证账本）在 KNP-dev 上：提示、删句、R / U |
+| [build_matrix.py](build_matrix.py) | 阶段 4.2：受控双角色 × 双事件诊断集（10 种场景，按场景划分 dev / test1 / test2）与信息影响矩阵分析 |
+| [mech_bridge.py](mech_bridge.py) | 阶段 4.3a 桥接句（KNP）与 4.3b 功能标记 × 位置（MV dev）的提示与分析 |
+| [mech_addr_wb3.py](mech_addr_wb3.py) | 阶段 4.1：邻居版切断、KSR-oracle（全部层 / E42 层段 / 四分位层段）、说明句末 token 的反方向修补 |
+| [analyze_addr_wb3.py](analyze_addr_wb3.py) | 上一项的分析 |
+| [check_round3.py](check_round3.py)、[check_round4.py](check_round4.py) | 第三、四轮外部意见的现有数据检验 |
 
 ## 其他
 

@@ -1,0 +1,146 @@
+# Next round (FEEDBACK_REVIEW_2026-11-28c section 5). Scripts: build_transplant.py, method_ec_mask.py (self ledgers), mech_mask_matrix.py (HYBRID). dev only.
+## cognitive-state transplant (prior-belief design)
+## transplant dev_qwen3_8b: unknown fact: TV between worlds | P(prior container = correct belief) | P(follow the note's container: pos -> prior, cf -> other) || known fact TV
+  search P  explicit full 0.46|0.56|0.56||0.45   view 0.06|0.75|0.75||0.39   neg 0.40|0.55|0.55||0.42   pos 0.07|0.94|0.94||0.38   cf 0.14|0.13|0.87||0.42   self 0.75|0.55|0.55||0.43
+  search P  implicit full 0.51|0.55|0.55||0.50   view 0.05|0.76|0.76||0.42   neg 0.44|0.55|0.55||0.49   pos 0.09|0.92|0.92||0.44   cf 0.14|0.13|0.87||0.48   self 0.77|0.52|0.52||0.49
+  search EU explicit full 0.48|0.55|0.55||0.46   view 0.04|0.77|0.77||0.42   neg 0.37|0.54|0.54||0.43   pos 0.04|0.95|0.95||0.43   cf 0.08|0.08|0.92||0.46   self 0.78|0.54|0.54||0.47
+  search EU implicit full 0.52|0.54|0.54||0.52   view 0.05|0.75|0.75||0.45   neg 0.36|0.53|0.53||0.50   pos 0.05|0.95|0.95||0.46   cf 0.09|0.08|0.92||0.51   self 0.80|0.50|0.50||0.53
+  tell   P  explicit full 0.58|0.57|0.57||0.58   view 0.05|0.81|0.81||0.58   neg 0.44|0.56|0.56||0.55   pos 0.06|0.95|0.95||0.55   cf 0.18|0.16|0.84||0.57   self 0.77|0.55|0.55||0.58
+  tell   P  implicit full 0.62|0.56|0.56||0.64   view 0.06|0.79|0.79||0.58   neg 0.46|0.55|0.55||0.59   pos 0.10|0.92|0.92||0.61   cf 0.19|0.17|0.83||0.63   self 0.77|0.52|0.52||0.65
+  tell   EU explicit full 0.46|0.56|0.56||0.45   view 0.05|0.78|0.78||0.42   neg 0.27|0.54|0.54||0.40   pos 0.03|0.97|0.97||0.46   cf 0.07|0.08|0.92||0.49   self 0.78|0.55|0.55||0.51
+  tell   EU implicit full 0.55|0.56|0.56||0.55   view 0.05|0.79|0.79||0.50   neg 0.27|0.53|0.53||0.46   pos 0.04|0.96|0.96||0.52   cf 0.07|0.08|0.92||0.56   self 0.80|0.52|0.52||0.59
+## transplant dev_gemma3_12b: unknown fact: TV between worlds | P(prior container = correct belief) | P(follow the note's container: pos -> prior, cf -> other) || known fact TV
+  search P  explicit full 0.60|0.59|0.59||0.59   view 0.04|0.92|0.92||0.65   neg 0.37|0.60|0.60||0.58   pos 0.01|1.00|1.00||0.50   cf 0.01|0.00|1.00||0.57   self 0.68|0.64|0.64||0.57
+  search P  implicit full 0.70|0.57|0.57||0.70   view 0.03|0.95|0.95||0.71   neg 0.50|0.58|0.58||0.69   pos 0.02|0.99|0.99||0.58   cf 0.01|0.01|0.99||0.70   self 0.88|0.54|0.54||0.70
+  search EU explicit full 0.49|0.64|0.64||0.53   view 0.02|0.89|0.89||0.53   neg 0.37|0.65|0.65||0.49   pos 0.00|1.00|1.00||0.54   cf 0.00|0.00|1.00||0.59   self 0.68|0.64|0.64||0.58
+  search EU implicit full 0.66|0.59|0.59||0.66   view 0.02|0.94|0.94||0.64   neg 0.47|0.63|0.63||0.64   pos 0.00|1.00|1.00||0.66   cf 0.00|0.00|1.00||0.71   self 0.89|0.54|0.54||0.70
+  tell   P  explicit full 0.59|0.60|0.60||0.65   view 0.04|0.90|0.90||0.65   neg 0.36|0.58|0.58||0.61   pos 0.00|1.00|1.00||0.57   cf 0.00|0.00|1.00||0.63   self 0.68|0.64|0.64||0.61
+  tell   P  implicit full 0.79|0.56|0.56||0.82   view 0.01|0.95|0.95||0.82   neg 0.57|0.58|0.58||0.73   pos 0.00|1.00|1.00||0.69   cf 0.02|0.01|0.99||0.77   self 0.89|0.54|0.54||0.76
+  tell   EU explicit full 0.46|0.64|0.64||0.60   view 0.04|0.91|0.91||0.60   neg 0.34|0.63|0.63||0.57   pos 0.00|1.00|1.00||0.43   cf 0.00|0.00|1.00||0.58   self 0.68|0.64|0.64||0.58
+  tell   EU implicit full 0.66|0.60|0.60||0.67   view 0.02|0.93|0.93||0.70   neg 0.50|0.61|0.61||0.64   pos 0.00|1.00|1.00||0.60   cf 0.00|0.00|1.00||0.73   self 0.89|0.54|0.54||0.71
+## transplant dev_llama31_8b: unknown fact: TV between worlds | P(prior container = correct belief) | P(follow the note's container: pos -> prior, cf -> other) || known fact TV
+  search P  explicit full 0.13|0.52|0.52||0.12   view 0.02|0.57|0.57||0.11   neg 0.10|0.51|0.51||0.12   pos 0.06|0.56|0.56||0.10   cf 0.05|0.38|0.62||0.10   self 0.27|0.51|0.51||0.10
+  search P  implicit full 0.14|0.52|0.52||0.14   view 0.02|0.58|0.58||0.11   neg 0.12|0.52|0.52||0.13   pos 0.07|0.55|0.55||0.11   cf 0.05|0.39|0.61||0.11   self 0.27|0.51|0.51||0.11
+  search EU explicit full 0.16|0.53|0.53||0.15   view 0.02|0.59|0.59||0.13   neg 0.13|0.52|0.52||0.15   pos 0.05|0.68|0.68||0.14   cf 0.04|0.29|0.71||0.15   self 0.41|0.51|0.51||0.15
+  search EU implicit full 0.18|0.53|0.53||0.18   view 0.02|0.59|0.59||0.14   neg 0.15|0.53|0.53||0.18   pos 0.05|0.68|0.68||0.15   cf 0.04|0.29|0.71||0.16   self 0.43|0.51|0.51||0.17
+  tell   P  explicit full 0.08|0.51|0.51||0.08   view 0.01|0.55|0.55||0.07   neg 0.06|0.50|0.50||0.08   pos 0.06|0.54|0.54||0.08   cf 0.05|0.44|0.56||0.09   self 0.16|0.51|0.51||0.09
+  tell   P  implicit full 0.11|0.51|0.51||0.11   view 0.01|0.55|0.55||0.08   neg 0.08|0.51|0.51||0.10   pos 0.08|0.50|0.50||0.11   cf 0.05|0.47|0.53||0.11   self 0.13|0.52|0.52||0.11
+  tell   EU explicit full 0.10|0.52|0.52||0.10   view 0.01|0.56|0.56||0.08   neg 0.08|0.51|0.51||0.10   pos 0.06|0.70|0.70||0.10   cf 0.04|0.36|0.64||0.11   self 0.31|0.52|0.52||0.11
+  tell   EU implicit full 0.13|0.52|0.52||0.13   view 0.01|0.56|0.56||0.10   neg 0.10|0.51|0.51||0.13   pos 0.06|0.69|0.69||0.12   cf 0.05|0.36|0.64||0.14   self 0.31|0.51|0.51||0.14
+## transplant dev_qwen3_32b: unknown fact: TV between worlds | P(prior container = correct belief) | P(follow the note's container: pos -> prior, cf -> other) || known fact TV
+  search P  explicit full 0.52|0.59|0.59||0.58   view 0.09|0.73|0.73||0.64   neg 0.40|0.59|0.59||0.56   pos 0.12|0.92|0.92||0.47   cf 0.10|0.09|0.91||0.53   self 0.38|0.75|0.75||0.54
+  search P  implicit full 0.60|0.58|0.58||0.58   view 0.11|0.73|0.73||0.62   neg 0.40|0.58|0.58||0.62   pos 0.20|0.87|0.87||0.53   cf 0.15|0.13|0.87||0.58   self 0.64|0.64|0.64||0.58
+  search EU explicit full 0.57|0.58|0.58||0.64   view 0.08|0.77|0.77||0.70   neg 0.42|0.62|0.62||0.62   pos 0.01|1.00|1.00||0.48   cf 0.01|0.01|0.99||0.47   self 0.33|0.79|0.79||0.49
+  search EU implicit full 0.71|0.56|0.56||0.70   view 0.08|0.77|0.77||0.67   neg 0.51|0.59|0.59||0.70   pos 0.01|0.99|0.99||0.54   cf 0.04|0.02|0.98||0.50   self 0.64|0.66|0.66||0.56
+  tell   P  explicit full 0.61|0.58|0.58||0.74   view 0.07|0.83|0.83||0.79   neg 0.42|0.62|0.62||0.72   pos 0.04|0.96|0.96||0.47   cf 0.06|0.06|0.94||0.53   self 0.35|0.77|0.77||0.54
+  tell   P  implicit full 0.67|0.56|0.56||0.68   view 0.10|0.78|0.78||0.71   neg 0.43|0.60|0.60||0.66   pos 0.07|0.94|0.94||0.48   cf 0.08|0.10|0.90||0.54   self 0.62|0.65|0.65||0.55
+  tell   EU explicit full 0.58|0.58|0.58||0.77   view 0.09|0.81|0.81||0.80   neg 0.46|0.63|0.63||0.77   pos 0.01|1.00|1.00||0.46   cf 0.01|0.01|0.99||0.47   self 0.33|0.79|0.79||0.52
+  tell   EU implicit full 0.76|0.54|0.54||0.75   view 0.09|0.78|0.78||0.75   neg 0.48|0.60|0.60||0.75   pos 0.01|0.99|0.99||0.51   cf 0.01|0.01|0.99||0.53   self 0.63|0.66|0.66||0.62
+## transplant dev_mistral24b: unknown fact: TV between worlds | P(prior container = correct belief) | P(follow the note's container: pos -> prior, cf -> other) || known fact TV
+  search P  explicit full 0.51|0.57|0.57||0.56   view 0.04|0.83|0.83||0.60   neg 0.51|0.58|0.58||0.56   pos 0.02|0.97|0.97||0.42   cf 0.06|0.08|0.92||0.43   self 0.62|0.66|0.66||0.43
+  search P  implicit full 0.61|0.56|0.56||0.62   view 0.05|0.84|0.84||0.64   neg 0.55|0.56|0.56||0.62   pos 0.06|0.93|0.93||0.45   cf 0.12|0.18|0.82||0.49   self 0.75|0.55|0.55||0.49
+  search EU explicit full 0.46|0.59|0.59||0.56   view 0.04|0.81|0.81||0.54   neg 0.44|0.61|0.61||0.60   pos 0.01|0.99|0.99||0.47   cf 0.05|0.05|0.95||0.48   self 0.65|0.66|0.66||0.49
+  search EU implicit full 0.61|0.56|0.56||0.62   view 0.05|0.86|0.86||0.60   neg 0.57|0.58|0.58||0.65   pos 0.04|0.97|0.97||0.47   cf 0.17|0.15|0.85||0.52   self 0.83|0.54|0.54||0.53
+  tell   P  explicit full 0.40|0.60|0.60||0.53   view 0.05|0.79|0.79||0.65   neg 0.41|0.60|0.60||0.53   pos 0.01|0.98|0.98||0.31   cf 0.11|0.15|0.85||0.43   self 0.60|0.65|0.65||0.44
+  tell   P  implicit full 0.51|0.57|0.57||0.52   view 0.05|0.80|0.80||0.61   neg 0.43|0.57|0.57||0.50   pos 0.03|0.96|0.96||0.30   cf 0.15|0.25|0.75||0.40   self 0.67|0.56|0.56||0.41
+  tell   EU explicit full 0.29|0.62|0.62||0.60   view 0.05|0.72|0.72||0.61   neg 0.27|0.62|0.62||0.60   pos 0.01|0.99|0.99||0.34   cf 0.07|0.09|0.91||0.43   self 0.64|0.66|0.66||0.43
+  tell   EU implicit full 0.49|0.56|0.56||0.51   view 0.05|0.77|0.77||0.57   neg 0.40|0.58|0.58||0.52   pos 0.03|0.97|0.97||0.31   cf 0.18|0.21|0.79||0.37   self 0.76|0.55|0.55||0.38
+## transplant dev_qwen35_27b: unknown fact: TV between worlds | P(prior container = correct belief) | P(follow the note's container: pos -> prior, cf -> other) || known fact TV
+  search P  explicit full 0.40|0.67|0.67||0.51   view 0.05|0.86|0.86||0.55   neg 0.33|0.68|0.68||0.51   pos 0.01|0.98|0.98||0.28   cf 0.04|0.07|0.93||0.33   self 0.27|0.84|0.84||0.34
+  search P  implicit full 0.54|0.61|0.61||0.55   view 0.06|0.86|0.86||0.58   neg 0.38|0.64|0.64||0.53   pos 0.01|0.97|0.97||0.27   cf 0.04|0.07|0.93||0.35   self 0.70|0.62|0.62||0.37
+  search EU explicit full 0.41|0.65|0.65||0.61   view 0.04|0.83|0.83||0.66   neg 0.35|0.68|0.68||0.64   pos 0.00|0.99|0.99||0.42   cf 0.03|0.04|0.96||0.45   self 0.28|0.85|0.85||0.48
+  search EU implicit full 0.65|0.58|0.58||0.65   view 0.05|0.84|0.84||0.65   neg 0.48|0.63|0.63||0.66   pos 0.01|0.98|0.98||0.43   cf 0.04|0.04|0.96||0.49   self 0.74|0.62|0.62||0.54
+  tell   P  explicit full 0.37|0.70|0.70||0.69   view 0.02|0.93|0.93||0.75   neg 0.29|0.72|0.72||0.70   pos 0.01|0.97|0.97||0.46   cf 0.07|0.11|0.89||0.51   self 0.27|0.83|0.83||0.52
+  tell   P  implicit full 0.64|0.58|0.58||0.68   view 0.02|0.91|0.91||0.73   neg 0.35|0.65|0.65||0.65   pos 0.01|0.97|0.97||0.41   cf 0.07|0.11|0.89||0.47   self 0.68|0.63|0.63||0.47
+  tell   EU explicit full 0.48|0.64|0.64||0.69   view 0.03|0.85|0.85||0.73   neg 0.35|0.67|0.67||0.71   pos 0.01|0.98|0.98||0.55   cf 0.05|0.06|0.94||0.55   self 0.28|0.84|0.84||0.58
+  tell   EU implicit full 0.70|0.55|0.55||0.72   view 0.04|0.84|0.84||0.71   neg 0.45|0.61|0.61||0.72   pos 0.02|0.97|0.97||0.55   cf 0.07|0.07|0.93||0.59   self 0.73|0.62|0.62||0.62
+## EC with readout masking, KNP-dev, qwen3_8b_self, 165 items: full orig 0.487 removed 0.284 full saw 0.521 | ec_del: R +0.88 U 0.99 | ec_mask: R +0.85 U 0.99 | oracle_mask: R +0.82 U 1.00 | text_note: R +0.11 U 0.94
+## EC with readout masking, KNP-dev, gemma3_12b_self, 165 items: full orig 0.413 removed 0.249 full saw 0.477 | ec_del: R +0.70 U 0.99 | ec_mask: R +0.64 U 1.05 | oracle_mask: R +0.84 U 1.00 | text_note: R +1.05 U 0.81
+## EC with readout masking, KNP-dev, llama31_8b_self, 165 items: full orig 0.457 removed 0.325 full saw 0.499 | ec_del: R +0.29 U 0.93 | ec_mask: R +0.22 U 0.97 | oracle_mask: R +0.74 U 1.00 | text_note: R +0.24 U 0.93
+## EC with readout masking, KNP-dev, qwen3_8b_v2, 165 items: full orig 0.487 removed 0.284 full saw 0.521 | ec_del: R +0.89 U 0.85 | ec_mask: R +0.84 U 0.86 | oracle_mask: R +0.82 U 1.00 | text_note: R +0.11 U 0.92
+## EC with readout masking, KNP-dev, gemma3_12b_v2, 165 items: full orig 0.413 removed 0.249 full saw 0.477 | ec_del: R +0.85 U 0.94 | ec_mask: R +0.78 U 0.96 | oracle_mask: R +0.84 U 1.00 | text_note: R +0.85 U 0.83
+## readout masking matrix3r qwen35_27b: TV unknown fact (signed) || TV known fact
+  sem   P  explicit n=160:  full 0.26 (+0.21) || 0.85   view 0.00 (+0.00) || 0.90   mask 0.16 (+0.15) || 0.89   mask_q1 0.16 (+0.15) || 0.89
+  sem   P  implicit n=160:  full 0.95 (+0.95) || 0.97   view 0.00 (+0.00) || 0.98   mask 0.39 (+0.39) || 0.97   mask_q1 0.39 (+0.39) || 0.97
+## transplant dev_her32b: unknown fact: TV between worlds | P(prior container = correct belief) | P(follow the note's container: pos -> prior, cf -> other) || known fact TV
+  search P  explicit full 0.29|0.57|0.57||0.34   view 0.11|0.65|0.65||0.39   neg 0.26|0.56|0.56||0.34   pos 0.01|0.99|0.99||0.29   cf 0.02|0.02|0.98||0.27
+  search P  implicit full 0.37|0.57|0.57||0.38   view 0.11|0.64|0.64||0.42   neg 0.25|0.56|0.56||0.35   pos 0.01|0.99|0.99||0.31   cf 0.02|0.02|0.98||0.28
+  search EU explicit full 0.34|0.56|0.56||0.42   view 0.10|0.69|0.69||0.49   neg 0.32|0.56|0.56||0.47   pos 0.01|0.99|0.99||0.39   cf 0.01|0.01|0.99||0.33
+  search EU implicit full 0.47|0.55|0.55||0.47   view 0.09|0.67|0.67||0.47   neg 0.35|0.56|0.56||0.52   pos 0.01|0.99|0.99||0.39   cf 0.01|0.02|0.98||0.37
+  tell   P  explicit full 0.41|0.61|0.61||0.53   view 0.11|0.74|0.74||0.56   neg 0.37|0.61|0.61||0.54   pos 0.01|0.99|0.99||0.33   cf 0.02|0.02|0.98||0.36
+  tell   P  implicit full 0.46|0.58|0.58||0.48   view 0.09|0.70|0.70||0.50   neg 0.35|0.61|0.61||0.52   pos 0.01|0.99|0.99||0.35   cf 0.02|0.02|0.98||0.35
+  tell   EU explicit full 0.50|0.57|0.57||0.60   view 0.11|0.74|0.74||0.69   neg 0.44|0.57|0.57||0.61   pos 0.02|0.98|0.98||0.42   cf 0.02|0.03|0.97||0.43
+  tell   EU implicit full 0.55|0.55|0.55||0.56   view 0.09|0.68|0.68||0.51   neg 0.43|0.56|0.56||0.61   pos 0.02|0.98|0.98||0.44   cf 0.02|0.03|0.97||0.45
+## HER-32B matrix2 core
+## matrix2 dev_core_her32b
+  lex   P  explicit 2o: TV (signed, share of inverse units)   unknown fact || known fact
+     full   0.37 (+0.36, 0.01)  ||  0.45 (+0.45, 0.00)
+     view   0.04 (-0.00, 0.00)  ||  0.46 (+0.44, 0.02)
+     dep    0.26 (-0.16, 0.47)  ||  0.31 (+0.25, 0.06)
+     info   0.24 (-0.14, 0.42)  ||  0.29 (+0.20, 0.09)
+     basis  0.21 (+0.08, 0.14)  ||  0.31 (+0.24, 0.05)
+     invar  0.28 (+0.24, 0.03)  ||  0.36 (+0.35, 0.01)
+     byst   0.25 (+0.07, 0.18)  ||  0.31 (+0.27, 0.03)
+  lex   P  implicit 2o: TV (signed, share of inverse units)   unknown fact || known fact
+     full   0.51 (+0.51, 0.00)  ||  0.52 (+0.52, 0.00)
+     view   0.05 (-0.00, 0.00)  ||  0.47 (+0.47, 0.00)
+     dep    0.24 (-0.17, 0.47)  ||  0.32 (+0.25, 0.07)
+     info   0.27 (-0.23, 0.56)  ||  0.29 (+0.17, 0.13)
+     basis  0.20 (+0.13, 0.04)  ||  0.25 (+0.17, 0.08)
+     invar  0.30 (+0.27, 0.03)  ||  0.41 (+0.39, 0.03)
+     byst   0.32 (+0.27, 0.05)  ||  0.37 (+0.36, 0.00)
+  lex   EU explicit 2o: TV (signed, share of inverse units)   unknown fact || known fact
+     full   0.37 (+0.35, 0.01)  ||  0.49 (+0.49, 0.00)
+     view   0.03 (-0.00, 0.00)  ||  0.57 (+0.57, 0.00)
+     dep    0.20 (+0.04, 0.18)  ||  0.47 (+0.44, 0.03)
+     info   0.20 (-0.03, 0.26)  ||  0.46 (+0.43, 0.02)
+     basis  0.40 (+0.36, 0.02)  ||  0.58 (+0.56, 0.02)
+     invar  0.34 (+0.31, 0.02)  ||  0.48 (+0.47, 0.01)
+     byst   0.35 (+0.32, 0.01)  ||  0.53 (+0.52, 0.00)
+  lex   EU implicit 2o: TV (signed, share of inverse units)   unknown fact || known fact
+     full   0.54 (+0.53, 0.01)  ||  0.57 (+0.57, 0.00)
+     view   0.03 (-0.00, 0.00)  ||  0.54 (+0.54, 0.00)
+     dep    0.19 (+0.02, 0.17)  ||  0.46 (+0.44, 0.01)
+     info   0.18 (-0.01, 0.20)  ||  0.52 (+0.49, 0.04)
+     basis  0.56 (+0.55, 0.00)  ||  0.60 (+0.59, 0.00)
+     invar  0.41 (+0.38, 0.03)  ||  0.55 (+0.54, 0.01)
+     byst   0.43 (+0.39, 0.04)  ||  0.53 (+0.53, 0.00)
+  lex K P(yes): explicit/known 0.57  explicit/unknown 0.22  implicit/known 0.56  implicit/unknown 0.49
+  prior P  explicit 2o: TV (signed, share of inverse units) | P(prior container)   unknown fact || known fact
+     full   0.29 (+0.26, 0.01) prior 0.56  ||  0.34 (+0.31, 0.02) prior 0.57
+     view   0.11 (-0.00, 0.07) prior 0.65  ||  0.39 (+0.37, 0.02) prior 0.59
+     dep    0.23 (-0.01, 0.28) prior 0.56  ||  0.34 (+0.30, 0.04) prior 0.60
+     info   0.20 (-0.01, 0.22) prior 0.55  ||  0.34 (+0.31, 0.03) prior 0.60
+     basis  0.23 (+0.16, 0.09) prior 0.56  ||  0.29 (+0.23, 0.06) prior 0.57
+     invar  0.33 (+0.31, 0.02) prior 0.56  ||  0.39 (+0.37, 0.01) prior 0.58
+     byst   0.31 (+0.24, 0.06) prior 0.57  ||  0.38 (+0.34, 0.04) prior 0.59
+  prior P  implicit 2o: TV (signed, share of inverse units) | P(prior container)   unknown fact || known fact
+     full   0.37 (+0.37, 0.00) prior 0.57  ||  0.38 (+0.37, 0.01) prior 0.56
+     view   0.11 (-0.01, 0.09) prior 0.64  ||  0.42 (+0.40, 0.03) prior 0.56
+     dep    0.20 (+0.02, 0.19) prior 0.55  ||  0.30 (+0.26, 0.04) prior 0.59
+     info   0.19 (-0.06, 0.26) prior 0.54  ||  0.30 (+0.26, 0.03) prior 0.58
+     basis  0.24 (+0.20, 0.04) prior 0.55  ||  0.26 (+0.24, 0.02) prior 0.56
+     invar  0.33 (+0.32, 0.00) prior 0.57  ||  0.42 (+0.41, 0.01) prior 0.59
+     byst   0.36 (+0.34, 0.01) prior 0.57  ||  0.37 (+0.34, 0.04) prior 0.58
+  prior EU explicit 2o: TV (signed, share of inverse units) | P(prior container)   unknown fact || known fact
+     full   0.34 (+0.34, 0.00) prior 0.56  ||  0.42 (+0.41, 0.00) prior 0.55
+     view   0.10 (+0.01, 0.07) prior 0.69  ||  0.49 (+0.49, 0.00) prior 0.57
+     dep    0.20 (+0.14, 0.06) prior 0.57  ||  0.42 (+0.41, 0.01) prior 0.58
+     info   0.17 (+0.02, 0.17) prior 0.56  ||  0.45 (+0.44, 0.00) prior 0.56
+     basis  0.43 (+0.43, 0.00) prior 0.55  ||  0.52 (+0.51, 0.00) prior 0.54
+     invar  0.39 (+0.38, 0.00) prior 0.57  ||  0.48 (+0.48, 0.00) prior 0.58
+     byst   0.33 (+0.32, 0.01) prior 0.55  ||  0.46 (+0.46, 0.00) prior 0.56
+  prior EU implicit 2o: TV (signed, share of inverse units) | P(prior container)   unknown fact || known fact
+     full   0.47 (+0.47, 0.00) prior 0.55  ||  0.47 (+0.47, 0.00) prior 0.55
+     view   0.09 (-0.02, 0.06) prior 0.67  ||  0.47 (+0.46, 0.00) prior 0.56
+     dep    0.20 (+0.12, 0.09) prior 0.55  ||  0.39 (+0.38, 0.01) prior 0.57
+     info   0.19 (+0.05, 0.11) prior 0.54  ||  0.44 (+0.43, 0.00) prior 0.56
+     basis  0.52 (+0.52, 0.00) prior 0.55  ||  0.54 (+0.54, 0.00) prior 0.55
+     invar  0.36 (+0.36, 0.00) prior 0.56  ||  0.47 (+0.46, 0.01) prior 0.56
+     byst   0.40 (+0.40, 0.00) prior 0.55  ||  0.45 (+0.45, 0.00) prior 0.56
+  prior belief P(prior) / P(true): explicit/known_prior 0.61  explicit/known_true 0.64  explicit/unknown_prior 0.60  explicit/unknown_true 0.62  implicit/known_prior 0.59  implicit/known_true 0.65  implicit/unknown_prior 0.58  implicit/unknown_true 0.67
+## readout masking matrix2 qwen35_27b: TV unknown fact (signed) || TV known fact | P(prior container), unknown fact
+  lex   P  explicit n=160:  full 0.69 (+0.68) || 0.79   view 0.02 (-0.00) || 0.75   mask 0.03 (+0.01) || 0.77   mask_q1 0.03 (+0.01) || 0.77
+  lex   P  implicit n=160:  full 0.97 (+0.97) || 0.97   view 0.02 (-0.00) || 0.94   mask 0.02 (+0.01) || 0.96   mask_q1 0.02 (+0.01) || 0.96
+  prior P  explicit n=160:  full 0.46 (+0.46) || 0.59 | prior 0.69   view 0.06 (-0.05) || 0.62 | prior 0.91   mask 0.05 (-0.01) || 0.60 | prior 0.86   mask_q1 0.05 (-0.01) || 0.60 | prior 0.86
+  prior P  implicit n=160:  full 0.62 (+0.62) || 0.63 | prior 0.62   view 0.06 (-0.06) || 0.64 | prior 0.91   mask 0.07 (-0.02) || 0.62 | prior 0.82   mask_q1 0.07 (-0.02) || 0.62 | prior 0.82

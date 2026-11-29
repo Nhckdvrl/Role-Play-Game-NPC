@@ -18,6 +18,7 @@
 
 | 文件 | 内容 |
 | --- | --- |
+| [knowledge/](knowledge/README.md) | **持续维护的知识库（2026-11-29 起，先查这里）**：整体理解、争论、系统谱系、任务与数据集、已测事实、邻近领域、未解问题、阅读入口；我们自己的结论（按证据等级）与方法学手册；本地论文原文索引 |
 | [ROADMAP.md](ROADMAP.md) | **18 章领域地图**：研究问题、方法、关键公式、证据与分支联系。它描述领域全景，不是任何子项目必须实现的范围 |
 | [docs/LITERATURE.md](docs/LITERATURE.md) | **113 篇去重论文**：7 篇综述、106 篇研究，按主题列出原文、发表状态与阅读深度，全局编号 RP-001–RP-113 |
 | [docs/RESOURCE_ATLAS.md](docs/RESOURCE_ATLAS.md) | **107 项资源**：数据、评测、Baseline、代码与模型的发布状态核对；含[评测依赖速查](docs/RESOURCE_ATLAS.md#evaluation-cost) |

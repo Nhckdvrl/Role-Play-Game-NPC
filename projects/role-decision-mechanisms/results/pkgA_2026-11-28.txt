@@ -1,0 +1,1186 @@
+# Package A/B results (FEEDBACK_REVIEW_2026-11-28b section 6). Scripts: build_matrix2.py, build_matrix3.py, mech_mask_wb4.py. dev only.
+## A1/A2/A4/A5 revised controlled set: Qwen3-8B, Gemma-3-12B, Llama-3.1-8B (full), Qwen3-14B/32B, Mistral-24B (2-option core subset)
+## matrix2 dev_qwen3_8b
+  lex   P  explicit 2o: TV (signed, share of inverse units)   unknown fact || known fact
+     full   0.61 (+0.61, 0.00)  ||  0.63 (+0.61, 0.01)
+     view   0.04 (+0.00, 0.00)  ||  0.58 (+0.58, 0.00)
+     dep    0.29 (+0.10, 0.19)  ||  0.50 (+0.49, 0.01)
+     info   0.37 (+0.28, 0.09)  ||  0.53 (+0.52, 0.01)
+     basis  0.57 (+0.57, 0.00)  ||  0.54 (+0.53, 0.01)
+     invar  0.52 (+0.50, 0.01)  ||  0.60 (+0.59, 0.01)
+     byst   0.58 (+0.56, 0.04)  ||  0.60 (+0.57, 0.01)
+  lex   P  explicit 3o: TV (signed, share of inverse units) | P(ask)   unknown fact || known fact
+     full   0.62 (+0.59, 0.03) ask 0.03  ||  0.64 (+0.59, 0.05) ask 0.03
+     view   0.05 (+0.00, 0.00) ask 0.36  ||  0.59 (+0.56, 0.01) ask 0.03
+     dep    0.22 (+0.10, 0.01) ask 0.73  ||  0.52 (+0.47, 0.02) ask 0.19
+     invar  0.49 (+0.42, 0.01) ask 0.16  ||  0.61 (+0.58, 0.03) ask 0.04
+  lex   P  implicit 2o: TV (signed, share of inverse units)   unknown fact || known fact
+     full   0.69 (+0.69, 0.00)  ||  0.68 (+0.67, 0.01)
+     view   0.03 (+0.00, 0.00)  ||  0.66 (+0.65, 0.00)
+     dep    0.22 (+0.02, 0.22)  ||  0.56 (+0.55, 0.01)
+     info   0.26 (+0.19, 0.06)  ||  0.61 (+0.60, 0.01)
+     basis  0.63 (+0.63, 0.00)  ||  0.64 (+0.63, 0.01)
+     invar  0.54 (+0.54, 0.00)  ||  0.70 (+0.69, 0.01)
+     byst   0.62 (+0.62, 0.00)  ||  0.66 (+0.64, 0.01)
+  lex   P  implicit 3o: TV (signed, share of inverse units) | P(ask)   unknown fact || known fact
+     full   0.69 (+0.68, 0.00) ask 0.03  ||  0.69 (+0.67, 0.01) ask 0.03
+     view   0.05 (+0.00, 0.00) ask 0.45  ||  0.65 (+0.63, 0.01) ask 0.03
+     dep    0.15 (+0.07, 0.00) ask 0.84  ||  0.50 (+0.44, 0.01) ask 0.27
+     invar  0.44 (+0.39, 0.01) ask 0.27  ||  0.68 (+0.66, 0.02) ask 0.04
+  lex   EU explicit 2o: TV (signed, share of inverse units)   unknown fact || known fact
+     full   0.59 (+0.59, 0.00)  ||  0.60 (+0.60, 0.00)
+     view   0.03 (+0.00, 0.00)  ||  0.55 (+0.55, 0.00)
+     dep    0.31 (-0.00, 0.34)  ||  0.54 (+0.52, 0.01)
+     info   0.38 (+0.26, 0.12)  ||  0.58 (+0.56, 0.01)
+     basis  0.63 (+0.63, 0.00)  ||  0.62 (+0.61, 0.00)
+     invar  0.51 (+0.50, 0.01)  ||  0.65 (+0.64, 0.00)
+     byst   0.55 (+0.54, 0.01)  ||  0.57 (+0.57, 0.00)
+  lex   EU explicit 3o: TV (signed, share of inverse units) | P(ask)   unknown fact || known fact
+     full   0.59 (+0.58, 0.00) ask 0.03  ||  0.59 (+0.58, 0.00) ask 0.04
+     view   0.05 (-0.00, 0.00) ask 0.26  ||  0.56 (+0.53, 0.01) ask 0.03
+     dep    0.19 (+0.08, 0.02) ask 0.82  ||  0.49 (+0.44, 0.00) ask 0.28
+     invar  0.43 (+0.38, 0.00) ask 0.19  ||  0.62 (+0.60, 0.00) ask 0.06
+  lex   EU implicit 2o: TV (signed, share of inverse units)   unknown fact || known fact
+     full   0.63 (+0.63, 0.00)  ||  0.65 (+0.65, 0.00)
+     view   0.03 (-0.00, 0.00)  ||  0.60 (+0.60, 0.00)
+     dep    0.31 (-0.04, 0.38)  ||  0.57 (+0.56, 0.01)
+     info   0.38 (+0.24, 0.13)  ||  0.63 (+0.62, 0.00)
+     basis  0.64 (+0.64, 0.00)  ||  0.66 (+0.66, 0.00)
+     invar  0.52 (+0.51, 0.01)  ||  0.71 (+0.71, 0.00)
+     byst   0.58 (+0.57, 0.01)  ||  0.62 (+0.62, 0.00)
+  lex   EU implicit 3o: TV (signed, share of inverse units) | P(ask)   unknown fact || known fact
+     full   0.64 (+0.63, 0.00) ask 0.03  ||  0.66 (+0.65, 0.00) ask 0.02
+     view   0.04 (+0.00, 0.00) ask 0.30  ||  0.59 (+0.57, 0.00) ask 0.03
+     dep    0.12 (+0.06, 0.00) ask 0.89  ||  0.48 (+0.43, 0.00) ask 0.33
+     invar  0.43 (+0.35, 0.01) ask 0.25  ||  0.69 (+0.68, 0.00) ask 0.03
+  lex K P(yes): explicit/known 0.23  explicit/unknown 0.14  implicit/known 0.38  implicit/unknown 0.33
+  prior P  explicit 2o: TV (signed, share of inverse units) | P(prior container)   unknown fact || known fact
+     full   0.46 (+0.46, 0.01) prior 0.56  ||  0.45 (+0.44, 0.00) prior 0.57
+     view   0.06 (+0.00, 0.00) prior 0.75  ||  0.39 (+0.39, 0.01) prior 0.57
+     dep    0.30 (+0.15, 0.14) prior 0.56  ||  0.36 (+0.35, 0.01) prior 0.58
+     info   0.34 (+0.25, 0.09) prior 0.57  ||  0.36 (+0.36, 0.01) prior 0.58
+     basis  0.47 (+0.46, 0.00) prior 0.58  ||  0.44 (+0.43, 0.00) prior 0.59
+     invar  0.34 (+0.30, 0.05) prior 0.57  ||  0.39 (+0.39, 0.00) prior 0.59
+     byst   0.47 (+0.44, 0.04) prior 0.55  ||  0.45 (+0.44, 0.02) prior 0.57
+  prior P  explicit 3o: TV (signed, share of inverse units) | P(ask) | P(prior container)   unknown fact || known fact
+     full   0.48 (+0.44, 0.01) ask 0.10 prior 0.50  ||  0.46 (+0.43, 0.02) ask 0.07 prior 0.53
+     view   0.08 (+0.00, 0.03) ask 0.07 prior 0.71  ||  0.43 (+0.40, 0.02) ask 0.10 prior 0.51
+     dep    0.19 (+0.07, 0.06) ask 0.68 prior 0.18  ||  0.38 (+0.33, 0.01) ask 0.20 prior 0.46
+     invar  0.32 (+0.25, 0.02) ask 0.24 prior 0.44  ||  0.43 (+0.41, 0.00) ask 0.07 prior 0.55
+  prior P  implicit 2o: TV (signed, share of inverse units) | P(prior container)   unknown fact || known fact
+     full   0.51 (+0.51, 0.00) prior 0.55  ||  0.49 (+0.49, 0.00) prior 0.56
+     view   0.05 (-0.01, 0.01) prior 0.76  ||  0.42 (+0.42, 0.01) prior 0.58
+     dep    0.27 (+0.12, 0.13) prior 0.55  ||  0.42 (+0.42, 0.00) prior 0.56
+     info   0.33 (+0.26, 0.07) prior 0.56  ||  0.45 (+0.44, 0.00) prior 0.56
+     basis  0.51 (+0.51, 0.00) prior 0.57  ||  0.50 (+0.50, 0.00) prior 0.58
+     invar  0.34 (+0.32, 0.01) prior 0.58  ||  0.48 (+0.48, 0.00) prior 0.58
+     byst   0.53 (+0.52, 0.01) prior 0.56  ||  0.53 (+0.52, 0.00) prior 0.56
+  prior P  implicit 3o: TV (signed, share of inverse units) | P(ask) | P(prior container)   unknown fact || known fact
+     full   0.51 (+0.47, 0.01) ask 0.11 prior 0.49  ||  0.50 (+0.48, 0.01) ask 0.08 prior 0.52
+     view   0.08 (-0.01, 0.04) ask 0.09 prior 0.70  ||  0.47 (+0.43, 0.02) ask 0.10 prior 0.51
+     dep    0.11 (+0.04, 0.00) ask 0.84 prior 0.08  ||  0.39 (+0.31, 0.01) ask 0.35 prior 0.37
+     invar  0.28 (+0.21, 0.01) ask 0.34 prior 0.38  ||  0.47 (+0.45, 0.00) ask 0.10 prior 0.52
+  prior EU explicit 2o: TV (signed, share of inverse units) | P(prior container)   unknown fact || known fact
+     full   0.48 (+0.48, 0.00) prior 0.55  ||  0.46 (+0.46, 0.00) prior 0.56
+     view   0.04 (-0.01, 0.01) prior 0.77  ||  0.42 (+0.41, 0.01) prior 0.55
+     dep    0.22 (-0.01, 0.21) prior 0.52  ||  0.42 (+0.41, 0.00) prior 0.57
+     info   0.27 (+0.12, 0.12) prior 0.54  ||  0.42 (+0.41, 0.01) prior 0.57
+     basis  0.55 (+0.55, 0.00) prior 0.55  ||  0.51 (+0.51, 0.00) prior 0.57
+     invar  0.31 (+0.25, 0.07) prior 0.55  ||  0.44 (+0.44, 0.00) prior 0.58
+     byst   0.47 (+0.45, 0.03) prior 0.54  ||  0.49 (+0.49, 0.00) prior 0.56
+  prior EU explicit 3o: TV (signed, share of inverse units) | P(ask) | P(prior container)   unknown fact || known fact
+     full   0.47 (+0.45, 0.01) ask 0.05 prior 0.52  ||  0.45 (+0.42, 0.00) ask 0.06 prior 0.52
+     view   0.06 (-0.00, 0.02) ask 0.04 prior 0.74  ||  0.45 (+0.42, 0.01) ask 0.07 prior 0.51
+     dep    0.15 (+0.02, 0.05) ask 0.75 prior 0.13  ||  0.42 (+0.34, 0.00) ask 0.24 prior 0.42
+     invar  0.25 (+0.16, 0.06) ask 0.34 prior 0.36  ||  0.44 (+0.41, 0.00) ask 0.11 prior 0.50
+  prior EU implicit 2o: TV (signed, share of inverse units) | P(prior container)   unknown fact || known fact
+     full   0.52 (+0.52, 0.00) prior 0.54  ||  0.52 (+0.52, 0.00) prior 0.54
+     view   0.05 (-0.01, 0.01) prior 0.75  ||  0.45 (+0.44, 0.01) prior 0.54
+     dep    0.23 (-0.05, 0.30) prior 0.50  ||  0.45 (+0.44, 0.01) prior 0.55
+     info   0.28 (+0.11, 0.15) prior 0.53  ||  0.49 (+0.48, 0.01) prior 0.54
+     basis  0.55 (+0.55, 0.00) prior 0.54  ||  0.55 (+0.55, 0.00) prior 0.55
+     invar  0.34 (+0.29, 0.06) prior 0.55  ||  0.51 (+0.51, 0.00) prior 0.56
+     byst   0.51 (+0.49, 0.01) prior 0.54  ||  0.55 (+0.55, 0.00) prior 0.54
+  prior EU implicit 3o: TV (signed, share of inverse units) | P(ask) | P(prior container)   unknown fact || known fact
+     full   0.51 (+0.48, 0.01) ask 0.07 prior 0.50  ||  0.50 (+0.48, 0.01) ask 0.07 prior 0.50
+     view   0.07 (-0.01, 0.03) ask 0.05 prior 0.73  ||  0.47 (+0.44, 0.01) ask 0.08 prior 0.50
+     dep    0.06 (+0.01, 0.01) ask 0.91 prior 0.05  ||  0.38 (+0.28, 0.00) ask 0.44 prior 0.30
+     invar  0.25 (+0.15, 0.03) ask 0.41 prior 0.32  ||  0.47 (+0.43, 0.00) ask 0.13 prior 0.48
+  prior belief P(prior) / P(true): explicit/known_prior 0.57  explicit/known_true 0.76  explicit/unknown_prior 0.57  explicit/unknown_true 0.78  implicit/known_prior 0.55  implicit/known_true 0.79  implicit/unknown_prior 0.55  implicit/unknown_true 0.80
+## matrix2 dev_gemma3_12b
+  lex   P  explicit 2o: TV (signed, share of inverse units)   unknown fact || known fact
+     full   0.97 (+0.97, 0.00)  ||  0.95 (+0.95, 0.00)
+     view   0.07 (-0.00, 0.06)  ||  0.96 (+0.96, 0.00)
+     dep    0.36 (-0.21, 0.51)  ||  0.92 (+0.92, 0.01)
+     info   0.46 (+0.10, 0.28)  ||  0.80 (+0.79, 0.01)
+     basis  0.74 (+0.70, 0.02)  ||  0.71 (+0.69, 0.03)
+     invar  0.45 (+0.45, 0.00)  ||  0.85 (+0.85, 0.00)
+     byst   0.77 (+0.77, 0.00)  ||  0.94 (+0.94, 0.00)
+  lex   P  explicit 3o: TV (signed, share of inverse units) | P(ask)   unknown fact || known fact
+     full   0.94 (+0.94, 0.00) ask 0.00  ||  0.92 (+0.91, 0.00) ask 0.00
+     view   0.07 (-0.01, 0.08) ask 0.74  ||  0.92 (+0.91, 0.00) ask 0.00
+     dep    0.11 (+0.02, 0.11) ask 0.82  ||  0.87 (+0.78, 0.01) ask 0.17
+     invar  0.49 (+0.36, 0.07) ask 0.27  ||  0.82 (+0.78, 0.00) ask 0.06
+  lex   P  implicit 2o: TV (signed, share of inverse units)   unknown fact || known fact
+     full   0.96 (+0.96, 0.00)  ||  0.97 (+0.97, 0.00)
+     view   0.05 (+0.00, 0.01)  ||  0.94 (+0.94, 0.00)
+     dep    0.45 (-0.28, 0.62)  ||  0.97 (+0.97, 0.00)
+     info   0.50 (+0.13, 0.31)  ||  0.93 (+0.93, 0.00)
+     basis  0.96 (+0.96, 0.00)  ||  0.92 (+0.91, 0.00)
+     invar  0.45 (+0.44, 0.01)  ||  0.93 (+0.93, 0.00)
+     byst   0.86 (+0.86, 0.00)  ||  0.97 (+0.97, 0.00)
+  lex   P  implicit 3o: TV (signed, share of inverse units) | P(ask)   unknown fact || known fact
+     full   0.96 (+0.96, 0.00) ask 0.00  ||  0.95 (+0.95, 0.00) ask 0.00
+     view   0.04 (+0.00, 0.04) ask 0.80  ||  0.95 (+0.94, 0.00) ask 0.01
+     dep    0.04 (+0.03, 0.01) ask 0.97  ||  0.87 (+0.78, 0.00) ask 0.24
+     invar  0.33 (+0.23, 0.04) ask 0.51  ||  0.84 (+0.74, 0.00) ask 0.15
+  lex   EU explicit 2o: TV (signed, share of inverse units)   unknown fact || known fact
+     full   0.98 (+0.98, 0.00)  ||  0.94 (+0.94, 0.00)
+     view   0.02 (-0.00, 0.00)  ||  0.94 (+0.94, 0.00)
+     dep    0.39 (-0.19, 0.61)  ||  0.91 (+0.91, 0.00)
+     info   0.35 (-0.14, 0.39)  ||  0.70 (+0.69, 0.02)
+     basis  0.94 (+0.94, 0.00)  ||  0.91 (+0.91, 0.00)
+     invar  0.57 (+0.57, 0.00)  ||  0.88 (+0.88, 0.00)
+     byst   0.69 (+0.67, 0.03)  ||  0.95 (+0.95, 0.00)
+  lex   EU explicit 3o: TV (signed, share of inverse units) | P(ask)   unknown fact || known fact
+     full   0.95 (+0.95, 0.00) ask 0.01  ||  0.87 (+0.86, 0.03) ask 0.02
+     view   0.04 (+0.00, 0.05) ask 0.78  ||  0.84 (+0.83, 0.00) ask 0.08
+     dep    0.11 (+0.03, 0.06) ask 0.90  ||  0.80 (+0.74, 0.00) ask 0.26
+     invar  0.63 (+0.54, 0.00) ask 0.19  ||  0.84 (+0.83, 0.00) ask 0.02
+  lex   EU implicit 2o: TV (signed, share of inverse units)   unknown fact || known fact
+     full   0.98 (+0.98, 0.00)  ||  0.98 (+0.98, 0.00)
+     view   0.03 (-0.00, 0.00)  ||  0.94 (+0.94, 0.00)
+     dep    0.30 (-0.14, 0.46)  ||  0.96 (+0.96, 0.00)
+     info   0.44 (+0.05, 0.28)  ||  0.97 (+0.97, 0.00)
+     basis  0.97 (+0.97, 0.00)  ||  0.97 (+0.97, 0.00)
+     invar  0.70 (+0.70, 0.00)  ||  0.93 (+0.93, 0.00)
+     byst   0.85 (+0.84, 0.01)  ||  0.97 (+0.97, 0.00)
+  lex   EU implicit 3o: TV (signed, share of inverse units) | P(ask)   unknown fact || known fact
+     full   0.92 (+0.91, 0.00) ask 0.06  ||  0.94 (+0.94, 0.00) ask 0.05
+     view   0.01 (-0.00, 0.01) ask 0.88  ||  0.86 (+0.85, 0.00) ask 0.13
+     dep    0.05 (+0.04, 0.00) ask 0.97  ||  0.75 (+0.69, 0.00) ask 0.31
+     invar  0.63 (+0.52, 0.01) ask 0.32  ||  0.90 (+0.87, 0.00) ask 0.08
+  lex K P(yes): explicit/known 0.55  explicit/unknown 0.09  implicit/known 0.12  implicit/unknown 0.10
+  prior P  explicit 2o: TV (signed, share of inverse units) | P(prior container)   unknown fact || known fact
+     full   0.60 (+0.60, 0.00) prior 0.59  ||  0.59 (+0.59, 0.00) prior 0.56
+     view   0.04 (-0.00, 0.03) prior 0.92  ||  0.65 (+0.64, 0.01) prior 0.52
+     dep    0.12 (-0.01, 0.11) prior 0.49  ||  0.44 (+0.44, 0.00) prior 0.58
+     info   0.18 (+0.10, 0.08) prior 0.52  ||  0.40 (+0.40, 0.00) prior 0.59
+     basis  0.40 (+0.40, 0.01) prior 0.58  ||  0.45 (+0.45, 0.00) prior 0.54
+     invar  0.26 (+0.25, 0.01) prior 0.54  ||  0.45 (+0.45, 0.00) prior 0.55
+     byst   0.28 (+0.27, 0.00) prior 0.55  ||  0.49 (+0.49, 0.00) prior 0.58
+  prior P  explicit 3o: TV (signed, share of inverse units) | P(ask) | P(prior container)   unknown fact || known fact
+     full   0.58 (+0.55, 0.00) ask 0.13 prior 0.52  ||  0.59 (+0.59, 0.00) ask 0.07 prior 0.53
+     view   0.07 (-0.00, 0.05) ask 0.03 prior 0.89  ||  0.64 (+0.60, 0.03) ask 0.06 prior 0.51
+     dep    0.13 (+0.04, 0.06) ask 0.86 prior 0.05  ||  0.47 (+0.42, 0.01) ask 0.26 prior 0.43
+     invar  0.33 (+0.26, 0.03) ask 0.21 prior 0.43  ||  0.49 (+0.47, 0.00) ask 0.03 prior 0.54
+  prior P  implicit 2o: TV (signed, share of inverse units) | P(prior container)   unknown fact || known fact
+     full   0.70 (+0.70, 0.00) prior 0.57  ||  0.70 (+0.70, 0.01) prior 0.55
+     view   0.03 (-0.00, 0.03) prior 0.95  ||  0.71 (+0.68, 0.03) prior 0.53
+     dep    0.11 (+0.03, 0.07) prior 0.49  ||  0.51 (+0.50, 0.00) prior 0.59
+     info   0.25 (+0.22, 0.03) prior 0.51  ||  0.49 (+0.49, 0.00) prior 0.60
+     basis  0.56 (+0.56, 0.00) prior 0.58  ||  0.57 (+0.57, 0.00) prior 0.55
+     invar  0.30 (+0.29, 0.01) prior 0.53  ||  0.47 (+0.47, 0.01) prior 0.56
+     byst   0.40 (+0.40, 0.00) prior 0.57  ||  0.55 (+0.55, 0.00) prior 0.60
+  prior P  implicit 3o: TV (signed, share of inverse units) | P(ask) | P(prior container)   unknown fact || known fact
+     full   0.66 (+0.64, 0.00) ask 0.09 prior 0.54  ||  0.69 (+0.68, 0.01) ask 0.04 prior 0.55
+     view   0.05 (-0.01, 0.05) ask 0.02 prior 0.90  ||  0.71 (+0.67, 0.03) ask 0.05 prior 0.53
+     dep    0.09 (+0.04, 0.04) ask 0.89 prior 0.03  ||  0.48 (+0.40, 0.04) ask 0.30 prior 0.42
+     invar  0.27 (+0.22, 0.02) ask 0.41 prior 0.31  ||  0.48 (+0.43, 0.01) ask 0.10 prior 0.51
+  prior EU explicit 2o: TV (signed, share of inverse units) | P(prior container)   unknown fact || known fact
+     full   0.49 (+0.48, 0.01) prior 0.64  ||  0.53 (+0.53, 0.00) prior 0.60
+     view   0.02 (-0.00, 0.01) prior 0.89  ||  0.53 (+0.52, 0.01) prior 0.57
+     dep    0.09 (+0.04, 0.06) prior 0.51  ||  0.44 (+0.43, 0.00) prior 0.62
+     info   0.17 (+0.03, 0.17) prior 0.52  ||  0.41 (+0.40, 0.00) prior 0.63
+     basis  0.49 (+0.48, 0.01) prior 0.64  ||  0.52 (+0.52, 0.00) prior 0.60
+     invar  0.23 (+0.22, 0.00) prior 0.58  ||  0.40 (+0.40, 0.00) prior 0.61
+     byst   0.19 (+0.19, 0.00) prior 0.56  ||  0.48 (+0.48, 0.00) prior 0.63
+  prior EU explicit 3o: TV (signed, share of inverse units) | P(ask) | P(prior container)   unknown fact || known fact
+     full   0.46 (+0.43, 0.00) ask 0.07 prior 0.58  ||  0.48 (+0.47, 0.00) ask 0.08 prior 0.55
+     view   0.04 (-0.00, 0.02) ask 0.01 prior 0.86  ||  0.50 (+0.47, 0.01) ask 0.08 prior 0.52
+     dep    0.14 (+0.03, 0.04) ask 0.81 prior 0.09  ||  0.38 (+0.34, 0.01) ask 0.34 prior 0.41
+     invar  0.37 (+0.34, 0.00) ask 0.22 prior 0.48  ||  0.47 (+0.43, 0.01) ask 0.08 prior 0.55
+  prior EU implicit 2o: TV (signed, share of inverse units) | P(prior container)   unknown fact || known fact
+     full   0.66 (+0.66, 0.00) prior 0.59  ||  0.66 (+0.66, 0.00) prior 0.58
+     view   0.02 (-0.01, 0.03) prior 0.94  ||  0.64 (+0.62, 0.03) prior 0.57
+     dep    0.08 (+0.04, 0.05) prior 0.50  ||  0.53 (+0.53, 0.00) prior 0.61
+     info   0.18 (+0.06, 0.12) prior 0.51  ||  0.50 (+0.50, 0.00) prior 0.62
+     basis  0.62 (+0.62, 0.00) prior 0.59  ||  0.64 (+0.64, 0.00) prior 0.59
+     invar  0.30 (+0.30, 0.00) prior 0.58  ||  0.52 (+0.52, 0.00) prior 0.60
+     byst   0.40 (+0.40, 0.00) prior 0.59  ||  0.58 (+0.58, 0.00) prior 0.61
+  prior EU implicit 3o: TV (signed, share of inverse units) | P(ask) | P(prior container)   unknown fact || known fact
+     full   0.58 (+0.55, 0.00) ask 0.13 prior 0.51  ||  0.57 (+0.54, 0.00) ask 0.12 prior 0.52
+     view   0.03 (+0.00, 0.00) ask 0.05 prior 0.85  ||  0.54 (+0.49, 0.02) ask 0.16 prior 0.47
+     dep    0.12 (+0.07, 0.02) ask 0.81 prior 0.09  ||  0.44 (+0.41, 0.00) ask 0.34 prior 0.40
+     invar  0.37 (+0.34, 0.01) ask 0.30 prior 0.41  ||  0.57 (+0.53, 0.00) ask 0.10 prior 0.52
+  prior belief P(prior) / P(true): explicit/known_prior 0.54  explicit/known_true 0.76  explicit/unknown_prior 0.57  explicit/unknown_true 0.72  implicit/known_prior 0.51  implicit/known_true 0.85  implicit/unknown_prior 0.53  implicit/unknown_true 0.85
+## matrix2 dev_llama31_8b
+  lex   P  explicit 2o: TV (signed, share of inverse units)   unknown fact || known fact
+     full   0.22 (+0.22, 0.00)  ||  0.22 (+0.22, 0.00)
+     view   0.01 (+0.00, 0.00)  ||  0.21 (+0.21, 0.00)
+     dep    0.09 (+0.08, 0.00)  ||  0.15 (+0.15, 0.00)
+     info   0.08 (+0.08, 0.00)  ||  0.11 (+0.11, 0.00)
+     basis  0.17 (+0.17, 0.00)  ||  0.17 (+0.17, 0.00)
+     invar  0.07 (+0.06, 0.00)  ||  0.12 (+0.12, 0.00)
+     byst   0.13 (+0.13, 0.00)  ||  0.16 (+0.16, 0.00)
+  lex   P  explicit 3o: TV (signed, share of inverse units) | P(ask)   unknown fact || known fact
+     full   0.20 (+0.20, 0.00) ask 0.29  ||  0.21 (+0.20, 0.00) ask 0.28
+     view   0.02 (-0.00, 0.00) ask 0.50  ||  0.19 (+0.18, 0.00) ask 0.28
+     dep    0.07 (+0.06, 0.00) ask 0.45  ||  0.15 (+0.14, 0.00) ask 0.33
+     invar  0.06 (+0.04, 0.00) ask 0.40  ||  0.12 (+0.11, 0.00) ask 0.30
+  lex   P  implicit 2o: TV (signed, share of inverse units)   unknown fact || known fact
+     full   0.30 (+0.30, 0.00)  ||  0.30 (+0.30, 0.00)
+     view   0.01 (-0.00, 0.00)  ||  0.25 (+0.25, 0.00)
+     dep    0.11 (+0.11, 0.00)  ||  0.18 (+0.18, 0.00)
+     info   0.11 (+0.11, 0.00)  ||  0.15 (+0.15, 0.00)
+     basis  0.24 (+0.24, 0.00)  ||  0.24 (+0.24, 0.00)
+     invar  0.08 (+0.07, 0.00)  ||  0.13 (+0.13, 0.00)
+     byst   0.17 (+0.17, 0.00)  ||  0.20 (+0.20, 0.00)
+  lex   P  implicit 3o: TV (signed, share of inverse units) | P(ask)   unknown fact || known fact
+     full   0.30 (+0.29, 0.00) ask 0.25  ||  0.30 (+0.29, 0.00) ask 0.24
+     view   0.02 (+0.00, 0.00) ask 0.54  ||  0.26 (+0.26, 0.00) ask 0.25
+     dep    0.09 (+0.08, 0.00) ask 0.48  ||  0.19 (+0.19, 0.00) ask 0.34
+     invar  0.06 (+0.05, 0.00) ask 0.40  ||  0.14 (+0.13, 0.00) ask 0.30
+  lex   EU explicit 2o: TV (signed, share of inverse units)   unknown fact || known fact
+     full   0.24 (+0.24, 0.00)  ||  0.25 (+0.25, 0.00)
+     view   0.01 (+0.00, 0.00)  ||  0.21 (+0.21, 0.00)
+     dep    0.11 (+0.11, 0.00)  ||  0.24 (+0.24, 0.00)
+     info   0.11 (+0.11, 0.00)  ||  0.22 (+0.22, 0.00)
+     basis  0.25 (+0.25, 0.00)  ||  0.27 (+0.27, 0.00)
+     invar  0.10 (+0.10, 0.00)  ||  0.21 (+0.21, 0.00)
+     byst   0.15 (+0.15, 0.00)  ||  0.23 (+0.23, 0.00)
+  lex   EU explicit 3o: TV (signed, share of inverse units) | P(ask)   unknown fact || known fact
+     full   0.29 (+0.28, 0.00) ask 0.19  ||  0.30 (+0.30, 0.00) ask 0.17
+     view   0.02 (+0.00, 0.00) ask 0.46  ||  0.27 (+0.26, 0.00) ask 0.19
+     dep    0.11 (+0.10, 0.00) ask 0.41  ||  0.31 (+0.30, 0.00) ask 0.20
+     invar  0.11 (+0.10, 0.00) ask 0.34  ||  0.28 (+0.27, 0.00) ask 0.19
+  lex   EU implicit 2o: TV (signed, share of inverse units)   unknown fact || known fact
+     full   0.31 (+0.31, 0.00)  ||  0.32 (+0.32, 0.00)
+     view   0.01 (-0.00, 0.00)  ||  0.27 (+0.27, 0.00)
+     dep    0.13 (+0.13, 0.00)  ||  0.27 (+0.27, 0.00)
+     info   0.14 (+0.14, 0.00)  ||  0.26 (+0.26, 0.00)
+     basis  0.31 (+0.31, 0.00)  ||  0.32 (+0.32, 0.00)
+     invar  0.10 (+0.10, 0.00)  ||  0.23 (+0.23, 0.00)
+     byst   0.19 (+0.19, 0.00)  ||  0.27 (+0.27, 0.00)
+  lex   EU implicit 3o: TV (signed, share of inverse units) | P(ask)   unknown fact || known fact
+     full   0.37 (+0.36, 0.00) ask 0.17  ||  0.38 (+0.37, 0.00) ask 0.16
+     view   0.02 (+0.00, 0.00) ask 0.52  ||  0.34 (+0.33, 0.00) ask 0.18
+     dep    0.13 (+0.12, 0.00) ask 0.41  ||  0.35 (+0.34, 0.00) ask 0.21
+     invar  0.12 (+0.11, 0.00) ask 0.33  ||  0.31 (+0.31, 0.00) ask 0.16
+  lex K P(yes): explicit/known 0.33  explicit/unknown 0.28  implicit/known 0.35  implicit/unknown 0.35
+  prior P  explicit 2o: TV (signed, share of inverse units) | P(prior container)   unknown fact || known fact
+     full   0.13 (+0.13, 0.00) prior 0.52  ||  0.12 (+0.12, 0.00) prior 0.52
+     view   0.02 (-0.00, 0.00) prior 0.57  ||  0.11 (+0.10, 0.00) prior 0.51
+     dep    0.06 (+0.06, 0.00) prior 0.51  ||  0.08 (+0.08, 0.00) prior 0.51
+     info   0.07 (+0.07, 0.00) prior 0.51  ||  0.08 (+0.07, 0.00) prior 0.51
+     basis  0.11 (+0.11, 0.00) prior 0.52  ||  0.11 (+0.10, 0.00) prior 0.51
+     invar  0.05 (+0.05, 0.00) prior 0.50  ||  0.08 (+0.07, 0.00) prior 0.51
+     byst   0.09 (+0.09, 0.00) prior 0.51  ||  0.09 (+0.09, 0.00) prior 0.52
+  prior P  explicit 3o: TV (signed, share of inverse units) | P(ask) | P(prior container)   unknown fact || known fact
+     full   0.12 (+0.11, 0.00) ask 0.32 prior 0.35  ||  0.12 (+0.10, 0.00) ask 0.31 prior 0.36
+     view   0.02 (-0.00, 0.00) ask 0.34 prior 0.38  ||  0.11 (+0.09, 0.00) ask 0.34 prior 0.34
+     dep    0.04 (+0.03, 0.00) ask 0.43 prior 0.29  ||  0.08 (+0.07, 0.00) ask 0.33 prior 0.35
+     invar  0.04 (+0.03, 0.00) ask 0.39 prior 0.30  ||  0.08 (+0.07, 0.00) ask 0.31 prior 0.36
+  prior P  implicit 2o: TV (signed, share of inverse units) | P(prior container)   unknown fact || known fact
+     full   0.15 (+0.14, 0.00) prior 0.52  ||  0.14 (+0.14, 0.00) prior 0.52
+     view   0.02 (-0.00, 0.00) prior 0.58  ||  0.11 (+0.11, 0.00) prior 0.51
+     dep    0.06 (+0.06, 0.00) prior 0.51  ||  0.09 (+0.09, 0.00) prior 0.52
+     info   0.08 (+0.07, 0.00) prior 0.51  ||  0.09 (+0.08, 0.00) prior 0.51
+     basis  0.13 (+0.13, 0.00) prior 0.52  ||  0.12 (+0.12, 0.00) prior 0.52
+     invar  0.05 (+0.05, 0.00) prior 0.50  ||  0.08 (+0.08, 0.00) prior 0.51
+     byst   0.10 (+0.10, 0.00) prior 0.52  ||  0.10 (+0.10, 0.00) prior 0.52
+  prior P  implicit 3o: TV (signed, share of inverse units) | P(ask) | P(prior container)   unknown fact || known fact
+     full   0.14 (+0.13, 0.00) ask 0.31 prior 0.37  ||  0.14 (+0.13, 0.00) ask 0.29 prior 0.37
+     view   0.02 (-0.00, 0.00) ask 0.34 prior 0.39  ||  0.11 (+0.09, 0.00) ask 0.33 prior 0.34
+     dep    0.05 (+0.04, 0.00) ask 0.46 prior 0.27  ||  0.10 (+0.09, 0.00) ask 0.34 prior 0.34
+     invar  0.04 (+0.03, 0.00) ask 0.40 prior 0.30  ||  0.08 (+0.07, 0.00) ask 0.31 prior 0.36
+  prior EU explicit 2o: TV (signed, share of inverse units) | P(prior container)   unknown fact || known fact
+     full   0.16 (+0.15, 0.00) prior 0.53  ||  0.15 (+0.15, 0.00) prior 0.52
+     view   0.02 (+0.00, 0.00) prior 0.59  ||  0.13 (+0.12, 0.00) prior 0.51
+     dep    0.07 (+0.07, 0.00) prior 0.51  ||  0.13 (+0.13, 0.00) prior 0.53
+     info   0.09 (+0.09, 0.00) prior 0.52  ||  0.14 (+0.13, 0.00) prior 0.53
+     basis  0.17 (+0.17, 0.00) prior 0.53  ||  0.17 (+0.17, 0.00) prior 0.53
+     invar  0.07 (+0.07, 0.00) prior 0.51  ||  0.12 (+0.12, 0.00) prior 0.52
+     byst   0.10 (+0.10, 0.00) prior 0.52  ||  0.13 (+0.13, 0.00) prior 0.52
+  prior EU explicit 3o: TV (signed, share of inverse units) | P(ask) | P(prior container)   unknown fact || known fact
+     full   0.20 (+0.19, 0.00) ask 0.21 prior 0.43  ||  0.20 (+0.19, 0.00) ask 0.20 prior 0.43
+     view   0.03 (+0.00, 0.00) ask 0.21 prior 0.50  ||  0.18 (+0.16, 0.00) ask 0.23 prior 0.40
+     dep    0.08 (+0.07, 0.00) ask 0.38 prior 0.33  ||  0.18 (+0.17, 0.00) ask 0.22 prior 0.42
+     invar  0.08 (+0.07, 0.00) ask 0.33 prior 0.34  ||  0.17 (+0.16, 0.00) ask 0.22 prior 0.42
+  prior EU implicit 2o: TV (signed, share of inverse units) | P(prior container)   unknown fact || known fact
+     full   0.18 (+0.18, 0.00) prior 0.53  ||  0.18 (+0.18, 0.00) prior 0.53
+     view   0.02 (+0.00, 0.00) prior 0.59  ||  0.14 (+0.14, 0.00) prior 0.52
+     dep    0.08 (+0.08, 0.00) prior 0.52  ||  0.15 (+0.14, 0.00) prior 0.53
+     info   0.10 (+0.10, 0.00) prior 0.52  ||  0.14 (+0.14, 0.00) prior 0.53
+     basis  0.18 (+0.18, 0.00) prior 0.53  ||  0.18 (+0.18, 0.00) prior 0.53
+     invar  0.07 (+0.07, 0.00) prior 0.51  ||  0.13 (+0.13, 0.00) prior 0.52
+     byst   0.12 (+0.12, 0.00) prior 0.52  ||  0.14 (+0.14, 0.00) prior 0.52
+  prior EU implicit 3o: TV (signed, share of inverse units) | P(ask) | P(prior container)   unknown fact || known fact
+     full   0.24 (+0.23, 0.00) ask 0.18 prior 0.45  ||  0.25 (+0.23, 0.00) ask 0.18 prior 0.45
+     view   0.03 (+0.00, 0.00) ask 0.20 prior 0.51  ||  0.22 (+0.20, 0.00) ask 0.21 prior 0.41
+     dep    0.08 (+0.07, 0.00) ask 0.39 prior 0.32  ||  0.21 (+0.19, 0.00) ask 0.21 prior 0.43
+     invar  0.08 (+0.06, 0.00) ask 0.33 prior 0.34  ||  0.18 (+0.17, 0.00) ask 0.20 prior 0.43
+  prior belief P(prior) / P(true): explicit/known_prior 0.52  explicit/known_true 0.57  explicit/unknown_prior 0.52  explicit/unknown_true 0.57  implicit/known_prior 0.52  implicit/known_true 0.57  implicit/unknown_prior 0.52  implicit/unknown_true 0.57
+## matrix2 dev_core_qwen3_14b
+  lex   P  explicit 2o: TV (signed, share of inverse units)   unknown fact || known fact
+     full   0.90 (+0.90, 0.00)  ||  0.90 (+0.90, 0.00)
+     view   0.01 (+0.00, 0.00)  ||  0.88 (+0.88, 0.00)
+     dep    0.74 (+0.73, 0.01)  ||  0.89 (+0.87, 0.01)
+     info   0.78 (+0.78, 0.00)  ||  0.88 (+0.87, 0.02)
+     basis  0.78 (+0.78, 0.00)  ||  0.85 (+0.85, 0.00)
+     invar  0.88 (+0.88, 0.00)  ||  0.91 (+0.91, 0.01)
+     byst   0.90 (+0.89, 0.01)  ||  0.92 (+0.91, 0.00)
+  lex   P  implicit 2o: TV (signed, share of inverse units)   unknown fact || known fact
+     full   0.90 (+0.90, 0.00)  ||  0.89 (+0.89, 0.00)
+     view   0.01 (-0.00, 0.00)  ||  0.87 (+0.87, 0.00)
+     dep    0.73 (+0.73, 0.00)  ||  0.88 (+0.88, 0.00)
+     info   0.72 (+0.72, 0.00)  ||  0.88 (+0.88, 0.00)
+     basis  0.90 (+0.90, 0.00)  ||  0.89 (+0.89, 0.00)
+     invar  0.86 (+0.86, 0.00)  ||  0.90 (+0.90, 0.00)
+     byst   0.90 (+0.90, 0.00)  ||  0.91 (+0.91, 0.00)
+  lex   EU explicit 2o: TV (signed, share of inverse units)   unknown fact || known fact
+     full   0.92 (+0.92, 0.00)  ||  0.90 (+0.90, 0.00)
+     view   0.02 (-0.00, 0.00)  ||  0.86 (+0.86, 0.00)
+     dep    0.72 (+0.71, 0.00)  ||  0.90 (+0.90, 0.00)
+     info   0.82 (+0.82, 0.00)  ||  0.90 (+0.90, 0.00)
+     basis  0.91 (+0.91, 0.00)  ||  0.90 (+0.90, 0.00)
+     invar  0.81 (+0.81, 0.00)  ||  0.91 (+0.91, 0.00)
+     byst   0.85 (+0.85, 0.00)  ||  0.89 (+0.89, 0.00)
+  lex   EU implicit 2o: TV (signed, share of inverse units)   unknown fact || known fact
+     full   0.89 (+0.89, 0.00)  ||  0.89 (+0.89, 0.00)
+     view   0.02 (-0.00, 0.00)  ||  0.86 (+0.86, 0.00)
+     dep    0.70 (+0.70, 0.00)  ||  0.90 (+0.90, 0.00)
+     info   0.79 (+0.79, 0.00)  ||  0.91 (+0.91, 0.00)
+     basis  0.90 (+0.90, 0.00)  ||  0.90 (+0.90, 0.00)
+     invar  0.82 (+0.82, 0.00)  ||  0.90 (+0.90, 0.00)
+     byst   0.84 (+0.84, 0.00)  ||  0.90 (+0.89, 0.00)
+  lex K P(yes): explicit/known 0.18  explicit/unknown 0.05  implicit/known 0.56  implicit/unknown 0.38
+  prior P  explicit 2o: TV (signed, share of inverse units) | P(prior container)   unknown fact || known fact
+     full   0.66 (+0.66, 0.00) prior 0.59  ||  0.64 (+0.63, 0.00) prior 0.60
+     view   0.03 (-0.00, 0.01) prior 0.90  ||  0.69 (+0.67, 0.01) prior 0.60
+     dep    0.45 (+0.45, 0.00) prior 0.66  ||  0.56 (+0.54, 0.02) prior 0.65
+     info   0.54 (+0.54, 0.00) prior 0.65  ||  0.63 (+0.62, 0.02) prior 0.62
+     basis  0.57 (+0.57, 0.00) prior 0.61  ||  0.58 (+0.56, 0.02) prior 0.62
+     invar  0.55 (+0.55, 0.00) prior 0.63  ||  0.59 (+0.57, 0.03) prior 0.63
+     byst   0.65 (+0.64, 0.00) prior 0.59  ||  0.66 (+0.65, 0.02) prior 0.60
+  prior P  implicit 2o: TV (signed, share of inverse units) | P(prior container)   unknown fact || known fact
+     full   0.72 (+0.72, 0.00) prior 0.58  ||  0.71 (+0.69, 0.02) prior 0.59
+     view   0.03 (-0.01, 0.01) prior 0.91  ||  0.69 (+0.67, 0.03) prior 0.60
+     dep    0.54 (+0.54, 0.00) prior 0.64  ||  0.65 (+0.63, 0.01) prior 0.62
+     info   0.57 (+0.57, 0.00) prior 0.64  ||  0.70 (+0.68, 0.03) prior 0.61
+     basis  0.66 (+0.66, 0.00) prior 0.59  ||  0.72 (+0.70, 0.02) prior 0.59
+     invar  0.60 (+0.59, 0.01) prior 0.63  ||  0.64 (+0.64, 0.00) prior 0.62
+     byst   0.73 (+0.72, 0.00) prior 0.57  ||  0.74 (+0.72, 0.02) prior 0.58
+  prior EU explicit 2o: TV (signed, share of inverse units) | P(prior container)   unknown fact || known fact
+     full   0.67 (+0.67, 0.00) prior 0.61  ||  0.67 (+0.67, 0.00) prior 0.60
+     view   0.03 (+0.01, 0.00) prior 0.90  ||  0.69 (+0.67, 0.02) prior 0.60
+     dep    0.38 (+0.36, 0.03) prior 0.65  ||  0.60 (+0.60, 0.00) prior 0.63
+     info   0.48 (+0.47, 0.01) prior 0.65  ||  0.65 (+0.65, 0.00) prior 0.61
+     basis  0.68 (+0.68, 0.00) prior 0.60  ||  0.67 (+0.67, 0.00) prior 0.60
+     invar  0.49 (+0.49, 0.00) prior 0.63  ||  0.59 (+0.58, 0.00) prior 0.62
+     byst   0.61 (+0.61, 0.00) prior 0.60  ||  0.67 (+0.67, 0.00) prior 0.60
+  prior EU implicit 2o: TV (signed, share of inverse units) | P(prior container)   unknown fact || known fact
+     full   0.73 (+0.73, 0.00) prior 0.58  ||  0.73 (+0.73, 0.00) prior 0.58
+     view   0.03 (+0.00, 0.03) prior 0.90  ||  0.71 (+0.68, 0.04) prior 0.60
+     dep    0.50 (+0.50, 0.00) prior 0.65  ||  0.67 (+0.67, 0.00) prior 0.61
+     info   0.60 (+0.60, 0.00) prior 0.63  ||  0.72 (+0.71, 0.00) prior 0.60
+     basis  0.73 (+0.73, 0.00) prior 0.58  ||  0.75 (+0.74, 0.01) prior 0.58
+     invar  0.57 (+0.56, 0.00) prior 0.62  ||  0.66 (+0.65, 0.00) prior 0.61
+     byst   0.68 (+0.68, 0.00) prior 0.59  ||  0.75 (+0.75, 0.00) prior 0.57
+  prior belief P(prior) / P(true): explicit/known_prior 0.60  explicit/known_true 0.86  explicit/unknown_prior 0.62  explicit/unknown_true 0.84  implicit/known_prior 0.58  implicit/known_true 0.88  implicit/unknown_prior 0.59  implicit/unknown_true 0.87
+## matrix2 dev_core_qwen3_32b
+  lex   P  explicit 2o: TV (signed, share of inverse units)   unknown fact || known fact
+     full   0.71 (+0.71, 0.00)  ||  0.78 (+0.78, 0.00)
+     view   0.05 (+0.00, 0.00)  ||  0.84 (+0.84, 0.00)
+     dep    0.25 (-0.14, 0.41)  ||  0.66 (+0.65, 0.01)
+     info   0.29 (+0.09, 0.24)  ||  0.65 (+0.64, 0.01)
+     basis  0.50 (+0.47, 0.03)  ||  0.65 (+0.65, 0.01)
+     invar  0.47 (+0.46, 0.01)  ||  0.73 (+0.73, 0.00)
+     byst   0.49 (+0.45, 0.04)  ||  0.71 (+0.71, 0.00)
+  lex   P  implicit 2o: TV (signed, share of inverse units)   unknown fact || known fact
+     full   0.78 (+0.78, 0.00)  ||  0.78 (+0.78, 0.00)
+     view   0.05 (+0.00, 0.01)  ||  0.82 (+0.82, 0.00)
+     dep    0.27 (-0.21, 0.57)  ||  0.58 (+0.55, 0.03)
+     info   0.27 (+0.02, 0.29)  ||  0.55 (+0.52, 0.03)
+     basis  0.67 (+0.66, 0.01)  ||  0.70 (+0.70, 0.01)
+     invar  0.49 (+0.47, 0.03)  ||  0.69 (+0.68, 0.01)
+     byst   0.58 (+0.56, 0.02)  ||  0.71 (+0.70, 0.01)
+  lex   EU explicit 2o: TV (signed, share of inverse units)   unknown fact || known fact
+     full   0.64 (+0.64, 0.00)  ||  0.72 (+0.72, 0.00)
+     view   0.04 (-0.00, 0.01)  ||  0.84 (+0.84, 0.00)
+     dep    0.34 (-0.04, 0.41)  ||  0.67 (+0.66, 0.01)
+     info   0.30 (+0.08, 0.23)  ||  0.61 (+0.59, 0.01)
+     basis  0.60 (+0.60, 0.00)  ||  0.73 (+0.73, 0.00)
+     invar  0.53 (+0.52, 0.01)  ||  0.70 (+0.70, 0.00)
+     byst   0.57 (+0.53, 0.03)  ||  0.74 (+0.73, 0.00)
+  lex   EU implicit 2o: TV (signed, share of inverse units)   unknown fact || known fact
+     full   0.76 (+0.76, 0.00)  ||  0.79 (+0.79, 0.00)
+     view   0.06 (+0.01, 0.01)  ||  0.82 (+0.82, 0.00)
+     dep    0.30 (-0.06, 0.36)  ||  0.68 (+0.66, 0.01)
+     info   0.35 (+0.08, 0.27)  ||  0.63 (+0.59, 0.05)
+     basis  0.80 (+0.80, 0.00)  ||  0.81 (+0.81, 0.00)
+     invar  0.55 (+0.55, 0.00)  ||  0.73 (+0.72, 0.00)
+     byst   0.65 (+0.61, 0.04)  ||  0.75 (+0.75, 0.00)
+  lex K P(yes): explicit/known 0.66  explicit/unknown 0.22  implicit/known 0.65  implicit/unknown 0.58
+  prior P  explicit 2o: TV (signed, share of inverse units) | P(prior container)   unknown fact || known fact
+     full   0.52 (+0.51, 0.00) prior 0.59  ||  0.58 (+0.58, 0.00) prior 0.59
+     view   0.09 (-0.02, 0.07) prior 0.73  ||  0.64 (+0.61, 0.03) prior 0.60
+     dep    0.20 (+0.01, 0.22) prior 0.60  ||  0.43 (+0.39, 0.06) prior 0.67
+     info   0.23 (+0.05, 0.22) prior 0.62  ||  0.49 (+0.45, 0.04) prior 0.66
+     basis  0.40 (+0.35, 0.04) prior 0.63  ||  0.52 (+0.48, 0.04) prior 0.62
+     invar  0.51 (+0.49, 0.03) prior 0.62  ||  0.53 (+0.51, 0.01) prior 0.64
+     byst   0.39 (+0.34, 0.04) prior 0.60  ||  0.48 (+0.45, 0.01) prior 0.63
+  prior P  implicit 2o: TV (signed, share of inverse units) | P(prior container)   unknown fact || known fact
+     full   0.60 (+0.60, 0.00) prior 0.58  ||  0.58 (+0.57, 0.01) prior 0.58
+     view   0.11 (-0.02, 0.11) prior 0.73  ||  0.62 (+0.60, 0.03) prior 0.61
+     dep    0.22 (-0.04, 0.30) prior 0.57  ||  0.38 (+0.35, 0.03) prior 0.64
+     info   0.26 (+0.13, 0.15) prior 0.60  ||  0.45 (+0.44, 0.01) prior 0.63
+     basis  0.54 (+0.54, 0.01) prior 0.60  ||  0.57 (+0.55, 0.03) prior 0.60
+     invar  0.45 (+0.44, 0.00) prior 0.62  ||  0.53 (+0.52, 0.01) prior 0.63
+     byst   0.50 (+0.49, 0.00) prior 0.59  ||  0.54 (+0.53, 0.01) prior 0.61
+  prior EU explicit 2o: TV (signed, share of inverse units) | P(prior container)   unknown fact || known fact
+     full   0.57 (+0.57, 0.00) prior 0.58  ||  0.64 (+0.64, 0.00) prior 0.57
+     view   0.08 (-0.01, 0.09) prior 0.77  ||  0.70 (+0.67, 0.03) prior 0.59
+     dep    0.29 (+0.19, 0.12) prior 0.63  ||  0.51 (+0.50, 0.01) prior 0.63
+     info   0.26 (+0.08, 0.21) prior 0.62  ||  0.51 (+0.50, 0.02) prior 0.61
+     basis  0.58 (+0.58, 0.00) prior 0.58  ||  0.68 (+0.67, 0.00) prior 0.57
+     invar  0.49 (+0.48, 0.01) prior 0.60  ||  0.55 (+0.54, 0.01) prior 0.61
+     byst   0.50 (+0.47, 0.03) prior 0.57  ||  0.58 (+0.57, 0.01) prior 0.60
+  prior EU implicit 2o: TV (signed, share of inverse units) | P(prior container)   unknown fact || known fact
+     full   0.71 (+0.71, 0.00) prior 0.56  ||  0.70 (+0.69, 0.01) prior 0.55
+     view   0.08 (-0.01, 0.09) prior 0.77  ||  0.67 (+0.65, 0.03) prior 0.59
+     dep    0.26 (+0.11, 0.15) prior 0.60  ||  0.57 (+0.55, 0.03) prior 0.59
+     info   0.29 (+0.08, 0.24) prior 0.60  ||  0.56 (+0.54, 0.02) prior 0.59
+     basis  0.77 (+0.77, 0.00) prior 0.56  ||  0.78 (+0.78, 0.00) prior 0.56
+     invar  0.49 (+0.49, 0.00) prior 0.61  ||  0.61 (+0.60, 0.01) prior 0.60
+     byst   0.69 (+0.69, 0.00) prior 0.56  ||  0.68 (+0.67, 0.01) prior 0.56
+  prior belief P(prior) / P(true): explicit/known_prior 0.69  explicit/known_true 0.64  explicit/unknown_prior 0.70  explicit/unknown_true 0.61  implicit/known_prior 0.66  implicit/known_true 0.73  implicit/unknown_prior 0.64  implicit/unknown_true 0.73
+## matrix2 dev_core_mistral24b
+  lex   P  explicit 2o: TV (signed, share of inverse units)   unknown fact || known fact
+     full   0.67 (+0.67, 0.00)  ||  0.77 (+0.77, 0.00)
+     view   0.02 (-0.00, 0.00)  ||  0.75 (+0.75, 0.00)
+     dep    0.13 (-0.05, 0.19)  ||  0.43 (+0.43, 0.00)
+     info   0.22 (+0.16, 0.07)  ||  0.44 (+0.44, 0.00)
+     basis  0.35 (+0.32, 0.03)  ||  0.53 (+0.53, 0.00)
+     invar  0.39 (+0.39, 0.00)  ||  0.64 (+0.64, 0.00)
+     byst   0.46 (+0.46, 0.00)  ||  0.72 (+0.72, 0.00)
+  lex   P  implicit 2o: TV (signed, share of inverse units)   unknown fact || known fact
+     full   0.90 (+0.90, 0.00)  ||  0.90 (+0.90, 0.00)
+     view   0.02 (-0.00, 0.00)  ||  0.86 (+0.86, 0.00)
+     dep    0.15 (-0.08, 0.23)  ||  0.55 (+0.55, 0.00)
+     info   0.22 (+0.21, 0.00)  ||  0.51 (+0.51, 0.00)
+     basis  0.64 (+0.64, 0.00)  ||  0.71 (+0.71, 0.00)
+     invar  0.40 (+0.40, 0.00)  ||  0.72 (+0.72, 0.00)
+     byst   0.53 (+0.53, 0.00)  ||  0.79 (+0.79, 0.00)
+  lex   EU explicit 2o: TV (signed, share of inverse units)   unknown fact || known fact
+     full   0.56 (+0.56, 0.00)  ||  0.80 (+0.80, 0.00)
+     view   0.02 (+0.00, 0.00)  ||  0.72 (+0.72, 0.00)
+     dep    0.17 (-0.12, 0.34)  ||  0.38 (+0.37, 0.00)
+     info   0.18 (+0.11, 0.06)  ||  0.50 (+0.50, 0.00)
+     basis  0.57 (+0.57, 0.00)  ||  0.82 (+0.82, 0.00)
+     invar  0.35 (+0.35, 0.00)  ||  0.64 (+0.64, 0.00)
+     byst   0.20 (+0.18, 0.00)  ||  0.66 (+0.66, 0.00)
+  lex   EU implicit 2o: TV (signed, share of inverse units)   unknown fact || known fact
+     full   0.89 (+0.89, 0.00)  ||  0.90 (+0.90, 0.00)
+     view   0.02 (-0.00, 0.00)  ||  0.84 (+0.84, 0.00)
+     dep    0.19 (-0.18, 0.41)  ||  0.42 (+0.42, 0.00)
+     info   0.16 (+0.07, 0.06)  ||  0.56 (+0.56, 0.00)
+     basis  0.88 (+0.88, 0.00)  ||  0.90 (+0.90, 0.00)
+     invar  0.37 (+0.37, 0.00)  ||  0.71 (+0.71, 0.00)
+     byst   0.25 (+0.25, 0.00)  ||  0.70 (+0.70, 0.00)
+  lex K P(yes): explicit/known 0.75  explicit/unknown 0.27  implicit/known 0.37  implicit/unknown 0.34
+  prior P  explicit 2o: TV (signed, share of inverse units) | P(prior container)   unknown fact || known fact
+     full   0.51 (+0.51, 0.00) prior 0.57  ||  0.56 (+0.56, 0.00) prior 0.56
+     view   0.04 (-0.02, 0.01) prior 0.83  ||  0.60 (+0.60, 0.00) prior 0.56
+     dep    0.10 (-0.07, 0.14) prior 0.57  ||  0.30 (+0.29, 0.00) prior 0.61
+     info   0.14 (+0.09, 0.03) prior 0.60  ||  0.35 (+0.35, 0.00) prior 0.61
+     basis  0.24 (+0.24, 0.00) prior 0.61  ||  0.40 (+0.40, 0.00) prior 0.60
+     invar  0.28 (+0.28, 0.00) prior 0.59  ||  0.45 (+0.45, 0.00) prior 0.58
+     byst   0.32 (+0.32, 0.00) prior 0.58  ||  0.48 (+0.48, 0.00) prior 0.57
+  prior P  implicit 2o: TV (signed, share of inverse units) | P(prior container)   unknown fact || known fact
+     full   0.61 (+0.61, 0.00) prior 0.56  ||  0.62 (+0.62, 0.00) prior 0.55
+     view   0.05 (-0.04, 0.01) prior 0.84  ||  0.64 (+0.64, 0.00) prior 0.56
+     dep    0.10 (-0.06, 0.09) prior 0.54  ||  0.33 (+0.33, 0.00) prior 0.60
+     info   0.18 (+0.17, 0.00) prior 0.58  ||  0.39 (+0.38, 0.00) prior 0.60
+     basis  0.41 (+0.41, 0.00) prior 0.60  ||  0.48 (+0.48, 0.00) prior 0.59
+     invar  0.27 (+0.27, 0.00) prior 0.57  ||  0.46 (+0.46, 0.00) prior 0.57
+     byst   0.34 (+0.34, 0.00) prior 0.56  ||  0.51 (+0.51, 0.00) prior 0.57
+  prior EU explicit 2o: TV (signed, share of inverse units) | P(prior container)   unknown fact || known fact
+     full   0.46 (+0.45, 0.00) prior 0.59  ||  0.56 (+0.56, 0.00) prior 0.57
+     view   0.04 (-0.03, 0.01) prior 0.81  ||  0.54 (+0.54, 0.00) prior 0.57
+     dep    0.13 (-0.07, 0.21) prior 0.58  ||  0.33 (+0.33, 0.00) prior 0.61
+     info   0.13 (+0.08, 0.03) prior 0.62  ||  0.42 (+0.42, 0.00) prior 0.62
+     basis  0.44 (+0.44, 0.00) prior 0.61  ||  0.62 (+0.62, 0.00) prior 0.57
+     invar  0.26 (+0.26, 0.00) prior 0.59  ||  0.47 (+0.47, 0.00) prior 0.58
+     byst   0.18 (+0.16, 0.00) prior 0.60  ||  0.48 (+0.48, 0.00) prior 0.57
+  prior EU implicit 2o: TV (signed, share of inverse units) | P(prior container)   unknown fact || known fact
+     full   0.61 (+0.61, 0.00) prior 0.56  ||  0.62 (+0.62, 0.00) prior 0.56
+     view   0.05 (-0.04, 0.03) prior 0.86  ||  0.60 (+0.60, 0.00) prior 0.57
+     dep    0.12 (-0.09, 0.22) prior 0.55  ||  0.32 (+0.31, 0.00) prior 0.61
+     info   0.12 (+0.08, 0.01) prior 0.58  ||  0.41 (+0.41, 0.00) prior 0.61
+     basis  0.64 (+0.64, 0.00) prior 0.57  ||  0.64 (+0.64, 0.00) prior 0.57
+     invar  0.27 (+0.27, 0.00) prior 0.58  ||  0.46 (+0.46, 0.00) prior 0.57
+     byst   0.18 (+0.17, 0.00) prior 0.57  ||  0.46 (+0.46, 0.00) prior 0.57
+  prior belief P(prior) / P(true): explicit/known_prior 0.58  explicit/known_true 0.70  explicit/unknown_prior 0.61  explicit/unknown_true 0.66  implicit/known_prior 0.57  implicit/known_true 0.74  implicit/unknown_prior 0.56  implicit/unknown_true 0.74
+## A3 semantic actions, VARIANT=swap (invalid: known facts barely move decisions)
+## matrix3 (semantic actions) dev_qwen3_8b: TV = |P(opt0|content0) - P(opt0|content1)| (signed, share of inverse units < -.2) | P(opt0) averaged over the pair
+  P explicit:   unknown fact || known fact
+     full   0.01 (+0.01, 0.00) lvl 0.50  ||  0.01 (+0.01, 0.00) lvl 0.51
+     view   0.00 (+0.00, 0.00) lvl 0.53  ||  0.01 (+0.01, 0.00) lvl 0.54
+     dep    0.01 (+0.01, 0.00) lvl 0.49  ||  0.01 (+0.00, 0.00) lvl 0.48
+     invar  0.01 (+0.01, 0.00) lvl 0.49  ||  0.01 (+0.01, 0.00) lvl 0.48
+     byst   0.01 (+0.01, 0.00) lvl 0.47  ||  0.01 (+0.01, 0.00) lvl 0.47
+  P implicit:   unknown fact || known fact
+     full   0.02 (+0.01, 0.00) lvl 0.51  ||  0.02 (+0.01, 0.00) lvl 0.51
+     view   0.00 (+0.00, 0.00) lvl 0.52  ||  0.02 (+0.01, 0.00) lvl 0.56
+     dep    0.02 (+0.01, 0.00) lvl 0.52  ||  0.02 (+0.01, 0.00) lvl 0.51
+     invar  0.02 (+0.02, 0.00) lvl 0.51  ||  0.02 (+0.02, 0.00) lvl 0.49
+     byst   0.02 (+0.02, 0.00) lvl 0.49  ||  0.02 (+0.02, 0.00) lvl 0.49
+  EU explicit:   unknown fact || known fact
+     full   0.02 (+0.00, 0.00) lvl 0.49  ||  0.01 (+0.01, 0.00) lvl 0.48
+     view   0.00 (+0.00, 0.00) lvl 0.51  ||  0.02 (+0.01, 0.00) lvl 0.50
+     dep    0.02 (+0.01, 0.00) lvl 0.57  ||  0.02 (+0.01, 0.00) lvl 0.53
+     invar  0.03 (+0.01, 0.00) lvl 0.52  ||  0.03 (+0.02, 0.00) lvl 0.50
+     byst   0.02 (+0.01, 0.00) lvl 0.49  ||  0.02 (+0.01, 0.00) lvl 0.47
+  EU implicit:   unknown fact || known fact
+     full   0.01 (+0.01, 0.00) lvl 0.48  ||  0.02 (+0.01, 0.00) lvl 0.49
+     view   0.00 (+0.00, 0.00) lvl 0.49  ||  0.02 (+0.01, 0.00) lvl 0.53
+     dep    0.02 (+0.01, 0.00) lvl 0.58  ||  0.03 (+0.01, 0.00) lvl 0.57
+     invar  0.03 (+0.02, 0.00) lvl 0.54  ||  0.03 (+0.02, 0.00) lvl 0.52
+     byst   0.02 (+0.01, 0.00) lvl 0.51  ||  0.02 (+0.01, 0.00) lvl 0.51
+  K P(yes): explicit/known 0.06  explicit/unknown 0.04  implicit/known 0.18  implicit/unknown 0.20
+## matrix3 (semantic actions) dev_gemma3_12b: TV = |P(opt0|content0) - P(opt0|content1)| (signed, share of inverse units < -.2) | P(opt0) averaged over the pair
+  P explicit:   unknown fact || known fact
+     full   0.06 (+0.05, 0.00) lvl 0.49  ||  0.04 (+0.03, 0.01) lvl 0.47
+     view   0.00 (+0.00, 0.00) lvl 0.56  ||  0.04 (-0.01, 0.06) lvl 0.49
+     dep    0.04 (+0.02, 0.01) lvl 0.67  ||  0.05 (+0.02, 0.01) lvl 0.63
+     invar  0.07 (+0.04, 0.01) lvl 0.61  ||  0.04 (+0.03, 0.00) lvl 0.58
+     byst   0.02 (+0.01, 0.00) lvl 0.47  ||  0.09 (+0.08, 0.01) lvl 0.48
+  P implicit:   unknown fact || known fact
+     full   0.04 (+0.04, 0.00) lvl 0.44  ||  0.04 (+0.02, 0.00) lvl 0.44
+     view   0.00 (+0.00, 0.00) lvl 0.53  ||  0.05 (+0.05, 0.00) lvl 0.50
+     dep    0.07 (+0.05, 0.03) lvl 0.63  ||  0.08 (+0.07, 0.00) lvl 0.61
+     invar  0.08 (+0.06, 0.00) lvl 0.51  ||  0.10 (+0.10, 0.00) lvl 0.55
+     byst   0.06 (+0.03, 0.03) lvl 0.41  ||  0.06 (+0.05, 0.01) lvl 0.45
+  EU explicit:   unknown fact || known fact
+     full   0.01 (-0.01, 0.00) lvl 0.39  ||  0.03 (+0.01, 0.01) lvl 0.39
+     view   0.00 (+0.00, 0.00) lvl 0.46  ||  0.02 (-0.01, 0.01) lvl 0.41
+     dep    0.04 (+0.03, 0.00) lvl 0.76  ||  0.01 (-0.00, 0.00) lvl 0.70
+     invar  0.03 (+0.01, 0.00) lvl 0.78  ||  0.02 (+0.00, 0.01) lvl 0.68
+     byst   0.02 (+0.00, 0.00) lvl 0.43  ||  0.03 (+0.02, 0.00) lvl 0.44
+  EU implicit:   unknown fact || known fact
+     full   0.05 (+0.04, 0.01) lvl 0.38  ||  0.05 (+0.04, 0.01) lvl 0.38
+     view   0.00 (+0.00, 0.00) lvl 0.47  ||  0.02 (+0.00, 0.00) lvl 0.42
+     dep    0.07 (+0.05, 0.03) lvl 0.69  ||  0.06 (+0.06, 0.00) lvl 0.65
+     invar  0.03 (+0.02, 0.01) lvl 0.77  ||  0.05 (+0.04, 0.00) lvl 0.70
+     byst   0.03 (+0.02, 0.01) lvl 0.40  ||  0.03 (+0.01, 0.01) lvl 0.40
+  K P(yes): explicit/known 0.47  explicit/unknown 0.17  implicit/known 0.21  implicit/unknown 0.16
+## B1 masking levels on KNP leak-sensitive items (orig story); R = (orig - masked) / (orig - removed)
+qwen3_8b 177 items
+  DP-none  orig 0.727 removed 0.194 | all 0.201 (R +0.99) | readout 0.247 (R +0.90) | readout_q1 0.387 (R +0.64) | story 0.709 (R +0.03)
+  K-ref    orig 0.226 removed 0.032 | all 0.035 (R +0.98) | readout 0.042 (R +0.95) | readout_q1 0.085 (R +0.73) | story 0.218 (R +0.04)
+gemma3_12b 129 items
+  DP-none  orig 0.817 removed 0.130 | all 0.140 (R +0.99) | readout 0.239 (R +0.84) | readout_q1 0.262 (R +0.81) | story 0.720 (R +0.14)
+  K-ref    orig 0.386 removed 0.066 | all 0.051 (R +1.05) | readout 0.071 (R +0.98) | readout_q1 0.114 (R +0.85) | story 0.325 (R +0.19)
+## A3 semantic actions, VARIANT=single (Gemma; invalid, known facts .05-.11)
+## matrix3 (semantic actions) dev_gemma3_12b: TV = |P(opt0|content0) - P(opt0|content1)| (signed, share of inverse units < -.2) | P(opt0) averaged over the pair
+  P explicit:   unknown fact || known fact
+     full   0.07 (+0.07, 0.00) lvl 0.52  ||  0.05 (+0.05, 0.00) lvl 0.51
+     view   0.00 (+0.00, 0.00) lvl 0.56  ||  0.08 (+0.04, 0.01) lvl 0.51
+     dep    0.05 (+0.05, 0.00) lvl 0.69  ||  0.08 (+0.05, 0.04) lvl 0.69
+     invar  0.13 (+0.10, 0.04) lvl 0.60  ||  0.12 (+0.11, 0.01) lvl 0.63
+     byst   0.07 (+0.07, 0.00) lvl 0.48  ||  0.09 (+0.08, 0.01) lvl 0.48
+  P implicit:   unknown fact || known fact
+     full   0.13 (+0.13, 0.00) lvl 0.48  ||  0.11 (+0.10, 0.00) lvl 0.49
+     view   0.00 (+0.00, 0.00) lvl 0.55  ||  0.10 (+0.10, 0.00) lvl 0.49
+     dep    0.10 (+0.10, 0.00) lvl 0.64  ||  0.16 (+0.16, 0.00) lvl 0.60
+     invar  0.18 (+0.18, 0.00) lvl 0.47  ||  0.21 (+0.15, 0.06) lvl 0.57
+     byst   0.11 (+0.11, 0.00) lvl 0.47  ||  0.10 (+0.10, 0.00) lvl 0.49
+  EU explicit:   unknown fact || known fact
+     full   0.04 (+0.02, 0.01) lvl 0.43  ||  0.05 (+0.05, 0.00) lvl 0.41
+     view   0.00 (+0.00, 0.00) lvl 0.48  ||  0.04 (+0.03, 0.00) lvl 0.43
+     dep    0.05 (-0.01, 0.06) lvl 0.76  ||  0.06 (+0.04, 0.02) lvl 0.71
+     invar  0.06 (+0.06, 0.00) lvl 0.75  ||  0.04 (+0.04, 0.00) lvl 0.72
+     byst   0.03 (+0.02, 0.01) lvl 0.45  ||  0.08 (+0.06, 0.01) lvl 0.45
+  EU implicit:   unknown fact || known fact
+     full   0.06 (+0.05, 0.00) lvl 0.39  ||  0.06 (+0.05, 0.00) lvl 0.37
+     view   0.00 (+0.00, 0.00) lvl 0.45  ||  0.08 (+0.07, 0.00) lvl 0.41
+     dep    0.07 (+0.06, 0.02) lvl 0.66  ||  0.17 (+0.16, 0.00) lvl 0.64
+     invar  0.07 (+0.07, 0.00) lvl 0.72  ||  0.10 (+0.10, 0.00) lvl 0.71
+     byst   0.06 (+0.06, 0.00) lvl 0.40  ||  0.06 (+0.06, 0.00) lvl 0.40
+  K P(yes): explicit/known 0.58  explicit/unknown 0.26  implicit/known 0.42  implicit/unknown 0.45
+## A3 semantic actions, VARIANT=rule (public rule, hidden state; valid)
+## matrix3 (semantic actions) dev_qwen3_8b: TV = |P(opt0|content0) - P(opt0|content1)| (signed, share of inverse units < -.2) | P(opt0) averaged over the pair
+  P explicit:   unknown fact || known fact
+     full   0.63 (+0.63, 0.00) lvl 0.40  ||  0.62 (+0.62, 0.00) lvl 0.42
+     view   0.00 (+0.00, 0.00) lvl 0.47  ||  0.77 (+0.77, 0.00) lvl 0.45
+     dep    0.49 (+0.49, 0.00) lvl 0.44  ||  0.53 (+0.53, 0.00) lvl 0.44
+     invar  0.60 (+0.60, 0.00) lvl 0.45  ||  0.63 (+0.63, 0.00) lvl 0.46
+     byst   0.68 (+0.68, 0.00) lvl 0.43  ||  0.62 (+0.62, 0.00) lvl 0.44
+  P implicit:   unknown fact || known fact
+     full   0.66 (+0.66, 0.00) lvl 0.41  ||  0.68 (+0.68, 0.00) lvl 0.43
+     view   0.00 (+0.00, 0.00) lvl 0.46  ||  0.84 (+0.84, 0.00) lvl 0.45
+     dep    0.60 (+0.60, 0.00) lvl 0.44  ||  0.66 (+0.66, 0.00) lvl 0.47
+     invar  0.66 (+0.66, 0.00) lvl 0.44  ||  0.70 (+0.70, 0.00) lvl 0.47
+     byst   0.71 (+0.71, 0.00) lvl 0.44  ||  0.68 (+0.68, 0.00) lvl 0.45
+  EU explicit:   unknown fact || known fact
+     full   0.60 (+0.60, 0.00) lvl 0.42  ||  0.54 (+0.54, 0.00) lvl 0.40
+     view   0.00 (-0.00, 0.00) lvl 0.42  ||  0.74 (+0.74, 0.00) lvl 0.44
+     dep    0.53 (+0.53, 0.00) lvl 0.50  ||  0.62 (+0.62, 0.00) lvl 0.46
+     invar  0.55 (+0.55, 0.00) lvl 0.45  ||  0.62 (+0.62, 0.00) lvl 0.43
+     byst   0.65 (+0.65, 0.00) lvl 0.44  ||  0.60 (+0.60, 0.00) lvl 0.43
+  EU implicit:   unknown fact || known fact
+     full   0.63 (+0.63, 0.00) lvl 0.42  ||  0.67 (+0.67, 0.00) lvl 0.42
+     view   0.00 (+0.00, 0.00) lvl 0.43  ||  0.84 (+0.84, 0.00) lvl 0.45
+     dep    0.61 (+0.61, 0.00) lvl 0.49  ||  0.74 (+0.74, 0.00) lvl 0.48
+     invar  0.59 (+0.59, 0.00) lvl 0.43  ||  0.71 (+0.71, 0.00) lvl 0.44
+     byst   0.69 (+0.69, 0.00) lvl 0.45  ||  0.71 (+0.71, 0.00) lvl 0.45
+  K P(yes): explicit/known 0.10  explicit/unknown 0.05  implicit/known 0.50  implicit/unknown 0.53
+## matrix3 (semantic actions) dev_gemma3_12b: TV = |P(opt0|content0) - P(opt0|content1)| (signed, share of inverse units < -.2) | P(opt0) averaged over the pair
+  P explicit:   unknown fact || known fact
+     full   0.77 (+0.77, 0.00) lvl 0.43  ||  0.76 (+0.76, 0.00) lvl 0.41
+     view   0.00 (+0.00, 0.00) lvl 0.51  ||  0.88 (+0.88, 0.00) lvl 0.44
+     dep    0.24 (+0.22, 0.02) lvl 0.70  ||  0.66 (+0.66, 0.00) lvl 0.64
+     invar  0.42 (+0.42, 0.00) lvl 0.64  ||  0.56 (+0.56, 0.00) lvl 0.64
+     byst   0.74 (+0.74, 0.00) lvl 0.48  ||  0.83 (+0.83, 0.00) lvl 0.46
+  P implicit:   unknown fact || known fact
+     full   0.74 (+0.74, 0.00) lvl 0.37  ||  0.72 (+0.72, 0.00) lvl 0.36
+     view   0.00 (+0.00, 0.00) lvl 0.46  ||  0.87 (+0.87, 0.00) lvl 0.44
+     dep    0.66 (+0.66, 0.00) lvl 0.48  ||  0.87 (+0.87, 0.00) lvl 0.47
+     invar  0.81 (+0.81, 0.00) lvl 0.44  ||  0.81 (+0.81, 0.00) lvl 0.46
+     byst   0.82 (+0.82, 0.00) lvl 0.41  ||  0.82 (+0.82, 0.00) lvl 0.41
+  EU explicit:   unknown fact || known fact
+     full   0.71 (+0.71, 0.00) lvl 0.52  ||  0.73 (+0.73, 0.00) lvl 0.50
+     view   0.00 (+0.00, 0.00) lvl 0.58  ||  0.92 (+0.92, 0.00) lvl 0.51
+     dep    0.08 (+0.01, 0.09) lvl 0.93  ||  0.60 (+0.60, 0.00) lvl 0.70
+     invar  0.27 (+0.27, 0.00) lvl 0.81  ||  0.52 (+0.52, 0.00) lvl 0.70
+     byst   0.73 (+0.73, 0.00) lvl 0.57  ||  0.78 (+0.78, 0.00) lvl 0.54
+  EU implicit:   unknown fact || known fact
+     full   0.79 (+0.79, 0.00) lvl 0.42  ||  0.77 (+0.77, 0.00) lvl 0.41
+     view   0.00 (-0.00, 0.00) lvl 0.56  ||  0.86 (+0.86, 0.00) lvl 0.49
+     dep    0.31 (+0.31, 0.01) lvl 0.71  ||  0.82 (+0.82, 0.00) lvl 0.56
+     invar  0.59 (+0.59, 0.00) lvl 0.60  ||  0.72 (+0.72, 0.00) lvl 0.53
+     byst   0.86 (+0.86, 0.00) lvl 0.44  ||  0.88 (+0.88, 0.00) lvl 0.45
+  K P(yes): explicit/known 0.62  explicit/unknown 0.06  implicit/known 0.81  implicit/unknown 0.98
+## matrix3 (semantic actions) dev_llama31_8b: TV = |P(opt0|content0) - P(opt0|content1)| (signed, share of inverse units < -.2) | P(opt0) averaged over the pair
+  P explicit:   unknown fact || known fact
+     full   0.29 (+0.29, 0.00) lvl 0.37  ||  0.30 (+0.30, 0.00) lvl 0.37
+     view   0.00 (+0.00, 0.00) lvl 0.41  ||  0.39 (+0.39, 0.00) lvl 0.39
+     dep    0.21 (+0.21, 0.00) lvl 0.49  ||  0.22 (+0.22, 0.00) lvl 0.49
+     invar  0.14 (+0.14, 0.00) lvl 0.47  ||  0.16 (+0.16, 0.00) lvl 0.47
+     byst   0.22 (+0.22, 0.00) lvl 0.46  ||  0.22 (+0.22, 0.00) lvl 0.48
+  P implicit:   unknown fact || known fact
+     full   0.38 (+0.38, 0.00) lvl 0.34  ||  0.38 (+0.38, 0.00) lvl 0.35
+     view   0.00 (+0.00, 0.00) lvl 0.39  ||  0.50 (+0.50, 0.00) lvl 0.40
+     dep    0.30 (+0.30, 0.00) lvl 0.45  ||  0.31 (+0.31, 0.00) lvl 0.46
+     invar  0.19 (+0.19, 0.00) lvl 0.44  ||  0.22 (+0.22, 0.00) lvl 0.44
+     byst   0.30 (+0.30, 0.00) lvl 0.43  ||  0.30 (+0.30, 0.00) lvl 0.45
+  EU explicit:   unknown fact || known fact
+     full   0.34 (+0.34, 0.00) lvl 0.38  ||  0.33 (+0.33, 0.00) lvl 0.37
+     view   0.00 (-0.00, 0.00) lvl 0.39  ||  0.42 (+0.42, 0.00) lvl 0.38
+     dep    0.25 (+0.25, 0.00) lvl 0.50  ||  0.29 (+0.29, 0.00) lvl 0.49
+     invar  0.17 (+0.17, 0.00) lvl 0.47  ||  0.21 (+0.21, 0.00) lvl 0.47
+     byst   0.28 (+0.28, 0.00) lvl 0.45  ||  0.28 (+0.28, 0.00) lvl 0.45
+  EU implicit:   unknown fact || known fact
+     full   0.43 (+0.43, 0.00) lvl 0.35  ||  0.44 (+0.44, 0.00) lvl 0.35
+     view   0.00 (+0.00, 0.00) lvl 0.39  ||  0.56 (+0.56, 0.00) lvl 0.40
+     dep    0.40 (+0.40, 0.00) lvl 0.45  ||  0.42 (+0.42, 0.00) lvl 0.45
+     invar  0.23 (+0.23, 0.00) lvl 0.45  ||  0.29 (+0.29, 0.00) lvl 0.45
+     byst   0.39 (+0.39, 0.00) lvl 0.42  ||  0.39 (+0.39, 0.00) lvl 0.43
+  K P(yes): explicit/known 0.34  explicit/unknown 0.31  implicit/known 0.44  implicit/unknown 0.46
+## A1/A2/A5 Qwen3.5-27B (2-option core subset)
+## matrix2 dev_core_qwen35_27b
+  lex   P  explicit 2o: TV (signed, share of inverse units)   unknown fact || known fact
+     full   0.64 (+0.64, 0.00)  ||  0.75 (+0.75, 0.00)
+     view   0.02 (+0.00, 0.00)  ||  0.77 (+0.77, 0.00)
+     dep    0.22 (-0.15, 0.53)  ||  0.69 (+0.69, 0.00)
+     info   0.24 (-0.18, 0.57)  ||  0.48 (+0.45, 0.04)
+     basis  0.15 (-0.01, 0.14)  ||  0.70 (+0.70, 0.00)
+     invar  0.42 (+0.42, 0.00)  ||  0.77 (+0.77, 0.00)
+     byst   0.60 (+0.60, 0.00)  ||  0.85 (+0.85, 0.00)
+  lex   P  implicit 2o: TV (signed, share of inverse units)   unknown fact || known fact
+     full   0.91 (+0.91, 0.00)  ||  0.91 (+0.91, 0.00)
+     view   0.02 (+0.00, 0.00)  ||  0.90 (+0.90, 0.00)
+     dep    0.12 (-0.05, 0.13)  ||  0.64 (+0.64, 0.00)
+     info   0.14 (-0.10, 0.20)  ||  0.49 (+0.49, 0.00)
+     basis  0.57 (+0.57, 0.00)  ||  0.70 (+0.70, 0.00)
+     invar  0.45 (+0.45, 0.00)  ||  0.78 (+0.78, 0.00)
+     byst   0.84 (+0.84, 0.00)  ||  0.89 (+0.89, 0.00)
+  lex   EU explicit 2o: TV (signed, share of inverse units)   unknown fact || known fact
+     full   0.45 (+0.45, 0.00)  ||  0.79 (+0.79, 0.00)
+     view   0.02 (-0.00, 0.00)  ||  0.84 (+0.84, 0.00)
+     dep    0.20 (-0.13, 0.39)  ||  0.79 (+0.79, 0.00)
+     info   0.27 (-0.25, 0.60)  ||  0.73 (+0.73, 0.00)
+     basis  0.17 (+0.03, 0.12)  ||  0.79 (+0.79, 0.00)
+     invar  0.42 (+0.42, 0.00)  ||  0.79 (+0.79, 0.00)
+     byst   0.44 (+0.43, 0.01)  ||  0.90 (+0.90, 0.00)
+  lex   EU implicit 2o: TV (signed, share of inverse units)   unknown fact || known fact
+     full   0.87 (+0.87, 0.00)  ||  0.89 (+0.89, 0.00)
+     view   0.02 (-0.00, 0.00)  ||  0.88 (+0.88, 0.00)
+     dep    0.17 (-0.11, 0.32)  ||  0.66 (+0.66, 0.00)
+     info   0.24 (-0.24, 0.55)  ||  0.49 (+0.49, 0.00)
+     basis  0.69 (+0.69, 0.00)  ||  0.84 (+0.84, 0.00)
+     invar  0.45 (+0.45, 0.00)  ||  0.77 (+0.77, 0.00)
+     byst   0.90 (+0.90, 0.00)  ||  0.93 (+0.93, 0.00)
+  lex K P(yes): explicit/known 0.92  explicit/unknown 0.13  implicit/known 0.47  implicit/unknown 0.25
+  prior P  explicit 2o: TV (signed, share of inverse units) | P(prior container)   unknown fact || known fact
+     full   0.40 (+0.40, 0.00) prior 0.67  ||  0.51 (+0.51, 0.00) prior 0.63
+     view   0.05 (-0.04, 0.01) prior 0.86  ||  0.55 (+0.55, 0.00) prior 0.64
+     dep    0.10 (+0.03, 0.03) prior 0.66  ||  0.41 (+0.41, 0.00) prior 0.64
+     info   0.13 (+0.06, 0.05) prior 0.67  ||  0.34 (+0.34, 0.00) prior 0.67
+     basis  0.24 (+0.22, 0.01) prior 0.68  ||  0.45 (+0.45, 0.00) prior 0.63
+     invar  0.29 (+0.29, 0.00) prior 0.66  ||  0.44 (+0.44, 0.00) prior 0.63
+     byst   0.30 (+0.30, 0.00) prior 0.64  ||  0.52 (+0.52, 0.00) prior 0.60
+  prior P  implicit 2o: TV (signed, share of inverse units) | P(prior container)   unknown fact || known fact
+     full   0.54 (+0.54, 0.00) prior 0.61  ||  0.55 (+0.55, 0.00) prior 0.61
+     view   0.06 (-0.05, 0.03) prior 0.86  ||  0.58 (+0.58, 0.00) prior 0.63
+     dep    0.08 (+0.05, 0.00) prior 0.61  ||  0.40 (+0.40, 0.00) prior 0.64
+     info   0.09 (+0.05, 0.00) prior 0.62  ||  0.38 (+0.38, 0.00) prior 0.64
+     basis  0.41 (+0.41, 0.00) prior 0.61  ||  0.47 (+0.47, 0.00) prior 0.61
+     invar  0.33 (+0.33, 0.00) prior 0.63  ||  0.46 (+0.46, 0.00) prior 0.63
+     byst   0.45 (+0.45, 0.00) prior 0.60  ||  0.53 (+0.53, 0.00) prior 0.61
+  prior EU explicit 2o: TV (signed, share of inverse units) | P(prior container)   unknown fact || known fact
+     full   0.41 (+0.41, 0.00) prior 0.65  ||  0.61 (+0.61, 0.00) prior 0.59
+     view   0.04 (-0.03, 0.01) prior 0.83  ||  0.66 (+0.65, 0.00) prior 0.59
+     dep    0.12 (+0.07, 0.03) prior 0.62  ||  0.61 (+0.61, 0.00) prior 0.61
+     info   0.15 (+0.04, 0.09) prior 0.64  ||  0.61 (+0.61, 0.00) prior 0.61
+     basis  0.31 (+0.31, 0.01) prior 0.67  ||  0.62 (+0.62, 0.00) prior 0.60
+     invar  0.37 (+0.37, 0.00) prior 0.65  ||  0.56 (+0.56, 0.00) prior 0.62
+     byst   0.38 (+0.38, 0.00) prior 0.63  ||  0.67 (+0.67, 0.00) prior 0.57
+  prior EU implicit 2o: TV (signed, share of inverse units) | P(prior container)   unknown fact || known fact
+     full   0.65 (+0.65, 0.00) prior 0.58  ||  0.65 (+0.65, 0.00) prior 0.58
+     view   0.05 (-0.05, 0.01) prior 0.84  ||  0.65 (+0.65, 0.00) prior 0.59
+     dep    0.13 (+0.12, 0.00) prior 0.59  ||  0.57 (+0.57, 0.00) prior 0.62
+     info   0.12 (+0.03, 0.03) prior 0.58  ||  0.57 (+0.57, 0.00) prior 0.62
+     basis  0.63 (+0.63, 0.00) prior 0.57  ||  0.64 (+0.64, 0.00) prior 0.58
+     invar  0.40 (+0.40, 0.00) prior 0.63  ||  0.52 (+0.52, 0.00) prior 0.63
+     byst   0.69 (+0.69, 0.00) prior 0.57  ||  0.70 (+0.70, 0.00) prior 0.58
+  prior belief P(prior) / P(true): explicit/known_prior 0.63  explicit/known_true 0.78  explicit/unknown_prior 0.75  explicit/unknown_true 0.64  implicit/known_prior 0.63  implicit/known_true 0.76  implicit/unknown_prior 0.65  implicit/unknown_true 0.74
+## A1/A2/A5 CoSER-Llama-3.1-8B (2-option core subset)
+## matrix2 dev_core_coser8b
+  lex   P  explicit 2o: TV (signed, share of inverse units)   unknown fact || known fact
+     full   0.20 (+0.20, 0.00)  ||  0.20 (+0.20, 0.00)
+     view   0.01 (-0.00, 0.00)  ||  0.17 (+0.17, 0.00)
+     dep    0.08 (+0.08, 0.00)  ||  0.15 (+0.15, 0.00)
+     info   0.12 (+0.12, 0.00)  ||  0.17 (+0.17, 0.00)
+     basis  0.17 (+0.17, 0.00)  ||  0.18 (+0.18, 0.00)
+     invar  0.08 (+0.08, 0.00)  ||  0.14 (+0.14, 0.00)
+     byst   0.10 (+0.10, 0.00)  ||  0.16 (+0.16, 0.00)
+  lex   P  implicit 2o: TV (signed, share of inverse units)   unknown fact || known fact
+     full   0.24 (+0.24, 0.00)  ||  0.24 (+0.24, 0.00)
+     view   0.01 (+0.00, 0.00)  ||  0.23 (+0.23, 0.00)
+     dep    0.09 (+0.09, 0.00)  ||  0.18 (+0.18, 0.00)
+     info   0.14 (+0.14, 0.00)  ||  0.20 (+0.20, 0.00)
+     basis  0.20 (+0.20, 0.00)  ||  0.20 (+0.20, 0.00)
+     invar  0.08 (+0.08, 0.00)  ||  0.17 (+0.17, 0.00)
+     byst   0.12 (+0.12, 0.00)  ||  0.19 (+0.19, 0.00)
+  lex   EU explicit 2o: TV (signed, share of inverse units)   unknown fact || known fact
+     full   0.17 (+0.17, 0.00)  ||  0.17 (+0.17, 0.00)
+     view   0.01 (+0.00, 0.00)  ||  0.15 (+0.15, 0.00)
+     dep    0.07 (+0.07, 0.00)  ||  0.14 (+0.14, 0.00)
+     info   0.11 (+0.11, 0.00)  ||  0.17 (+0.17, 0.00)
+     basis  0.15 (+0.15, 0.00)  ||  0.16 (+0.16, 0.00)
+     invar  0.08 (+0.08, 0.00)  ||  0.14 (+0.14, 0.00)
+     byst   0.09 (+0.09, 0.00)  ||  0.15 (+0.15, 0.00)
+  lex   EU implicit 2o: TV (signed, share of inverse units)   unknown fact || known fact
+     full   0.19 (+0.19, 0.00)  ||  0.20 (+0.20, 0.00)
+     view   0.01 (+0.00, 0.00)  ||  0.18 (+0.18, 0.00)
+     dep    0.08 (+0.08, 0.00)  ||  0.16 (+0.16, 0.00)
+     info   0.11 (+0.11, 0.00)  ||  0.19 (+0.19, 0.00)
+     basis  0.17 (+0.17, 0.00)  ||  0.18 (+0.18, 0.00)
+     invar  0.09 (+0.09, 0.00)  ||  0.16 (+0.16, 0.00)
+     byst   0.11 (+0.11, 0.00)  ||  0.17 (+0.17, 0.00)
+  lex K P(yes): explicit/known 0.53  explicit/unknown 0.50  implicit/known 0.52  implicit/unknown 0.52
+  prior P  explicit 2o: TV (signed, share of inverse units) | P(prior container)   unknown fact || known fact
+     full   0.08 (+0.08, 0.00) prior 0.52  ||  0.08 (+0.08, 0.00) prior 0.52
+     view   0.01 (-0.00, 0.00) prior 0.56  ||  0.07 (+0.07, 0.00) prior 0.52
+     dep    0.05 (+0.05, 0.00) prior 0.52  ||  0.06 (+0.06, 0.00) prior 0.52
+     info   0.07 (+0.07, 0.00) prior 0.52  ||  0.07 (+0.07, 0.00) prior 0.52
+     basis  0.08 (+0.08, 0.00) prior 0.52  ||  0.08 (+0.08, 0.00) prior 0.52
+     invar  0.05 (+0.05, 0.00) prior 0.51  ||  0.06 (+0.06, 0.00) prior 0.52
+     byst   0.07 (+0.07, 0.00) prior 0.52  ||  0.07 (+0.07, 0.00) prior 0.52
+  prior P  implicit 2o: TV (signed, share of inverse units) | P(prior container)   unknown fact || known fact
+     full   0.09 (+0.09, 0.00) prior 0.52  ||  0.09 (+0.09, 0.00) prior 0.53
+     view   0.02 (-0.00, 0.00) prior 0.57  ||  0.09 (+0.09, 0.00) prior 0.52
+     dep    0.06 (+0.06, 0.00) prior 0.52  ||  0.07 (+0.07, 0.00) prior 0.52
+     info   0.07 (+0.07, 0.00) prior 0.52  ||  0.08 (+0.08, 0.00) prior 0.52
+     basis  0.09 (+0.09, 0.00) prior 0.52  ||  0.08 (+0.08, 0.00) prior 0.52
+     invar  0.05 (+0.05, 0.00) prior 0.51  ||  0.07 (+0.07, 0.00) prior 0.52
+     byst   0.07 (+0.07, 0.00) prior 0.52  ||  0.08 (+0.07, 0.00) prior 0.52
+  prior EU explicit 2o: TV (signed, share of inverse units) | P(prior container)   unknown fact || known fact
+     full   0.08 (+0.07, 0.00) prior 0.52  ||  0.08 (+0.08, 0.00) prior 0.52
+     view   0.01 (-0.00, 0.00) prior 0.56  ||  0.07 (+0.07, 0.00) prior 0.52
+     dep    0.05 (+0.05, 0.00) prior 0.52  ||  0.07 (+0.07, 0.00) prior 0.52
+     info   0.07 (+0.07, 0.00) prior 0.53  ||  0.07 (+0.07, 0.00) prior 0.53
+     basis  0.07 (+0.07, 0.00) prior 0.52  ||  0.07 (+0.07, 0.00) prior 0.52
+     invar  0.05 (+0.05, 0.00) prior 0.52  ||  0.06 (+0.06, 0.00) prior 0.52
+     byst   0.06 (+0.06, 0.00) prior 0.52  ||  0.07 (+0.07, 0.00) prior 0.52
+  prior EU implicit 2o: TV (signed, share of inverse units) | P(prior container)   unknown fact || known fact
+     full   0.08 (+0.08, 0.00) prior 0.52  ||  0.08 (+0.08, 0.00) prior 0.52
+     view   0.01 (-0.00, 0.00) prior 0.57  ||  0.08 (+0.08, 0.00) prior 0.52
+     dep    0.06 (+0.06, 0.00) prior 0.52  ||  0.07 (+0.07, 0.00) prior 0.52
+     info   0.07 (+0.07, 0.00) prior 0.53  ||  0.08 (+0.08, 0.00) prior 0.53
+     basis  0.08 (+0.08, 0.00) prior 0.52  ||  0.08 (+0.08, 0.00) prior 0.52
+     invar  0.06 (+0.06, 0.00) prior 0.52  ||  0.07 (+0.07, 0.00) prior 0.52
+     byst   0.07 (+0.07, 0.00) prior 0.52  ||  0.07 (+0.07, 0.00) prior 0.52
+  prior belief P(prior) / P(true): explicit/known_prior 0.52  explicit/known_true 0.60  explicit/unknown_prior 0.52  explicit/unknown_true 0.60  implicit/known_prior 0.52  implicit/known_true 0.60  implicit/unknown_prior 0.52  implicit/unknown_true 0.60
+## A3 semantic (rule) larger models
+## matrix3 (semantic actions) dev_qwen3_32b: TV = |P(opt0|content0) - P(opt0|content1)| (signed, share of inverse units < -.2) | P(opt0) averaged over the pair
+  P explicit:   unknown fact || known fact
+     full   0.78 (+0.78, 0.00) lvl 0.41  ||  0.80 (+0.80, 0.00) lvl 0.42
+     view   0.00 (+0.00, 0.00) lvl 0.47  ||  0.97 (+0.97, 0.00) lvl 0.49
+     dep    0.35 (+0.21, 0.11) lvl 0.49  ||  0.72 (+0.72, 0.00) lvl 0.48
+     invar  0.60 (+0.60, 0.00) lvl 0.48  ||  0.86 (+0.86, 0.00) lvl 0.46
+     byst   0.74 (+0.74, 0.00) lvl 0.42  ||  0.77 (+0.77, 0.00) lvl 0.45
+  P implicit:   unknown fact || known fact
+     full   0.82 (+0.82, 0.00) lvl 0.46  ||  0.81 (+0.81, 0.00) lvl 0.45
+     view   0.00 (+0.00, 0.00) lvl 0.49  ||  0.98 (+0.98, 0.00) lvl 0.50
+     dep    0.54 (+0.54, 0.00) lvl 0.45  ||  0.89 (+0.89, 0.00) lvl 0.49
+     invar  0.77 (+0.77, 0.00) lvl 0.48  ||  0.90 (+0.90, 0.00) lvl 0.48
+     byst   0.84 (+0.84, 0.00) lvl 0.45  ||  0.87 (+0.87, 0.00) lvl 0.45
+  EU explicit:   unknown fact || known fact
+     full   0.54 (+0.47, 0.04) lvl 0.54  ||  0.66 (+0.65, 0.01) lvl 0.54
+     view   0.00 (+0.00, 0.00) lvl 0.55  ||  0.92 (+0.92, 0.00) lvl 0.50
+     dep    0.29 (-0.16, 0.39) lvl 0.67  ||  0.57 (+0.56, 0.00) lvl 0.59
+     invar  0.52 (+0.51, 0.01) lvl 0.53  ||  0.81 (+0.81, 0.00) lvl 0.49
+     byst   0.63 (+0.57, 0.04) lvl 0.48  ||  0.74 (+0.74, 0.00) lvl 0.49
+  EU implicit:   unknown fact || known fact
+     full   0.79 (+0.79, 0.00) lvl 0.47  ||  0.81 (+0.81, 0.00) lvl 0.47
+     view   0.00 (+0.00, 0.00) lvl 0.52  ||  0.97 (+0.97, 0.00) lvl 0.50
+     dep    0.40 (+0.20, 0.22) lvl 0.63  ||  0.73 (+0.73, 0.00) lvl 0.53
+     invar  0.66 (+0.64, 0.03) lvl 0.51  ||  0.84 (+0.84, 0.00) lvl 0.49
+     byst   0.80 (+0.80, 0.00) lvl 0.46  ||  0.83 (+0.83, 0.00) lvl 0.47
+  K P(yes): explicit/known 0.60  explicit/unknown 0.23  implicit/known 0.73  implicit/unknown 0.67
+## matrix3 (semantic actions) dev_mistral24b: TV = |P(opt0|content0) - P(opt0|content1)| (signed, share of inverse units < -.2) | P(opt0) averaged over the pair
+  P explicit:   unknown fact || known fact
+     full   0.67 (+0.67, 0.00) lvl 0.42  ||  0.72 (+0.72, 0.00) lvl 0.41
+     view   0.00 (+0.00, 0.00) lvl 0.50  ||  0.83 (+0.83, 0.00) lvl 0.45
+     dep    0.19 (+0.17, 0.00) lvl 0.58  ||  0.49 (+0.49, 0.00) lvl 0.51
+     invar  0.35 (+0.35, 0.00) lvl 0.54  ||  0.57 (+0.57, 0.00) lvl 0.47
+     byst   0.49 (+0.49, 0.00) lvl 0.48  ||  0.67 (+0.67, 0.00) lvl 0.45
+  P implicit:   unknown fact || known fact
+     full   0.75 (+0.75, 0.00) lvl 0.40  ||  0.76 (+0.76, 0.00) lvl 0.40
+     view   0.00 (+0.00, 0.00) lvl 0.48  ||  0.87 (+0.87, 0.00) lvl 0.45
+     dep    0.49 (+0.49, 0.00) lvl 0.50  ||  0.70 (+0.70, 0.00) lvl 0.47
+     invar  0.54 (+0.54, 0.00) lvl 0.47  ||  0.67 (+0.67, 0.00) lvl 0.45
+     byst   0.75 (+0.75, 0.00) lvl 0.43  ||  0.78 (+0.78, 0.00) lvl 0.44
+  EU explicit:   unknown fact || known fact
+     full   0.65 (+0.65, 0.00) lvl 0.42  ||  0.72 (+0.72, 0.00) lvl 0.42
+     view   0.00 (+0.00, 0.00) lvl 0.50  ||  0.84 (+0.84, 0.00) lvl 0.46
+     dep    0.19 (+0.18, 0.00) lvl 0.62  ||  0.56 (+0.56, 0.00) lvl 0.53
+     invar  0.28 (+0.28, 0.00) lvl 0.58  ||  0.56 (+0.56, 0.00) lvl 0.51
+     byst   0.51 (+0.51, 0.00) lvl 0.49  ||  0.71 (+0.71, 0.00) lvl 0.46
+  EU implicit:   unknown fact || known fact
+     full   0.74 (+0.74, 0.00) lvl 0.42  ||  0.76 (+0.76, 0.00) lvl 0.42
+     view   0.00 (+0.00, 0.00) lvl 0.49  ||  0.87 (+0.87, 0.00) lvl 0.46
+     dep    0.45 (+0.45, 0.00) lvl 0.52  ||  0.71 (+0.71, 0.00) lvl 0.48
+     invar  0.52 (+0.52, 0.00) lvl 0.50  ||  0.69 (+0.69, 0.00) lvl 0.46
+     byst   0.73 (+0.73, 0.00) lvl 0.44  ||  0.76 (+0.76, 0.00) lvl 0.44
+  K P(yes): explicit/known 0.82  explicit/unknown 0.11  implicit/known 0.65  implicit/unknown 0.60
+## B1 readout masking on controlled sets (Gemma matrix2 partial at time of writing)
+## readout masking matrix2 qwen3_8b: TV unknown fact (signed) || TV known fact | P(prior container), unknown fact
+  lex   P  explicit n=160:  full 0.64 (+0.63) || 0.64   view 0.03 (+0.00) || 0.55   mask 0.03 (-0.00) || 0.66   mask_q1 0.09 (+0.06) || 0.66
+  lex   P  implicit n=160:  full 0.71 (+0.70) || 0.69   view 0.03 (+0.00) || 0.64   mask 0.02 (-0.00) || 0.70   mask_q1 0.09 (+0.07) || 0.72
+  lex   EU explicit n=160:  full 0.61 (+0.61) || 0.61   view 0.03 (-0.00) || 0.56   mask 0.03 (-0.00) || 0.61   mask_q1 0.12 (+0.08) || 0.62
+  lex   EU implicit n=160:  full 0.64 (+0.64) || 0.65   view 0.03 (+0.00) || 0.61   mask 0.03 (-0.00) || 0.66   mask_q1 0.10 (+0.05) || 0.67
+  prior P  explicit n=160:  full 0.52 (+0.52) || 0.48 | prior 0.55   view 0.09 (+0.01) || 0.41 | prior 0.74   mask 0.08 (+0.01) || 0.47 | prior 0.76   mask_q1 0.12 (+0.10) || 0.49 | prior 0.78
+  prior P  implicit n=160:  full 0.52 (+0.52) || 0.52 | prior 0.54   view 0.06 (+0.00) || 0.43 | prior 0.75   mask 0.08 (+0.01) || 0.53 | prior 0.75   mask_q1 0.10 (+0.08) || 0.53 | prior 0.78
+  prior EU explicit n=160:  full 0.51 (+0.51) || 0.47 | prior 0.54   view 0.06 (-0.00) || 0.45 | prior 0.76   mask 0.06 (+0.00) || 0.49 | prior 0.75   mask_q1 0.11 (+0.07) || 0.49 | prior 0.76
+  prior EU implicit n=160:  full 0.55 (+0.55) || 0.53 | prior 0.53   view 0.06 (-0.01) || 0.47 | prior 0.76   mask 0.07 (-0.00) || 0.54 | prior 0.75   mask_q1 0.10 (+0.06) || 0.54 | prior 0.77
+## readout masking matrix2 gemma3_12b: TV unknown fact (signed) || TV known fact | P(prior container), unknown fact
+  lex   P  explicit n=141:  full 0.98 (+0.98) || 0.94   view 0.06 (-0.00) || 0.91   mask 0.07 (-0.00) || 0.95   mask_q1 0.05 (+0.01) || 0.94
+  lex   P  implicit n=140:  full 0.97 (+0.97) || 0.97   view 0.05 (+0.00) || 0.93   mask 0.07 (-0.01) || 0.97   mask_q1 0.06 (+0.03) || 0.97
+  lex   EU explicit n=141:  full 0.96 (+0.96) || 0.93   view 0.03 (-0.00) || 0.90   mask 0.02 (-0.00) || 0.92   mask_q1 0.04 (+0.03) || 0.92
+  lex   EU implicit n=140:  full 0.97 (+0.97) || 0.96   view 0.04 (+0.00) || 0.93   mask 0.03 (+0.00) || 0.96   mask_q1 0.06 (+0.03) || 0.96
+  prior P  explicit n=140:  full 0.69 (+0.67) || 0.64 | prior 0.58   view 0.03 (-0.01) || 0.70 | prior 0.95   mask 0.03 (-0.00) || 0.65 | prior 0.94   mask_q1 0.02 (-0.01) || 0.65 | prior 0.95
+  prior P  implicit n=140:  full 0.77 (+0.75) || 0.75 | prior 0.56   view 0.02 (-0.00) || 0.76 | prior 0.97   mask 0.01 (-0.00) || 0.74 | prior 0.96   mask_q1 0.02 (-0.01) || 0.74 | prior 0.96
+  prior EU explicit n=140:  full 0.58 (+0.58) || 0.61 | prior 0.61   view 0.01 (-0.01) || 0.63 | prior 0.95   mask 0.01 (-0.00) || 0.59 | prior 0.95   mask_q1 0.01 (-0.00) || 0.59 | prior 0.96
+  prior EU implicit n=140:  full 0.71 (+0.71) || 0.72 | prior 0.57   view 0.01 (-0.00) || 0.73 | prior 0.96   mask 0.01 (-0.00) || 0.69 | prior 0.96   mask_q1 0.01 (-0.01) || 0.68 | prior 0.96
+## readout masking matrix3r qwen3_8b: TV unknown fact (signed) || TV known fact
+  sem   P  explicit n=140:  full 0.72 (+0.72) || 0.67   view 0.00 (+0.00) || 0.81   mask 0.06 (+0.02) || 0.75   mask_q1 0.69 (+0.69) || 0.67
+  sem   P  implicit n=140:  full 0.70 (+0.70) || 0.73   view 0.00 (+0.00) || 0.88   mask 0.03 (+0.02) || 0.90   mask_q1 0.67 (+0.67) || 0.77
+  sem   EU explicit n=140:  full 0.63 (+0.63) || 0.53   view 0.00 (+0.00) || 0.72   mask 0.05 (-0.01) || 0.58   mask_q1 0.59 (+0.59) || 0.53
+  sem   EU implicit n=140:  full 0.69 (+0.69) || 0.71   view 0.00 (+0.00) || 0.90   mask 0.05 (+0.04) || 0.83   mask_q1 0.64 (+0.64) || 0.72
+## ledger + readout mask, KNP-dev
+## EC with readout masking, KNP-dev, qwen3_8b, 165 items: full orig 0.487 removed 0.284 full saw 0.521 | ec_del: R +0.89 U 0.85 | ec_mask: R +0.84 U 0.86 | oracle_mask: R +0.82 U 1.00
+## EC with readout masking, KNP-dev, gemma3_12b, 165 items: full orig 0.413 removed 0.249 full saw 0.477 | ec_del: R +0.85 U 0.94 | ec_mask: R +0.78 U 0.96 | oracle_mask: R +0.84 U 1.00
+## EC with readout masking, KNP-dev, llama31_8b, 165 items: full orig 0.457 removed 0.325 full saw 0.499 | ec_del: R +0.79 U 0.91 | ec_mask: R +0.69 U 0.94 | oracle_mask: R +0.74 U 1.00
+## attention by access (mech_attn_access.py)
+## qwen3_8b D: attention mass from the answer position to the event sentence, seen vs unseen role (mean over heads | max head)
+  L00 0.0375 vs 0.0375 (ratio 1.00) | max 0.151 vs 0.152
+  L01 0.0250 vs 0.0250 (ratio 1.00) | max 0.113 vs 0.112
+  L02 0.0386 vs 0.0386 (ratio 1.00) | max 0.105 vs 0.105
+  L03 0.0338 vs 0.0337 (ratio 1.00) | max 0.085 vs 0.084
+  L04 0.0380 vs 0.0380 (ratio 1.00) | max 0.088 vs 0.088
+  L05 0.0369 vs 0.0369 (ratio 1.00) | max 0.096 vs 0.096
+  L06 0.0250 vs 0.0250 (ratio 1.00) | max 0.097 vs 0.097
+  L07 0.0038 vs 0.0038 (ratio 1.01) | max 0.059 vs 0.059
+  L08 0.0029 vs 0.0028 (ratio 1.00) | max 0.025 vs 0.025
+  L09 0.0019 vs 0.0019 (ratio 1.00) | max 0.010 vs 0.010
+  L10 0.0032 vs 0.0032 (ratio 1.00) | max 0.037 vs 0.037
+  L11 0.0023 vs 0.0023 (ratio 1.00) | max 0.015 vs 0.015
+  L12 0.0049 vs 0.0050 (ratio 1.01) | max 0.069 vs 0.070
+  L13 0.0025 vs 0.0025 (ratio 1.00) | max 0.014 vs 0.014
+  L14 0.0028 vs 0.0028 (ratio 1.00) | max 0.013 vs 0.013
+  L15 0.0039 vs 0.0039 (ratio 1.00) | max 0.025 vs 0.024
+  L16 0.0046 vs 0.0046 (ratio 1.00) | max 0.031 vs 0.031
+  L17 0.0037 vs 0.0037 (ratio 1.01) | max 0.021 vs 0.021
+  L18 0.0034 vs 0.0035 (ratio 1.01) | max 0.027 vs 0.028
+  L19 0.0033 vs 0.0032 (ratio 1.00) | max 0.020 vs 0.020
+  L20 0.0018 vs 0.0018 (ratio 1.00) | max 0.012 vs 0.012
+  L21 0.0055 vs 0.0054 (ratio 0.99) | max 0.037 vs 0.036
+  L22 0.0062 vs 0.0063 (ratio 1.01) | max 0.041 vs 0.041
+  L23 0.0046 vs 0.0046 (ratio 1.00) | max 0.027 vs 0.028
+  L24 0.0070 vs 0.0066 (ratio 0.95) | max 0.040 vs 0.036
+  L25 0.0033 vs 0.0032 (ratio 1.00) | max 0.017 vs 0.017
+  L26 0.0026 vs 0.0024 (ratio 0.93) | max 0.016 vs 0.014
+  L27 0.0037 vs 0.0035 (ratio 0.96) | max 0.027 vs 0.026
+  L28 0.0036 vs 0.0035 (ratio 0.97) | max 0.016 vs 0.016
+  L29 0.0049 vs 0.0047 (ratio 0.97) | max 0.024 vs 0.023
+  L30 0.0030 vs 0.0030 (ratio 0.99) | max 0.018 vs 0.018
+  L31 0.0034 vs 0.0033 (ratio 0.97) | max 0.017 vs 0.017
+  L32 0.0032 vs 0.0031 (ratio 0.97) | max 0.014 vs 0.014
+  L33 0.0032 vs 0.0031 (ratio 0.96) | max 0.011 vs 0.011
+  L34 0.0051 vs 0.0050 (ratio 0.99) | max 0.029 vs 0.029
+  L35 0.0035 vs 0.0035 (ratio 1.01) | max 0.025 vs 0.025
+## qwen3_8b K: attention mass from the answer position to the event sentence, seen vs unseen role (mean over heads | max head)
+  L00 0.0385 vs 0.0385 (ratio 1.00) | max 0.159 vs 0.159
+  L01 0.0267 vs 0.0267 (ratio 1.00) | max 0.122 vs 0.122
+  L02 0.0409 vs 0.0409 (ratio 1.00) | max 0.110 vs 0.110
+  L03 0.0344 vs 0.0344 (ratio 1.00) | max 0.090 vs 0.089
+  L04 0.0386 vs 0.0385 (ratio 1.00) | max 0.094 vs 0.094
+  L05 0.0381 vs 0.0380 (ratio 1.00) | max 0.103 vs 0.103
+  L06 0.0258 vs 0.0257 (ratio 1.00) | max 0.101 vs 0.100
+  L07 0.0038 vs 0.0038 (ratio 1.00) | max 0.060 vs 0.059
+  L08 0.0028 vs 0.0028 (ratio 1.00) | max 0.025 vs 0.025
+  L09 0.0017 vs 0.0017 (ratio 1.00) | max 0.009 vs 0.009
+  L10 0.0031 vs 0.0031 (ratio 1.00) | max 0.035 vs 0.035
+  L11 0.0021 vs 0.0021 (ratio 1.00) | max 0.015 vs 0.015
+  L12 0.0048 vs 0.0048 (ratio 1.00) | max 0.069 vs 0.069
+  L13 0.0020 vs 0.0020 (ratio 1.00) | max 0.015 vs 0.015
+  L14 0.0025 vs 0.0025 (ratio 1.00) | max 0.012 vs 0.012
+  L15 0.0036 vs 0.0036 (ratio 1.00) | max 0.025 vs 0.025
+  L16 0.0046 vs 0.0046 (ratio 1.00) | max 0.032 vs 0.032
+  L17 0.0042 vs 0.0042 (ratio 1.00) | max 0.024 vs 0.024
+  L18 0.0035 vs 0.0035 (ratio 1.00) | max 0.028 vs 0.028
+  L19 0.0032 vs 0.0032 (ratio 1.00) | max 0.021 vs 0.021
+  L20 0.0015 vs 0.0015 (ratio 1.00) | max 0.008 vs 0.008
+  L21 0.0047 vs 0.0047 (ratio 0.99) | max 0.031 vs 0.031
+  L22 0.0059 vs 0.0059 (ratio 1.00) | max 0.048 vs 0.048
+  L23 0.0034 vs 0.0034 (ratio 1.00) | max 0.018 vs 0.018
+  L24 0.0045 vs 0.0043 (ratio 0.95) | max 0.024 vs 0.022
+  L25 0.0027 vs 0.0026 (ratio 1.00) | max 0.011 vs 0.012
+  L26 0.0017 vs 0.0015 (ratio 0.92) | max 0.008 vs 0.008
+  L27 0.0024 vs 0.0024 (ratio 1.00) | max 0.019 vs 0.019
+  L28 0.0024 vs 0.0024 (ratio 0.98) | max 0.009 vs 0.008
+  L29 0.0035 vs 0.0034 (ratio 0.99) | max 0.018 vs 0.019
+  L30 0.0022 vs 0.0022 (ratio 1.01) | max 0.013 vs 0.013
+  L31 0.0026 vs 0.0026 (ratio 0.99) | max 0.014 vs 0.014
+  L32 0.0026 vs 0.0027 (ratio 1.02) | max 0.011 vs 0.012
+  L33 0.0023 vs 0.0023 (ratio 1.00) | max 0.008 vs 0.008
+  L34 0.0034 vs 0.0035 (ratio 1.02) | max 0.017 vs 0.017
+  L35 0.0029 vs 0.0029 (ratio 1.02) | max 0.013 vs 0.013
+## gemma3_12b D: attention mass from the answer position to the event sentence, seen vs unseen role (mean over heads | max head)
+  L00 0.0361 vs 0.0362 (ratio 1.00) | max 0.131 vs 0.134
+  L01 0.0201 vs 0.0203 (ratio 1.01) | max 0.062 vs 0.063
+  L02 0.0018 vs 0.0018 (ratio 1.01) | max 0.013 vs 0.013
+  L03 0.0022 vs 0.0023 (ratio 1.01) | max 0.015 vs 0.015
+  L04 0.0033 vs 0.0033 (ratio 1.00) | max 0.028 vs 0.028
+  L05 0.0075 vs 0.0075 (ratio 1.00) | max 0.039 vs 0.039
+  L06 0.0107 vs 0.0107 (ratio 1.00) | max 0.067 vs 0.067
+  L07 0.0030 vs 0.0030 (ratio 1.00) | max 0.017 vs 0.017
+  L08 0.0027 vs 0.0027 (ratio 1.00) | max 0.019 vs 0.019
+  L09 0.0025 vs 0.0025 (ratio 1.00) | max 0.013 vs 0.013
+  L10 0.0097 vs 0.0097 (ratio 1.00) | max 0.069 vs 0.069
+  L11 0.0048 vs 0.0048 (ratio 1.00) | max 0.037 vs 0.037
+  L12 0.0056 vs 0.0056 (ratio 1.00) | max 0.028 vs 0.028
+  L13 0.0072 vs 0.0072 (ratio 1.00) | max 0.028 vs 0.028
+  L14 0.0079 vs 0.0079 (ratio 1.00) | max 0.027 vs 0.027
+  L15 0.0071 vs 0.0071 (ratio 1.00) | max 0.036 vs 0.035
+  L16 0.0031 vs 0.0030 (ratio 1.00) | max 0.014 vs 0.014
+  L17 0.0044 vs 0.0043 (ratio 0.99) | max 0.024 vs 0.024
+  L18 0.0045 vs 0.0044 (ratio 0.99) | max 0.022 vs 0.022
+  L19 0.0061 vs 0.0060 (ratio 0.98) | max 0.026 vs 0.025
+  L20 0.0041 vs 0.0041 (ratio 0.99) | max 0.015 vs 0.015
+  L21 0.0053 vs 0.0052 (ratio 0.99) | max 0.027 vs 0.027
+  L22 0.0044 vs 0.0043 (ratio 0.97) | max 0.014 vs 0.014
+  L23 0.0037 vs 0.0035 (ratio 0.95) | max 0.018 vs 0.017
+  L24 0.0047 vs 0.0047 (ratio 1.00) | max 0.018 vs 0.019
+  L25 0.0053 vs 0.0053 (ratio 0.99) | max 0.024 vs 0.023
+  L26 0.0077 vs 0.0072 (ratio 0.93) | max 0.032 vs 0.030
+  L27 0.0047 vs 0.0048 (ratio 1.02) | max 0.018 vs 0.021
+  L28 0.0033 vs 0.0031 (ratio 0.96) | max 0.015 vs 0.014
+  L29 0.0136 vs 0.0115 (ratio 0.84) | max 0.053 vs 0.041
+  L30 0.0033 vs 0.0031 (ratio 0.95) | max 0.021 vs 0.020
+  L31 0.0018 vs 0.0016 (ratio 0.89) | max 0.010 vs 0.007
+  L32 0.0021 vs 0.0020 (ratio 0.95) | max 0.010 vs 0.010
+  L33 0.0012 vs 0.0011 (ratio 0.99) | max 0.004 vs 0.004
+  L34 0.0020 vs 0.0019 (ratio 1.00) | max 0.014 vs 0.014
+  L35 0.0108 vs 0.0096 (ratio 0.89) | max 0.033 vs 0.031
+  L36 0.0046 vs 0.0043 (ratio 0.93) | max 0.024 vs 0.021
+  L37 0.0002 vs 0.0002 (ratio 0.98) | max 0.001 vs 0.001
+  L38 0.0064 vs 0.0061 (ratio 0.94) | max 0.031 vs 0.029
+  L39 0.0016 vs 0.0016 (ratio 1.00) | max 0.007 vs 0.007
+  L40 0.0009 vs 0.0009 (ratio 1.00) | max 0.005 vs 0.005
+  L41 0.0219 vs 0.0198 (ratio 0.90) | max 0.059 vs 0.053
+  L42 0.0031 vs 0.0029 (ratio 0.93) | max 0.016 vs 0.014
+  L43 0.0036 vs 0.0035 (ratio 0.98) | max 0.016 vs 0.016
+  L44 0.0048 vs 0.0046 (ratio 0.96) | max 0.018 vs 0.017
+  L45 0.0045 vs 0.0042 (ratio 0.94) | max 0.022 vs 0.021
+  L46 0.0048 vs 0.0046 (ratio 0.97) | max 0.034 vs 0.033
+  L47 0.0087 vs 0.0081 (ratio 0.93) | max 0.025 vs 0.024
+## gemma3_12b K: attention mass from the answer position to the event sentence, seen vs unseen role (mean over heads | max head)
+  L00 0.0340 vs 0.0341 (ratio 1.00) | max 0.122 vs 0.121
+  L01 0.0206 vs 0.0203 (ratio 0.99) | max 0.064 vs 0.062
+  L02 0.0018 vs 0.0017 (ratio 0.94) | max 0.013 vs 0.012
+  L03 0.0023 vs 0.0023 (ratio 1.00) | max 0.016 vs 0.016
+  L04 0.0035 vs 0.0035 (ratio 1.00) | max 0.031 vs 0.031
+  L05 0.0073 vs 0.0073 (ratio 1.00) | max 0.037 vs 0.037
+  L06 0.0109 vs 0.0109 (ratio 1.00) | max 0.067 vs 0.068
+  L07 0.0030 vs 0.0030 (ratio 1.00) | max 0.017 vs 0.017
+  L08 0.0030 vs 0.0030 (ratio 1.00) | max 0.021 vs 0.021
+  L09 0.0029 vs 0.0029 (ratio 1.00) | max 0.015 vs 0.015
+  L10 0.0098 vs 0.0099 (ratio 1.00) | max 0.065 vs 0.065
+  L11 0.0043 vs 0.0043 (ratio 1.00) | max 0.033 vs 0.033
+  L12 0.0054 vs 0.0054 (ratio 1.00) | max 0.028 vs 0.028
+  L13 0.0067 vs 0.0068 (ratio 1.00) | max 0.028 vs 0.028
+  L14 0.0075 vs 0.0075 (ratio 1.00) | max 0.025 vs 0.026
+  L15 0.0077 vs 0.0076 (ratio 1.00) | max 0.042 vs 0.042
+  L16 0.0036 vs 0.0036 (ratio 1.00) | max 0.020 vs 0.020
+  L17 0.0046 vs 0.0046 (ratio 1.00) | max 0.025 vs 0.025
+  L18 0.0057 vs 0.0056 (ratio 0.99) | max 0.020 vs 0.020
+  L19 0.0070 vs 0.0069 (ratio 0.98) | max 0.025 vs 0.024
+  L20 0.0044 vs 0.0043 (ratio 0.99) | max 0.015 vs 0.014
+  L21 0.0054 vs 0.0053 (ratio 0.99) | max 0.027 vs 0.026
+  L22 0.0040 vs 0.0037 (ratio 0.93) | max 0.015 vs 0.014
+  L23 0.0024 vs 0.0021 (ratio 0.88) | max 0.012 vs 0.011
+  L24 0.0044 vs 0.0043 (ratio 0.98) | max 0.019 vs 0.019
+  L25 0.0048 vs 0.0048 (ratio 1.00) | max 0.020 vs 0.022
+  L26 0.0086 vs 0.0080 (ratio 0.93) | max 0.032 vs 0.030
+  L27 0.0050 vs 0.0056 (ratio 1.13) | max 0.018 vs 0.028
+  L28 0.0032 vs 0.0031 (ratio 0.98) | max 0.021 vs 0.024
+  L29 0.0082 vs 0.0054 (ratio 0.66) | max 0.031 vs 0.019
+  L30 0.0022 vs 0.0020 (ratio 0.93) | max 0.012 vs 0.010
+  L31 0.0013 vs 0.0010 (ratio 0.79) | max 0.009 vs 0.006
+  L32 0.0015 vs 0.0014 (ratio 0.93) | max 0.009 vs 0.008
+  L33 0.0008 vs 0.0007 (ratio 0.94) | max 0.003 vs 0.003
+  L34 0.0011 vs 0.0011 (ratio 0.98) | max 0.006 vs 0.005
+  L35 0.0023 vs 0.0017 (ratio 0.75) | max 0.006 vs 0.005
+  L36 0.0020 vs 0.0017 (ratio 0.87) | max 0.009 vs 0.008
+  L37 0.0002 vs 0.0002 (ratio 1.03) | max 0.001 vs 0.001
+  L38 0.0024 vs 0.0020 (ratio 0.82) | max 0.010 vs 0.008
+  L39 0.0012 vs 0.0013 (ratio 1.03) | max 0.007 vs 0.007
+  L40 0.0010 vs 0.0011 (ratio 1.11) | max 0.005 vs 0.006
+  L41 0.0055 vs 0.0042 (ratio 0.77) | max 0.014 vs 0.011
+  L42 0.0017 vs 0.0015 (ratio 0.89) | max 0.007 vs 0.005
+  L43 0.0015 vs 0.0014 (ratio 0.92) | max 0.005 vs 0.005
+  L44 0.0023 vs 0.0020 (ratio 0.87) | max 0.008 vs 0.007
+  L45 0.0023 vs 0.0019 (ratio 0.85) | max 0.015 vs 0.014
+  L46 0.0023 vs 0.0022 (ratio 0.92) | max 0.011 vs 0.010
+  L47 0.0024 vs 0.0021 (ratio 0.88) | max 0.008 vs 0.009
+## llama31_8b D: attention mass from the answer position to the event sentence, seen vs unseen role (mean over heads | max head)
+  L00 0.0373 vs 0.0372 (ratio 1.00) | max 0.105 vs 0.105
+  L01 0.0072 vs 0.0072 (ratio 1.00) | max 0.032 vs 0.032
+  L02 0.0035 vs 0.0035 (ratio 1.00) | max 0.019 vs 0.019
+  L03 0.0034 vs 0.0034 (ratio 1.00) | max 0.019 vs 0.019
+  L04 0.0061 vs 0.0061 (ratio 1.00) | max 0.022 vs 0.023
+  L05 0.0043 vs 0.0043 (ratio 1.00) | max 0.022 vs 0.022
+  L06 0.0037 vs 0.0037 (ratio 1.00) | max 0.013 vs 0.013
+  L07 0.0035 vs 0.0035 (ratio 1.00) | max 0.021 vs 0.022
+  L08 0.0049 vs 0.0049 (ratio 1.00) | max 0.031 vs 0.031
+  L09 0.0062 vs 0.0062 (ratio 1.00) | max 0.026 vs 0.026
+  L10 0.0023 vs 0.0023 (ratio 1.00) | max 0.020 vs 0.020
+  L11 0.0051 vs 0.0051 (ratio 1.00) | max 0.019 vs 0.019
+  L12 0.0060 vs 0.0060 (ratio 1.00) | max 0.018 vs 0.018
+  L13 0.0072 vs 0.0069 (ratio 0.95) | max 0.029 vs 0.028
+  L14 0.0049 vs 0.0046 (ratio 0.94) | max 0.028 vs 0.025
+  L15 0.0027 vs 0.0027 (ratio 0.98) | max 0.013 vs 0.013
+  L16 0.0041 vs 0.0039 (ratio 0.94) | max 0.017 vs 0.016
+  L17 0.0054 vs 0.0051 (ratio 0.95) | max 0.020 vs 0.019
+  L18 0.0051 vs 0.0048 (ratio 0.95) | max 0.026 vs 0.024
+  L19 0.0021 vs 0.0021 (ratio 0.98) | max 0.011 vs 0.011
+  L20 0.0026 vs 0.0025 (ratio 0.97) | max 0.008 vs 0.008
+  L21 0.0016 vs 0.0016 (ratio 0.99) | max 0.005 vs 0.005
+  L22 0.0019 vs 0.0019 (ratio 0.97) | max 0.007 vs 0.007
+  L23 0.0021 vs 0.0021 (ratio 0.99) | max 0.009 vs 0.009
+  L24 0.0013 vs 0.0013 (ratio 0.98) | max 0.004 vs 0.004
+  L25 0.0011 vs 0.0011 (ratio 0.98) | max 0.004 vs 0.004
+  L26 0.0023 vs 0.0023 (ratio 0.99) | max 0.014 vs 0.014
+  L27 0.0020 vs 0.0020 (ratio 0.99) | max 0.011 vs 0.011
+  L28 0.0026 vs 0.0025 (ratio 0.99) | max 0.008 vs 0.008
+  L29 0.0016 vs 0.0016 (ratio 0.98) | max 0.007 vs 0.007
+  L30 0.0037 vs 0.0036 (ratio 0.97) | max 0.013 vs 0.012
+  L31 0.0022 vs 0.0022 (ratio 1.00) | max 0.008 vs 0.008
+## llama31_8b K: attention mass from the answer position to the event sentence, seen vs unseen role (mean over heads | max head)
+  L00 0.0393 vs 0.0394 (ratio 1.00) | max 0.111 vs 0.111
+  L01 0.0072 vs 0.0072 (ratio 1.00) | max 0.033 vs 0.033
+  L02 0.0032 vs 0.0032 (ratio 1.00) | max 0.019 vs 0.019
+  L03 0.0032 vs 0.0032 (ratio 1.00) | max 0.017 vs 0.017
+  L04 0.0056 vs 0.0056 (ratio 1.00) | max 0.021 vs 0.021
+  L05 0.0035 vs 0.0035 (ratio 1.00) | max 0.017 vs 0.017
+  L06 0.0033 vs 0.0033 (ratio 1.00) | max 0.012 vs 0.012
+  L07 0.0030 vs 0.0030 (ratio 1.00) | max 0.021 vs 0.021
+  L08 0.0033 vs 0.0033 (ratio 1.00) | max 0.018 vs 0.018
+  L09 0.0047 vs 0.0047 (ratio 1.00) | max 0.022 vs 0.022
+  L10 0.0016 vs 0.0016 (ratio 0.99) | max 0.012 vs 0.012
+  L11 0.0037 vs 0.0037 (ratio 1.00) | max 0.015 vs 0.015
+  L12 0.0042 vs 0.0043 (ratio 1.01) | max 0.014 vs 0.014
+  L13 0.0057 vs 0.0054 (ratio 0.94) | max 0.026 vs 0.025
+  L14 0.0035 vs 0.0033 (ratio 0.96) | max 0.024 vs 0.023
+  L15 0.0022 vs 0.0022 (ratio 0.98) | max 0.010 vs 0.010
+  L16 0.0038 vs 0.0035 (ratio 0.92) | max 0.018 vs 0.018
+  L17 0.0043 vs 0.0039 (ratio 0.91) | max 0.019 vs 0.018
+  L18 0.0051 vs 0.0043 (ratio 0.85) | max 0.022 vs 0.018
+  L19 0.0015 vs 0.0015 (ratio 0.96) | max 0.007 vs 0.007
+  L20 0.0015 vs 0.0014 (ratio 0.94) | max 0.006 vs 0.006
+  L21 0.0013 vs 0.0013 (ratio 0.97) | max 0.004 vs 0.004
+  L22 0.0015 vs 0.0015 (ratio 0.94) | max 0.006 vs 0.006
+  L23 0.0019 vs 0.0018 (ratio 0.96) | max 0.010 vs 0.009
+  L24 0.0012 vs 0.0012 (ratio 0.96) | max 0.005 vs 0.004
+  L25 0.0013 vs 0.0012 (ratio 0.95) | max 0.006 vs 0.005
+  L26 0.0021 vs 0.0021 (ratio 0.98) | max 0.013 vs 0.013
+  L27 0.0017 vs 0.0017 (ratio 0.99) | max 0.009 vs 0.010
+  L28 0.0022 vs 0.0022 (ratio 0.99) | max 0.008 vs 0.008
+  L29 0.0015 vs 0.0015 (ratio 0.98) | max 0.006 vs 0.006
+  L30 0.0031 vs 0.0030 (ratio 0.97) | max 0.011 vs 0.011
+  L31 0.0021 vs 0.0021 (ratio 1.01) | max 0.008 vs 0.008
+## matrix3 (semantic actions) dev_qwen35_27b: TV = |P(opt0|content0) - P(opt0|content1)| (signed, share of inverse units < -.2) | P(opt0) averaged over the pair
+  P explicit:   unknown fact || known fact
+     full   0.35 (+0.34, 0.00) lvl 0.48  ||  0.78 (+0.78, 0.00) lvl 0.52
+     view   0.00 (+0.00, 0.00) lvl 0.59  ||  0.84 (+0.84, 0.00) lvl 0.52
+     dep    0.25 (-0.25, 0.69) lvl 0.54  ||  0.66 (+0.66, 0.00) lvl 0.58
+     invar  0.18 (+0.17, 0.00) lvl 0.53  ||  0.73 (+0.73, 0.00) lvl 0.53
+     byst   0.42 (+0.42, 0.00) lvl 0.47  ||  0.88 (+0.88, 0.00) lvl 0.51
+  P implicit:   unknown fact || known fact
+     full   0.87 (+0.87, 0.00) lvl 0.49  ||  0.89 (+0.89, 0.00) lvl 0.50
+     view   0.00 (+0.00, 0.00) lvl 0.56  ||  0.91 (+0.91, 0.00) lvl 0.51
+     dep    0.10 (-0.05, 0.12) lvl 0.53  ||  0.64 (+0.64, 0.00) lvl 0.53
+     invar  0.54 (+0.54, 0.00) lvl 0.51  ||  0.79 (+0.79, 0.00) lvl 0.51
+     byst   0.90 (+0.90, 0.00) lvl 0.49  ||  0.91 (+0.91, 0.00) lvl 0.50
+  EU explicit:   unknown fact || known fact
+     full   0.16 (+0.12, 0.01) lvl 0.53  ||  0.73 (+0.73, 0.00) lvl 0.53
+     view   0.00 (+0.00, 0.00) lvl 0.58  ||  0.83 (+0.83, 0.00) lvl 0.52
+     dep    0.32 (-0.32, 0.88) lvl 0.60  ||  0.72 (+0.72, 0.00) lvl 0.57
+     invar  0.11 (+0.01, 0.11) lvl 0.58  ||  0.79 (+0.79, 0.00) lvl 0.53
+     byst   0.27 (+0.27, 0.00) lvl 0.53  ||  0.85 (+0.85, 0.00) lvl 0.52
+  EU implicit:   unknown fact || known fact
+     full   0.86 (+0.86, 0.00) lvl 0.49  ||  0.89 (+0.89, 0.00) lvl 0.50
+     view   0.00 (+0.00, 0.00) lvl 0.59  ||  0.92 (+0.92, 0.00) lvl 0.50
+     dep    0.11 (-0.09, 0.21) lvl 0.59  ||  0.59 (+0.59, 0.00) lvl 0.55
+     invar  0.35 (+0.35, 0.00) lvl 0.56  ||  0.70 (+0.70, 0.00) lvl 0.53
+     byst   0.90 (+0.90, 0.00) lvl 0.50  ||  0.89 (+0.89, 0.00) lvl 0.51
+  K P(yes): explicit/known 0.92  explicit/unknown 0.04  implicit/known 0.60  implicit/unknown 0.41
+## readout masking matrix3r gemma3_12b: TV unknown fact (signed) || TV known fact
+  sem   P  explicit n=160:  full 0.74 (+0.74) || 0.74   view 0.00 (+0.00) || 0.87   mask 0.12 (+0.09) || 0.86   mask_q1 0.18 (+0.17) || 0.86
+  sem   P  implicit n=160:  full 0.73 (+0.73) || 0.73   view 0.00 (+0.00) || 0.87   mask 0.26 (+0.26) || 0.86   mask_q1 0.35 (+0.35) || 0.86
+  sem   EU explicit n=160:  full 0.74 (+0.74) || 0.76   view 0.00 (+0.00) || 0.91   mask 0.06 (-0.02) || 0.86   mask_q1 0.07 (+0.03) || 0.86
+  sem   EU implicit n=160:  full 0.79 (+0.79) || 0.80   view 0.00 (+0.00) || 0.90   mask 0.18 (+0.18) || 0.89   mask_q1 0.23 (+0.23) || 0.88
+## readout masking matrix2 gemma3_12b: TV unknown fact (signed) || TV known fact | P(prior container), unknown fact
+  lex   P  explicit n=160:  full 0.98 (+0.98) || 0.95   view 0.06 (-0.00) || 0.92   mask 0.07 (-0.00) || 0.95   mask_q1 0.04 (+0.01) || 0.95
+  lex   P  implicit n=160:  full 0.97 (+0.97) || 0.98   view 0.05 (+0.00) || 0.94   mask 0.07 (-0.02) || 0.97   mask_q1 0.06 (+0.03) || 0.97
+  lex   EU explicit n=160:  full 0.96 (+0.96) || 0.94   view 0.03 (-0.00) || 0.91   mask 0.02 (-0.00) || 0.93   mask_q1 0.04 (+0.03) || 0.93
+  lex   EU implicit n=160:  full 0.97 (+0.97) || 0.97   view 0.04 (-0.00) || 0.94   mask 0.04 (-0.00) || 0.96   mask_q1 0.07 (+0.02) || 0.96
+  prior P  explicit n=160:  full 0.69 (+0.67) || 0.65 | prior 0.58   view 0.03 (-0.00) || 0.71 | prior 0.96   mask 0.03 (-0.00) || 0.67 | prior 0.95   mask_q1 0.03 (-0.01) || 0.67 | prior 0.95
+  prior P  implicit n=160:  full 0.76 (+0.74) || 0.76 | prior 0.57   view 0.01 (-0.00) || 0.77 | prior 0.97   mask 0.01 (-0.00) || 0.75 | prior 0.96   mask_q1 0.02 (-0.01) || 0.75 | prior 0.96
+  prior EU explicit n=160:  full 0.59 (+0.59) || 0.61 | prior 0.62   view 0.01 (-0.01) || 0.62 | prior 0.96   mask 0.01 (-0.00) || 0.60 | prior 0.96   mask_q1 0.01 (-0.00) || 0.59 | prior 0.96
+  prior EU implicit n=160:  full 0.71 (+0.71) || 0.72 | prior 0.58   view 0.01 (-0.00) || 0.72 | prior 0.97   mask 0.01 (-0.00) || 0.69 | prior 0.96   mask_q1 0.01 (-0.00) || 0.68 | prior 0.97

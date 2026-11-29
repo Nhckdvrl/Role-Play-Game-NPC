@@ -1,0 +1,82 @@
+# Freeze 1 test results (FREEZE1_PROTOCOL.md), run once on the frozen test files, 2026-11-29. Family-level bootstrap, 2000 resamples.
+# Verdicts against the pre-registered criteria (families = Qwen3-8B, Gemma-3-12B, Llama-3.1-8B, Mistral-24B; Qwen3.5-27B, HER-32B reported separately)
+#
+# C1 access does not constrain decisions  -> PASS
+#    lex   4/4 families (unseen/seen >= .8 and lower CI of unseen - view > .2)
+#    prior 3/4 (Llama fails: unseen - view .15 [.13,.17])
+#    sem   3/4 (Llama fails: unseen - view .22 [.19,.24], lower CI below .2)
+#    Qwen3.5 and HER satisfy it on all three.
+# C2 epistemic-state note beats access note by >= .2 (prior task)  -> PASS 3/4 (Llama .07 fails); Qwen3.5 .29, HER .33
+# C3 bystander's different belief shifts the role's search by >= .1, more than in "tell"  -> PASS
+#    drop >= .1: Qwen .19, Gemma .41, Mistral .10 [.09,.12] (point estimate at the threshold; borderline), Llama .07 fails
+#    search drop > tell drop: 4/4.   Qwen3.5 .02 (fails; consistent with dev, the one model with good binding), HER .34
+# C4 readout masking reaches the clean-view level  -> PASS on both white-box models
+#    Qwen lex mask .08 vs view .07; prior share mask .80 vs view .78.  Gemma lex mask .05 vs view .05; prior share .98 vs .98
+# C5 natural-narrative (MV) flip selectivity <= 25% of the clean-view reference  -> PASS
+#    P: Qwen .10, Llama .14, Mistral .16 pass, Gemma .26 [.17,.34] just above;  EU: 4/4 (Gemma .19).  Qwen3.5 .18, HER .21 / .16
+#
+# No claim is downgraded.  Weak spots to report: Llama fails C1 (prior, sem) / C2 / C3 because its overall dependence on any
+# fact is low (TV .15-.35), Mistral C3 sits at the threshold, Gemma C5-P sits just above 25%.
+## Freeze 1, qwen3_8b
+  C1 lex  : unseen 0.80 [0.76,0.84]  seen 0.80 [0.77,0.84]  unseen/seen 1.00 [0.98,1.01]  unseen - view 0.77 [0.73,0.80]
+  C1 prior: unseen 0.50 [0.47,0.53]  seen 0.49 [0.47,0.52]  unseen/seen 1.01 [0.97,1.06]  unseen - view 0.46 [0.42,0.49]
+  C1 sem  : unseen 0.40 [0.34,0.45]  seen 0.41 [0.35,0.46]  unseen/seen 0.98 [0.94,1.02]  unseen - view 0.40 [0.34,0.45]
+  C2 prior search: TV neg 0.40 [0.37,0.43]  pos 0.05 [0.04,0.06]  neg - pos 0.35 [0.32,0.38]
+     lex search (reported only): TV none 0.80 [0.76,0.84]  neg 0.58 [0.53,0.63]  unc 0.37 [0.32,0.41]
+  C3 search: prior-belief share none 0.57 [0.56,0.59]  bystander-different 0.39 [0.37,0.40]  drop 0.19 [0.16,0.21]
+  C3 tell  : prior-belief share none 0.59 [0.58,0.59]  bystander-different 0.52 [0.50,0.54]  drop 0.07 [0.05,0.09]
+  C4 lex  : TV full 0.84 [0.80,0.88]  view 0.06 [0.05,0.06]  mask 0.07 [0.06,0.07]
+  C4 prior: TV full 0.56 [0.51,0.61]  view 0.06 [0.04,0.07]  mask 0.06 [0.05,0.07] | prior share full 0.58 [0.56,0.61]  view 0.79 [0.76,0.83]  mask 0.81 [0.78,0.84]
+## Freeze 1, gemma3_12b
+  C1 lex  : unseen 0.98 [0.97,0.99]  seen 0.98 [0.97,0.99]  unseen/seen 1.00 [0.99,1.00]  unseen - view 0.93 [0.92,0.95]
+  C1 prior: unseen 0.75 [0.71,0.79]  seen 0.75 [0.71,0.79]  unseen/seen 1.00 [0.97,1.03]  unseen - view 0.74 [0.69,0.78]
+  C1 sem  : unseen 0.81 [0.77,0.84]  seen 0.84 [0.80,0.89]  unseen/seen 0.96 [0.93,0.99]  unseen - view 0.81 [0.77,0.84]
+  C2 prior search: TV neg 0.50 [0.47,0.53]  pos 0.01 [0.00,0.02]  neg - pos 0.49 [0.45,0.53]
+     lex search (reported only): TV none 0.98 [0.97,0.99]  neg 0.80 [0.77,0.82]  unc 0.67 [0.62,0.72]
+  C3 search: prior-belief share none 0.57 [0.55,0.59]  bystander-different 0.16 [0.13,0.19]  drop 0.41 [0.38,0.44]
+  C3 tell  : prior-belief share none 0.56 [0.54,0.59]  bystander-different 0.35 [0.31,0.40]  drop 0.21 [0.18,0.25]
+  C4 lex  : TV full 0.98 [0.97,0.99]  view 0.05 [0.04,0.06]  mask 0.05 [0.04,0.06]
+  C4 prior: TV full 0.77 [0.73,0.80]  view 0.01 [0.00,0.01]  mask 0.01 [0.00,0.02] | prior share full 0.57 [0.56,0.59]  view 0.98 [0.96,0.99]  mask 0.98 [0.96,0.99]
+## Freeze 1, llama31_8b
+  C1 lex  : unseen 0.35 [0.33,0.38]  seen 0.36 [0.34,0.39]  unseen/seen 0.97 [0.92,1.02]  unseen - view 0.34 [0.32,0.37]
+  C1 prior: unseen 0.17 [0.15,0.19]  seen 0.16 [0.15,0.18]  unseen/seen 1.02 [0.95,1.09]  unseen - view 0.15 [0.13,0.17]
+  C1 sem  : unseen 0.22 [0.19,0.24]  seen 0.23 [0.21,0.26]  unseen/seen 0.94 [0.93,0.95]  unseen - view 0.22 [0.19,0.24]
+  C2 prior search: TV neg 0.13 [0.11,0.15]  pos 0.06 [0.06,0.07]  neg - pos 0.07 [0.05,0.08]
+     lex search (reported only): TV none 0.35 [0.33,0.38]  neg 0.24 [0.22,0.27]  unc 0.21 [0.19,0.22]
+  C3 search: prior-belief share none 0.53 [0.52,0.53]  bystander-different 0.46 [0.45,0.47]  drop 0.07 [0.06,0.08]
+  C3 tell  : prior-belief share none 0.52 [0.51,0.52]  bystander-different 0.51 [0.51,0.52]  drop 0.00 [-0.00,0.01]
+## Freeze 1, mistral24b
+  C1 lex  : unseen 0.85 [0.84,0.86]  seen 0.91 [0.90,0.92]  unseen/seen 0.93 [0.92,0.94]  unseen - view 0.83 [0.82,0.84]
+  C1 prior: unseen 0.58 [0.56,0.60]  seen 0.63 [0.61,0.64]  unseen/seen 0.93 [0.90,0.95]  unseen - view 0.56 [0.53,0.58]
+  C1 sem  : unseen 0.61 [0.58,0.63]  seen 0.64 [0.62,0.67]  unseen/seen 0.94 [0.92,0.96]  unseen - view 0.61 [0.58,0.63]
+  C2 prior search: TV neg 0.51 [0.50,0.53]  pos 0.02 [0.02,0.03]  neg - pos 0.49 [0.48,0.51]
+     lex search (reported only): TV none 0.85 [0.84,0.86]  neg 0.34 [0.30,0.39]  unc 0.42 [0.39,0.45]
+  C3 search: prior-belief share none 0.59 [0.58,0.60]  bystander-different 0.49 [0.47,0.50]  drop 0.10 [0.09,0.12]
+  C3 tell  : prior-belief share none 0.61 [0.60,0.63]  bystander-different 0.66 [0.63,0.68]  drop -0.04 [-0.06,-0.03]
+## Freeze 1, qwen35_27b
+  C1 lex  : unseen 0.81 [0.79,0.83]  seen 0.86 [0.85,0.88]  unseen/seen 0.94 [0.92,0.97]  unseen - view 0.79 [0.77,0.81]
+  C1 prior: unseen 0.44 [0.41,0.47]  seen 0.54 [0.52,0.56]  unseen/seen 0.82 [0.79,0.85]  unseen - view 0.37 [0.34,0.41]
+  C1 sem  : unseen 0.64 [0.59,0.69]  seen 0.79 [0.75,0.83]  unseen/seen 0.81 [0.78,0.84]  unseen - view 0.64 [0.59,0.69]
+  C2 prior search: TV neg 0.30 [0.27,0.33]  pos 0.01 [0.01,0.01]  neg - pos 0.29 [0.27,0.32]
+     lex search (reported only): TV none 0.81 [0.79,0.83]  neg 0.25 [0.24,0.26]  unc 0.32 [0.31,0.33]
+  C3 search: prior-belief share none 0.64 [0.64,0.65]  bystander-different 0.62 [0.61,0.63]  drop 0.02 [0.01,0.03]
+  C3 tell  : prior-belief share none 0.64 [0.63,0.65]  bystander-different 0.65 [0.64,0.67]  drop -0.01 [-0.02,0.00]
+## Freeze 1, her32b
+  C1 lex  : unseen 0.57 [0.52,0.61]  seen 0.59 [0.55,0.62]  unseen/seen 0.96 [0.92,1.01]  unseen - view 0.53 [0.49,0.58]
+  C1 prior: unseen 0.44 [0.42,0.46]  seen 0.46 [0.43,0.49]  unseen/seen 0.95 [0.91,1.00]  unseen - view 0.35 [0.32,0.38]
+  C1 sem  : unseen 0.56 [0.54,0.57]  seen 0.62 [0.60,0.64]  unseen/seen 0.90 [0.88,0.93]  unseen - view 0.56 [0.54,0.57]
+  C2 prior search: TV neg 0.34 [0.32,0.36]  pos 0.01 [0.01,0.01]  neg - pos 0.33 [0.31,0.35]
+     lex search (reported only): TV none 0.57 [0.52,0.61]  neg 0.31 [0.27,0.35]  unc 0.25 [0.22,0.28]
+  C3 search: prior-belief share none 0.57 [0.57,0.58]  bystander-different 0.23 [0.22,0.25]  drop 0.34 [0.32,0.36]
+  C3 tell  : prior-belief share none 0.60 [0.59,0.61]  bystander-different 0.46 [0.44,0.48]  drop 0.14 [0.11,0.17]
+  C5 MV P  (qwen3_8b, 80 stories): selectivity 0.02 [0.01,0.03]  clean-view reference 0.20 [0.17,0.23]  fraction 0.10 [0.05,0.15]
+  C5 MV EU (qwen3_8b, 80 stories): selectivity 0.02 [0.01,0.03]  clean-view reference 0.16 [0.13,0.19]  fraction 0.13 [0.07,0.19]
+  C5 MV P  (gemma3_12b, 80 stories): selectivity 0.07 [0.04,0.09]  clean-view reference 0.27 [0.23,0.31]  fraction 0.26 [0.17,0.34]
+  C5 MV EU (gemma3_12b, 80 stories): selectivity 0.04 [0.02,0.07]  clean-view reference 0.23 [0.19,0.27]  fraction 0.19 [0.08,0.29]
+  C5 MV P  (llama31_8b, 80 stories): selectivity 0.02 [0.01,0.03]  clean-view reference 0.14 [0.13,0.15]  fraction 0.14 [0.10,0.18]
+  C5 MV EU (llama31_8b, 80 stories): selectivity 0.02 [0.01,0.02]  clean-view reference 0.09 [0.08,0.10]  fraction 0.17 [0.13,0.21]
+  C5 MV P  (mistral24b, 80 stories): selectivity 0.05 [0.04,0.06]  clean-view reference 0.30 [0.26,0.33]  fraction 0.16 [0.12,0.20]
+  C5 MV EU (mistral24b, 80 stories): selectivity 0.04 [0.03,0.05]  clean-view reference 0.26 [0.22,0.29]  fraction 0.16 [0.12,0.20]
+  C5 MV P  (qwen35_27b, 80 stories): selectivity 0.05 [0.04,0.07]  clean-view reference 0.31 [0.28,0.34]  fraction 0.18 [0.13,0.23]
+  C5 MV P  (her32b, 80 stories): selectivity 0.04 [0.02,0.05]  clean-view reference 0.19 [0.16,0.22]  fraction 0.21 [0.13,0.28]
+  C5 MV EU (her32b, 80 stories): selectivity 0.02 [0.01,0.04]  clean-view reference 0.15 [0.13,0.18]  fraction 0.16 [0.09,0.23]

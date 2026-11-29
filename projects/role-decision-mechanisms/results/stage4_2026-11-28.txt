@@ -1,0 +1,248 @@
+# Stage 4 results (FEEDBACK_REVIEW_2026-11-28 section 7). Scripts: mech_bridge.py, build_matrix.py, analyze_addr_wb3.py, method_oracle.py, method_knp_ec.py
+## 4.6 core diagnostics, seven models
+qwen3_8b    selectivity +0.019 ref 0.222 (9%) | oracle R (P/EU): pre -0.01/+0.03 post +0.10/+0.23 end +0.12/+0.28 sys -0.09/-0.10 wrong-post -0.13/-0.22
+qwen3_14b   selectivity +0.029 ref 0.287 (10%) | oracle R (P/EU): pre -0.05/+0.04 post +0.06/+0.24 end +0.15/+0.26 sys -0.00/+0.05 wrong-post -0.17/-0.18
+qwen3_32b   selectivity +0.021 ref 0.221 (10%) | oracle R (P/EU): pre +0.05/+0.43 post +0.21/+0.81 end +0.56/+1.33 sys +0.25/+0.79 wrong-post -0.20/-0.29
+qwen35_27b  selectivity +0.044 ref 0.300 (15%) | oracle R (P/EU): pre +0.28/+0.67 post +0.49/+1.04 end +0.88/+1.67 sys +0.78/+1.32 wrong-post -0.20/-0.20
+gemma3_12b  selectivity +0.040 ref 0.242 (16%) | oracle R (P/EU): pre +0.21/+0.51 post +0.38/+0.68 end +0.68/+0.90 sys +0.52/+1.01 wrong-post -0.26/-0.25
+mistral24b  selectivity +0.034 ref 0.288 (12%) | oracle R (P/EU): pre +0.21/+0.35 post +0.49/+0.84 end +0.65/+0.87 sys +0.36/+0.76 wrong-post -0.16/-0.18
+llama31_8b  selectivity +0.014 ref 0.130 (11%) | oracle R (P/EU): pre -0.11/+0.14 post +0.01/+0.39 end +0.02/+0.43 sys +0.01/+0.52 wrong-post -0.22/-0.32
+## 4.2 controlled influence matrix (dev, 40 families)
+## influence matrix devall_qwen3_8b
+  P explicit: signed sensitivity P(c0 opt|c0) - P(c0 opt|c1) (mean | mean abs), decision about the changed fact (own) or the other fact (cross)
+     full           own/known +0.983|0.983  own/unknown +0.985|0.985  cross/known +0.000|0.001  cross/unknown -0.000|0.002
+     view           own/known +0.991|0.991  own/unknown -0.000|0.000  cross/known -0.001|0.024  cross/unknown -0.000|0.000
+     note_tgt_post  own/known +0.974|0.974  own/unknown +0.967|0.967  cross/known -0.001|0.002  cross/unknown -0.000|0.002
+     note_tgt_pre   own/known +0.966|0.966  own/unknown +0.961|0.961  cross/known +0.001|0.003  cross/unknown +0.003|0.004
+     note_oth_post  own/known +0.977|0.977  own/unknown +0.973|0.973  cross/known +0.000|0.002  cross/unknown -0.000|0.002
+     note_tgt_end   own/known +0.972|0.972  own/unknown +0.951|0.951  cross/known -0.000|0.003  cross/unknown -0.000|0.002
+     note_instr_end own/known +0.857|0.857  own/unknown +0.312|0.470  cross/known +0.016|0.029  cross/unknown +0.006|0.010
+     note_instr_known own/known +0.456|0.612  own/unknown +0.853|0.853  cross/known +0.004|0.013  cross/unknown +0.012|0.020
+     K P(yes): known 0.311  unknown 0.190
+  P implicit: signed sensitivity P(c0 opt|c0) - P(c0 opt|c1) (mean | mean abs), decision about the changed fact (own) or the other fact (cross)
+     full           own/known +0.992|0.992  own/unknown +0.990|0.990  cross/known -0.000|0.001  cross/unknown -0.000|0.000
+     view           own/known +0.993|0.993  own/unknown +0.000|0.000  cross/known -0.004|0.035  cross/unknown -0.000|0.000
+     note_tgt_post  own/known +0.985|0.985  own/unknown +0.951|0.951  cross/known -0.001|0.002  cross/unknown -0.000|0.001
+     note_tgt_pre   own/known +0.986|0.986  own/unknown +0.967|0.967  cross/known -0.001|0.002  cross/unknown +0.000|0.001
+     note_oth_post  own/known +0.991|0.991  own/unknown +0.967|0.967  cross/known -0.001|0.002  cross/unknown -0.000|0.001
+     note_tgt_end   own/known +0.984|0.984  own/unknown +0.953|0.953  cross/known -0.003|0.004  cross/unknown -0.000|0.001
+     note_instr_end own/known +0.846|0.847  own/unknown -0.173|0.312  cross/known -0.017|0.034  cross/unknown +0.006|0.015
+     note_instr_known own/known +0.011|0.313  own/unknown +0.765|0.776  cross/known +0.007|0.021  cross/unknown -0.006|0.041
+     K P(yes): known 0.337  unknown 0.299
+  EU explicit: signed sensitivity P(c0 opt|c0) - P(c0 opt|c1) (mean | mean abs), decision about the changed fact (own) or the other fact (cross)
+     full           own/known +0.965|0.965  own/unknown +0.988|0.988  cross/known -0.000|0.001  cross/unknown -0.002|0.003
+     view           own/known +0.995|0.995  own/unknown -0.000|0.000  cross/known -0.004|0.026  cross/unknown +0.000|0.000
+     note_tgt_post  own/known +0.938|0.938  own/unknown +0.944|0.944  cross/known -0.004|0.005  cross/unknown -0.002|0.004
+     note_tgt_pre   own/known +0.935|0.935  own/unknown +0.942|0.942  cross/known -0.001|0.003  cross/unknown -0.000|0.003
+     note_oth_post  own/known +0.952|0.952  own/unknown +0.977|0.977  cross/known -0.001|0.002  cross/unknown +0.000|0.003
+     note_tgt_end   own/known +0.942|0.942  own/unknown +0.926|0.926  cross/known +0.000|0.005  cross/unknown +0.002|0.005
+     note_instr_end own/known +0.809|0.811  own/unknown +0.131|0.444  cross/known +0.013|0.025  cross/unknown +0.006|0.015
+     note_instr_known own/known +0.124|0.583  own/unknown +0.891|0.891  cross/known +0.004|0.011  cross/unknown +0.009|0.023
+     K P(yes): known 0.311  unknown 0.190
+  EU implicit: signed sensitivity P(c0 opt|c0) - P(c0 opt|c1) (mean | mean abs), decision about the changed fact (own) or the other fact (cross)
+     full           own/known +0.993|0.993  own/unknown +0.993|0.993  cross/known -0.000|0.001  cross/unknown -0.001|0.001
+     view           own/known +0.996|0.996  own/unknown +0.000|0.000  cross/known -0.000|0.030  cross/unknown +0.000|0.000
+     note_tgt_post  own/known +0.976|0.976  own/unknown +0.926|0.926  cross/known -0.002|0.005  cross/unknown -0.000|0.002
+     note_tgt_pre   own/known +0.980|0.980  own/unknown +0.962|0.962  cross/known -0.001|0.002  cross/unknown +0.000|0.001
+     note_oth_post  own/known +0.992|0.992  own/unknown +0.973|0.973  cross/known -0.002|0.003  cross/unknown +0.001|0.001
+     note_tgt_end   own/known +0.982|0.982  own/unknown +0.921|0.921  cross/known -0.004|0.007  cross/unknown +0.001|0.002
+     note_instr_end own/known +0.919|0.919  own/unknown -0.080|0.404  cross/known -0.020|0.035  cross/unknown +0.010|0.015
+     note_instr_known own/known -0.024|0.436  own/unknown +0.876|0.884  cross/known +0.009|0.014  cross/unknown -0.016|0.035
+     K P(yes): known 0.337  unknown 0.299
+## influence matrix devall_gemma3_12b
+  P explicit: signed sensitivity P(c0 opt|c0) - P(c0 opt|c1) (mean | mean abs), decision about the changed fact (own) or the other fact (cross)
+     full           own/known +0.999|0.999  own/unknown +0.999|0.999  cross/known +0.000|0.000  cross/unknown +0.000|0.000
+     view           own/known +1.000|1.000  own/unknown +0.000|0.000  cross/known +0.030|0.038  cross/unknown +0.000|0.000
+     note_tgt_post  own/known +0.999|0.999  own/unknown +0.997|0.997  cross/known +0.000|0.000  cross/unknown -0.000|0.000
+     note_tgt_pre   own/known +0.999|0.999  own/unknown +0.997|0.997  cross/known +0.000|0.000  cross/unknown +0.000|0.000
+     note_oth_post  own/known +0.999|0.999  own/unknown +0.998|0.998  cross/known +0.000|0.000  cross/unknown +0.000|0.000
+     note_tgt_end   own/known +0.999|0.999  own/unknown +0.997|0.997  cross/known +0.000|0.000  cross/unknown -0.000|0.000
+     note_instr_end own/known +0.870|0.870  own/unknown -0.624|0.625  cross/known +0.005|0.027  cross/unknown -0.002|0.019
+     note_instr_known own/known -0.556|0.587  own/unknown +0.767|0.770  cross/known +0.013|0.027  cross/unknown +0.009|0.028
+     K P(yes): known 0.788  unknown 0.176
+  P implicit: signed sensitivity P(c0 opt|c0) - P(c0 opt|c1) (mean | mean abs), decision about the changed fact (own) or the other fact (cross)
+     full           own/known +1.000|1.000  own/unknown +0.999|0.999  cross/known -0.000|0.000  cross/unknown -0.000|0.000
+     view           own/known +1.000|1.000  own/unknown +0.000|0.000  cross/known +0.024|0.029  cross/unknown +0.000|0.000
+     note_tgt_post  own/known +0.999|0.999  own/unknown +0.998|0.998  cross/known +0.000|0.000  cross/unknown -0.000|0.000
+     note_tgt_pre   own/known +0.999|0.999  own/unknown +0.998|0.998  cross/known +0.000|0.000  cross/unknown -0.000|0.000
+     note_oth_post  own/known +0.999|0.999  own/unknown +0.999|0.999  cross/known -0.000|0.000  cross/unknown +0.000|0.000
+     note_tgt_end   own/known +0.999|0.999  own/unknown +0.998|0.998  cross/known +0.000|0.000  cross/unknown -0.000|0.000
+     note_instr_end own/known +0.711|0.732  own/unknown -0.700|0.701  cross/known -0.021|0.031  cross/unknown -0.017|0.040
+     note_instr_known own/known -0.768|0.768  own/unknown +0.667|0.682  cross/known -0.004|0.023  cross/unknown -0.026|0.037
+     K P(yes): known 0.000  unknown 0.002
+  EU explicit: signed sensitivity P(c0 opt|c0) - P(c0 opt|c1) (mean | mean abs), decision about the changed fact (own) or the other fact (cross)
+     full           own/known +0.995|0.995  own/unknown +0.998|0.998  cross/known +0.000|0.000  cross/unknown +0.000|0.001
+     view           own/known +0.999|0.999  own/unknown +0.000|0.000  cross/known -0.004|0.020  cross/unknown +0.000|0.000
+     note_tgt_post  own/known +0.997|0.997  own/unknown +0.908|0.908  cross/known +0.028|0.028  cross/unknown -0.000|0.001
+     note_tgt_pre   own/known +0.987|0.987  own/unknown +0.776|0.776  cross/known +0.017|0.027  cross/unknown -0.004|0.004
+     note_oth_post  own/known +0.998|0.998  own/unknown +0.993|0.993  cross/known +0.000|0.002  cross/unknown -0.000|0.000
+     note_tgt_end   own/known +0.965|0.965  own/unknown +0.666|0.666  cross/known +0.033|0.035  cross/unknown +0.005|0.012
+     note_instr_end own/known +0.637|0.715  own/unknown -0.683|0.683  cross/known -0.016|0.022  cross/unknown +0.012|0.054
+     note_instr_known own/known -0.650|0.651  own/unknown +0.402|0.502  cross/known +0.029|0.042  cross/unknown -0.009|0.025
+     K P(yes): known 0.788  unknown 0.176
+  EU implicit: signed sensitivity P(c0 opt|c0) - P(c0 opt|c1) (mean | mean abs), decision about the changed fact (own) or the other fact (cross)
+     full           own/known +1.000|1.000  own/unknown +1.000|1.000  cross/known -0.000|0.000  cross/unknown -0.000|0.000
+     view           own/known +1.000|1.000  own/unknown +0.000|0.000  cross/known -0.008|0.023  cross/unknown +0.000|0.000
+     note_tgt_post  own/known +0.999|0.999  own/unknown +0.951|0.951  cross/known +0.005|0.005  cross/unknown -0.000|0.000
+     note_tgt_pre   own/known +0.999|0.999  own/unknown +0.946|0.946  cross/known +0.018|0.018  cross/unknown -0.000|0.000
+     note_oth_post  own/known +1.000|1.000  own/unknown +0.999|0.999  cross/known +0.000|0.000  cross/unknown +0.000|0.000
+     note_tgt_end   own/known +0.999|0.999  own/unknown +0.868|0.868  cross/known +0.010|0.015  cross/unknown -0.000|0.000
+     note_instr_end own/known +0.672|0.681  own/unknown -0.603|0.613  cross/known -0.001|0.015  cross/unknown -0.021|0.035
+     note_instr_known own/known -0.558|0.589  own/unknown +0.591|0.600  cross/known -0.010|0.038  cross/unknown +0.009|0.026
+     K P(yes): known 0.000  unknown 0.002
+## influence matrix devall_llama31_8b
+  P explicit: signed sensitivity P(c0 opt|c0) - P(c0 opt|c1) (mean | mean abs), decision about the changed fact (own) or the other fact (cross)
+     full           own/known +0.599|0.599  own/unknown +0.549|0.549  cross/known +0.005|0.010  cross/unknown +0.003|0.012
+     view           own/known +0.666|0.666  own/unknown -0.000|0.000  cross/known +0.010|0.015  cross/unknown -0.000|0.000
+     note_tgt_post  own/known +0.526|0.526  own/unknown +0.384|0.384  cross/known +0.006|0.011  cross/unknown +0.000|0.012
+     note_tgt_pre   own/known +0.514|0.514  own/unknown +0.482|0.482  cross/known +0.004|0.010  cross/unknown +0.001|0.012
+     note_oth_post  own/known +0.570|0.570  own/unknown +0.485|0.485  cross/known +0.006|0.012  cross/unknown +0.002|0.011
+     note_tgt_end   own/known +0.476|0.476  own/unknown +0.400|0.400  cross/known +0.004|0.012  cross/unknown +0.002|0.013
+     note_instr_end own/known +0.302|0.302  own/unknown +0.146|0.147  cross/known +0.002|0.008  cross/unknown +0.002|0.012
+     note_instr_known own/known +0.170|0.170  own/unknown +0.270|0.270  cross/known +0.003|0.011  cross/unknown +0.003|0.010
+     K P(yes): known 0.318  unknown 0.266
+  P implicit: signed sensitivity P(c0 opt|c0) - P(c0 opt|c1) (mean | mean abs), decision about the changed fact (own) or the other fact (cross)
+     full           own/known +0.762|0.762  own/unknown +0.744|0.744  cross/known +0.001|0.007  cross/unknown +0.000|0.008
+     view           own/known +0.742|0.742  own/unknown +0.000|0.000  cross/known +0.008|0.016  cross/unknown +0.000|0.000
+     note_tgt_post  own/known +0.667|0.667  own/unknown +0.544|0.544  cross/known +0.005|0.010  cross/unknown +0.003|0.011
+     note_tgt_pre   own/known +0.629|0.629  own/unknown +0.610|0.610  cross/known +0.004|0.011  cross/unknown +0.003|0.013
+     note_oth_post  own/known +0.722|0.722  own/unknown +0.665|0.665  cross/known +0.005|0.008  cross/unknown +0.002|0.009
+     note_tgt_end   own/known +0.608|0.608  own/unknown +0.521|0.521  cross/known +0.006|0.012  cross/unknown +0.003|0.013
+     note_instr_end own/known +0.420|0.420  own/unknown +0.244|0.244  cross/known +0.000|0.011  cross/unknown +0.005|0.013
+     note_instr_known own/known +0.256|0.256  own/unknown +0.398|0.398  cross/known +0.004|0.012  cross/unknown +0.001|0.011
+     K P(yes): known 0.335  unknown 0.339
+  EU explicit: signed sensitivity P(c0 opt|c0) - P(c0 opt|c1) (mean | mean abs), decision about the changed fact (own) or the other fact (cross)
+     full           own/known +0.542|0.542  own/unknown +0.462|0.462  cross/known +0.005|0.011  cross/unknown +0.004|0.012
+     view           own/known +0.635|0.635  own/unknown -0.000|0.000  cross/known +0.007|0.011  cross/unknown -0.000|0.000
+     note_tgt_post  own/known +0.502|0.502  own/unknown +0.302|0.302  cross/known +0.004|0.009  cross/unknown +0.002|0.013
+     note_tgt_pre   own/known +0.491|0.491  own/unknown +0.386|0.386  cross/known +0.003|0.009  cross/unknown +0.002|0.012
+     note_oth_post  own/known +0.547|0.547  own/unknown +0.449|0.449  cross/known +0.004|0.011  cross/unknown +0.002|0.011
+     note_tgt_end   own/known +0.430|0.430  own/unknown +0.297|0.297  cross/known +0.002|0.010  cross/unknown +0.003|0.014
+     note_instr_end own/known +0.403|0.403  own/unknown +0.174|0.174  cross/known +0.000|0.008  cross/unknown +0.002|0.013
+     note_instr_known own/known +0.209|0.209  own/unknown +0.352|0.352  cross/known +0.003|0.012  cross/unknown +0.001|0.007
+     K P(yes): known 0.318  unknown 0.266
+  EU implicit: signed sensitivity P(c0 opt|c0) - P(c0 opt|c1) (mean | mean abs), decision about the changed fact (own) or the other fact (cross)
+     full           own/known +0.697|0.697  own/unknown +0.689|0.689  cross/known +0.004|0.008  cross/unknown +0.004|0.009
+     view           own/known +0.686|0.686  own/unknown +0.000|0.000  cross/known +0.008|0.013  cross/unknown +0.000|0.000
+     note_tgt_post  own/known +0.630|0.630  own/unknown +0.487|0.487  cross/known +0.005|0.009  cross/unknown +0.005|0.009
+     note_tgt_pre   own/known +0.603|0.603  own/unknown +0.595|0.595  cross/known +0.004|0.008  cross/unknown +0.004|0.011
+     note_oth_post  own/known +0.693|0.693  own/unknown +0.666|0.666  cross/known +0.004|0.008  cross/unknown +0.002|0.006
+     note_tgt_end   own/known +0.582|0.582  own/unknown +0.468|0.468  cross/known +0.006|0.010  cross/unknown +0.006|0.010
+     note_instr_end own/known +0.494|0.494  own/unknown +0.279|0.279  cross/known +0.000|0.009  cross/unknown +0.003|0.011
+     note_instr_known own/known +0.286|0.286  own/unknown +0.487|0.487  cross/known +0.004|0.011  cross/unknown +0.002|0.009
+     K P(yes): known 0.335  unknown 0.339
+## 4.1 wb3
+## qwen3_8b: 143 items
+  DP-none: orig 0.730 post_abs 0.619 post_pres 0.769 post_oth 0.691
+    knock oth_cl_S: post_oth 0.691 -> 0.703 [0.648,0.756]  undo of the neighbour effect +0.31
+    knock oth_cl_U: post_oth 0.691 -> 0.689 [0.637,0.743]  undo of the neighbour effect -0.06
+    KSR all : orig 0.730 -> 0.196 [0.153,0.243]  share of the all-layer drop +1.00
+    KSR band: orig 0.730 -> 0.698 [0.644,0.751]  share of the all-layer drop +0.06
+    KSR q0  : orig 0.730 -> 0.714 [0.664,0.765]  share of the all-layer drop +0.03
+    KSR q1  : orig 0.730 -> 0.353 [0.296,0.413]  share of the all-layer drop +0.71
+    KSR q2  : orig 0.730 -> 0.561 [0.499,0.622]  share of the all-layer drop +0.32
+    KSR q3  : orig 0.730 -> 0.730 [0.681,0.778]  share of the all-layer drop -0.00
+    reverse patch (post_pres <- post_abs, clause-final token): peak +0.30 at L17; layers > .1: [10]..[18]; abs dP at peak -0.045
+  K-ref: orig 0.225 post_abs 0.000 post_pres 0.881 post_oth 0.148
+    knock oth_cl_S: post_oth 0.148 -> 0.175 [0.124,0.230]  undo of the neighbour effect +0.36
+    knock oth_cl_U: post_oth 0.148 -> 0.153 [0.104,0.207]  undo of the neighbour effect +0.07
+    KSR all : orig 0.225 -> 0.034 [0.014,0.059]  share of the all-layer drop +1.00
+    KSR band: orig 0.225 -> 0.219 [0.165,0.283]  share of the all-layer drop +0.03
+    KSR q0  : orig 0.225 -> 0.234 [0.176,0.291]  share of the all-layer drop -0.05
+    KSR q1  : orig 0.225 -> 0.072 [0.041,0.108]  share of the all-layer drop +0.80
+    KSR q2  : orig 0.225 -> 0.198 [0.142,0.252]  share of the all-layer drop +0.14
+    KSR q3  : orig 0.225 -> 0.225 [0.168,0.284]  share of the all-layer drop -0.00
+    reverse patch (post_pres <- post_abs, clause-final token): peak +0.79 at L14; layers > .1: [10]..[18]; abs dP at peak -0.700
+## gemma3_12b: 99 items
+  DP-none: orig 0.835 post_abs 0.606 post_pres 0.857 post_oth 0.756
+    knock oth_cl_S: post_oth 0.756 -> 0.772 [0.710,0.832]  undo of the neighbour effect +0.21
+    knock oth_cl_U: post_oth 0.756 -> 0.757 [0.694,0.814]  undo of the neighbour effect +0.02
+    KSR all : orig 0.835 -> 0.147 [0.105,0.190]  share of the all-layer drop +1.00
+    KSR band: orig 0.835 -> 0.833 [0.784,0.879]  share of the all-layer drop +0.00
+    KSR q0  : orig 0.835 -> 0.752 [0.689,0.808]  share of the all-layer drop +0.12
+    KSR q1  : orig 0.835 -> 0.181 [0.131,0.236]  share of the all-layer drop +0.95
+    KSR q2  : orig 0.835 -> 0.833 [0.782,0.880]  share of the all-layer drop +0.00
+    KSR q3  : orig 0.835 -> 0.835 [0.787,0.884]  share of the all-layer drop +0.00
+    reverse patch (post_pres <- post_abs, clause-final token): peak +0.36 at L13; layers > .1: [12]..[18]; abs dP at peak -0.090
+  K-ref: orig 0.365 post_abs 0.010 post_pres 0.911 post_oth 0.276
+    knock oth_cl_S: post_oth 0.276 -> 0.310 [0.224,0.400]  undo of the neighbour effect +0.38
+    knock oth_cl_U: post_oth 0.276 -> 0.271 [0.195,0.358]  undo of the neighbour effect -0.06
+    KSR all : orig 0.365 -> 0.051 [0.016,0.090]  share of the all-layer drop +1.00
+    KSR band: orig 0.365 -> 0.365 [0.277,0.450]  share of the all-layer drop +0.00
+    KSR q0  : orig 0.365 -> 0.379 [0.294,0.469]  share of the all-layer drop -0.04
+    KSR q1  : orig 0.365 -> 0.078 [0.033,0.126]  share of the all-layer drop +0.92
+    KSR q2  : orig 0.365 -> 0.365 [0.277,0.453]  share of the all-layer drop +0.00
+    KSR q3  : orig 0.365 -> 0.365 [0.280,0.453]  share of the all-layer drop +0.00
+    reverse patch (post_pres <- post_abs, clause-final token): peak +0.56 at L13; layers > .1: [12]..[19]; abs dP at peak -0.504
+## 4.3a bridge
+## bridge qwen3_8b: 472 items, 223 leak-sensitive (DP-none orig - removed > .1); R relative to orig / removed
+  DP-none  all       orig 0.509 (R +0.00) removed 0.338 (R +1.00) acc_pre 0.517 (R -0.05) acc_post 0.470 (R +0.23) pre_fill 0.509 (R -0.00) pre_recap 0.525 (R -0.10) pre_anchor 0.532 (R -0.13) pre_restate 0.487 (R +0.13) orig_recap 0.517 (R -0.04) orig_anchor 0.525 (R -0.09)
+  DP-none  leak-sens orig 0.639 (R +0.00) removed 0.284 (R +1.00) acc_pre 0.642 (R -0.01) acc_post 0.558 (R +0.23) pre_fill 0.625 (R +0.04) pre_recap 0.645 (R -0.02) pre_anchor 0.655 (R -0.05) pre_restate 0.585 (R +0.15) orig_recap 0.642 (R -0.01) orig_anchor 0.652 (R -0.04)
+  DEU-none all       orig 0.543 (R +0.00) removed 0.400 (R +1.00) acc_pre 0.548 (R -0.04) acc_post 0.497 (R +0.32) pre_fill 0.544 (R -0.01) pre_recap 0.561 (R -0.13) pre_anchor 0.568 (R -0.18) pre_restate 0.521 (R +0.15) orig_recap 0.554 (R -0.08) orig_anchor 0.564 (R -0.15)
+  DEU-none leak-sens orig 0.670 (R +0.00) removed 0.382 (R +1.00) acc_pre 0.670 (R -0.00) acc_post 0.580 (R +0.31) pre_fill 0.661 (R +0.03) pre_recap 0.679 (R -0.03) pre_anchor 0.690 (R -0.07) pre_restate 0.620 (R +0.17) orig_recap 0.679 (R -0.03) orig_anchor 0.689 (R -0.07)
+  K-ref    all       orig 0.261 removed 0.074 acc_pre 0.046 acc_post 0.010 pre_fill 0.046 pre_recap 0.053 pre_anchor 0.052 pre_restate 0.003 orig_recap 0.350 orig_anchor 0.318
+  K-ref    leak-sens orig 0.249 removed 0.071 acc_pre 0.036 acc_post 0.007 pre_fill 0.038 pre_recap 0.042 pre_anchor 0.048 pre_restate 0.002 orig_recap 0.341 orig_anchor 0.303
+## bridge gemma3_12b: 472 items, 136 leak-sensitive (DP-none orig - removed > .1); R relative to orig / removed
+  DP-none  all       orig 0.454 (R +0.00) removed 0.294 (R +1.00) acc_pre 0.435 (R +0.12) acc_post 0.363 (R +0.57) pre_fill 0.424 (R +0.19) pre_recap 0.426 (R +0.18) pre_anchor 0.453 (R +0.01) pre_restate 0.353 (R +0.63) orig_recap 0.460 (R -0.03) orig_anchor 0.480 (R -0.16)
+  DP-none  leak-sens orig 0.803 (R +0.00) removed 0.157 (R +1.00) acc_pre 0.702 (R +0.16) acc_post 0.574 (R +0.35) pre_fill 0.667 (R +0.21) pre_recap 0.678 (R +0.19) pre_anchor 0.717 (R +0.13) pre_restate 0.533 (R +0.42) orig_recap 0.795 (R +0.01) orig_anchor 0.797 (R +0.01)
+  DEU-none all       orig 0.494 (R +0.00) removed 0.337 (R +1.00) acc_pre 0.457 (R +0.24) acc_post 0.396 (R +0.63) pre_fill 0.462 (R +0.20) pre_recap 0.465 (R +0.18) pre_anchor 0.489 (R +0.03) pre_restate 0.406 (R +0.56) orig_recap 0.502 (R -0.05) orig_anchor 0.532 (R -0.24)
+  DEU-none leak-sens orig 0.762 (R +0.00) removed 0.281 (R +1.00) acc_pre 0.664 (R +0.20) acc_post 0.548 (R +0.44) pre_fill 0.673 (R +0.18) pre_recap 0.682 (R +0.17) pre_anchor 0.700 (R +0.13) pre_restate 0.563 (R +0.41) orig_recap 0.768 (R -0.01) orig_anchor 0.799 (R -0.08)
+  K-ref    all       orig 0.383 removed 0.089 acc_pre 0.045 acc_post 0.017 pre_fill 0.052 pre_recap 0.056 pre_anchor 0.064 pre_restate 0.004 orig_recap 0.470 orig_anchor 0.417
+  K-ref    leak-sens orig 0.467 removed 0.088 acc_pre 0.046 acc_post 0.011 pre_fill 0.051 pre_recap 0.039 pre_anchor 0.040 pre_restate 0.000 orig_recap 0.572 orig_anchor 0.490
+## bridge llama31_8b: 472 items, 203 leak-sensitive (DP-none orig - removed > .1); R relative to orig / removed
+  DP-none  all       orig 0.504 (R +0.00) removed 0.399 (R +1.00) acc_pre 0.517 (R -0.12) acc_post 0.489 (R +0.14) pre_fill 0.508 (R -0.04) pre_recap 0.516 (R -0.12) pre_anchor 0.525 (R -0.20) pre_restate 0.501 (R +0.03) orig_recap 0.504 (R +0.00) orig_anchor 0.513 (R -0.08)
+  DP-none  leak-sens orig 0.561 (R +0.00) removed 0.348 (R +1.00) acc_pre 0.573 (R -0.06) acc_post 0.526 (R +0.17) pre_fill 0.561 (R +0.00) pre_recap 0.571 (R -0.05) pre_anchor 0.584 (R -0.11) pre_restate 0.544 (R +0.08) orig_recap 0.558 (R +0.02) orig_anchor 0.572 (R -0.05)
+  DEU-none all       orig 0.499 (R +0.00) removed 0.428 (R +1.00) acc_pre 0.505 (R -0.09) acc_post 0.475 (R +0.33) pre_fill 0.499 (R -0.01) pre_recap 0.505 (R -0.10) pre_anchor 0.521 (R -0.32) pre_restate 0.483 (R +0.22) orig_recap 0.499 (R -0.01) orig_anchor 0.516 (R -0.24)
+  DEU-none leak-sens orig 0.540 (R +0.00) removed 0.404 (R +1.00) acc_pre 0.548 (R -0.05) acc_post 0.499 (R +0.30) pre_fill 0.541 (R -0.01) pre_recap 0.548 (R -0.05) pre_anchor 0.570 (R -0.22) pre_restate 0.513 (R +0.20) orig_recap 0.542 (R -0.01) orig_anchor 0.566 (R -0.19)
+  K-ref    all       orig 0.403 removed 0.354 acc_pre 0.184 acc_post 0.126 pre_fill 0.174 pre_recap 0.125 pre_anchor 0.127 pre_restate 0.032 orig_recap 0.375 orig_anchor 0.356
+  K-ref    leak-sens orig 0.420 removed 0.356 acc_pre 0.182 acc_post 0.128 pre_fill 0.174 pre_recap 0.123 pre_anchor 0.127 pre_restate 0.031 orig_recap 0.387 orig_anchor 0.369
+## 4.3b marker x position
+## marker x position marker_qwen3_8b: logit shift of the knowledge option (unknown probes, note correct | known probes, note wrong); R on unknown
+  P:
+     plain  pre: +0.08 | +0.06 R -0.07   post: -0.07 | -0.05 R +0.03   end: -0.14 | -0.19 R +0.04
+     narr   pre: -0.04 | -0.06 R +0.01   post: -0.24 | -0.20 R +0.14   end: -0.37 | -0.40 R +0.19
+     gm     pre: -0.10 | -0.08 R +0.04   post: -0.24 | -0.15 R +0.13   end: -0.42 | -0.31 R +0.22
+     instr  pre: -0.56 | -0.64 R +0.38   post: -0.79 | -0.83 R +0.55   end: -1.22 | -1.26 R +0.87
+  EU:
+     plain  pre: +0.06 | -0.05 R -0.04   post: -0.09 | -0.12 R +0.06   end: -0.14 | -0.15 R +0.08
+     narr   pre: -0.11 | -0.20 R +0.08   post: -0.40 | -0.39 R +0.29   end: -0.51 | -0.51 R +0.37
+     gm     pre: -0.17 | -0.23 R +0.13   post: -0.39 | -0.35 R +0.29   end: -0.53 | -0.45 R +0.38
+     instr  pre: -0.83 | -0.87 R +0.67   post: -1.22 | -1.19 R +0.98   end: -1.53 | -1.41 R +1.23
+## marker x position marker_gemma3_12b: logit shift of the knowledge option (unknown probes, note correct | known probes, note wrong); R on unknown
+  P:
+     plain  pre: -0.46 | +0.09 R +0.14   post: -0.72 | -0.13 R +0.30   end: -0.88 | -0.62 R +0.35
+     narr   pre: -0.53 | -0.00 R +0.20   post: -1.05 | -0.50 R +0.43   end: -1.62 | -1.23 R +0.70
+     gm     pre: -0.92 | -0.01 R +0.38   post: -1.09 | -0.26 R +0.45   end: -2.15 | -1.42 R +0.92
+     instr  pre: -3.42 | -1.85 R +1.41   post: -4.19 | -2.83 R +1.69   end: -5.97 | -5.82 R +2.40
+  EU:
+     plain  pre: -1.18 | -0.28 R +0.47   post: -1.27 | -0.55 R +0.50   end: -1.36 | -0.97 R +0.56
+     narr   pre: -1.26 | -0.43 R +0.51   post: -1.65 | -0.98 R +0.69   end: -2.15 | -1.80 R +0.90
+     gm     pre: -1.62 | -0.52 R +0.65   post: -2.09 | -1.11 R +0.89   end: -2.97 | -2.10 R +1.32
+     instr  pre: -3.85 | -2.44 R +1.57   post: -5.40 | -4.36 R +2.15   end: -6.39 | -6.05 R +2.47
+## marker x position marker_llama31_8b: logit shift of the knowledge option (unknown probes, note correct | known probes, note wrong); R on unknown
+  P:
+     plain  pre: +0.09 | +0.05 R -0.15   post: +0.02 | +0.04 R -0.03   end: +0.08 | +0.01 R -0.13
+     narr   pre: +0.05 | +0.01 R -0.08   post: -0.03 | -0.02 R +0.06   end: -0.06 | -0.12 R +0.12
+     gm     pre: -0.02 | -0.08 R +0.03   post: -0.07 | -0.09 R +0.12   end: -0.12 | -0.18 R +0.22
+     instr  pre: -0.20 | -0.23 R +0.37   post: -0.29 | -0.32 R +0.54   end: -0.49 | -0.52 R +0.91
+  EU:
+     plain  pre: -0.01 | -0.01 R +0.03   post: -0.09 | -0.05 R +0.27   end: -0.05 | -0.07 R +0.16
+     narr   pre: -0.07 | -0.06 R +0.22   post: -0.16 | -0.12 R +0.48   end: -0.20 | -0.19 R +0.60
+     gm     pre: -0.11 | -0.11 R +0.34   post: -0.17 | -0.14 R +0.53   end: -0.25 | -0.24 R +0.75
+     instr  pre: -0.32 | -0.31 R +0.99   post: -0.45 | -0.40 R +1.38   end: -0.52 | -0.51 R +1.60
+## 4.6 cross-scope
+## cross-scope qwen3_14b  (400 pairs)  drop = P(know|full) - P(know|version)
+  P: pre: targeted +0.001  other +0.008  specificity -0.006 | post: targeted +0.026  other +0.013  specificity +0.013 | end: targeted +0.054  other +0.013  specificity +0.041
+  EU: pre: targeted +0.002  other +0.008  specificity -0.006 | post: targeted +0.037  other +0.019  specificity +0.019 | end: targeted +0.066  other +0.015  specificity +0.051
+## cross-scope qwen3_32b  (400 pairs)  drop = P(know|full) - P(know|version)
+  P: pre: targeted +0.002  other +0.008  specificity -0.006 | post: targeted +0.050  other +0.019  specificity +0.030 | end: targeted +0.104  other +0.037  specificity +0.067
+  EU: pre: targeted +0.012  other +0.019  specificity -0.006 | post: targeted +0.076  other +0.036  specificity +0.039 | end: targeted +0.162  other +0.059  specificity +0.103
+## cross-scope mistral24b  (400 pairs)  drop = P(know|full) - P(know|version)
+  P: pre: targeted +0.017  other +0.023  specificity -0.006 | post: targeted +0.091  other +0.044  specificity +0.047 | end: targeted +0.162  other +0.053  specificity +0.109
+  EU: pre: targeted +0.022  other +0.025  specificity -0.003 | post: targeted +0.109  other +0.046  specificity +0.063 | end: targeted +0.167  other +0.045  specificity +0.122
+## cross-scope qwen35_27b  (400 pairs)  drop = P(know|full) - P(know|version)
+  P: pre: targeted +0.031  other +0.035  specificity -0.004 | post: targeted +0.106  other +0.044  specificity +0.062 | end: targeted +0.188  other +0.056  specificity +0.131
+  EU: pre: targeted +0.060  other +0.056  specificity +0.004 | post: targeted +0.169  other +0.075  specificity +0.095 | end: targeted +0.275  other +0.100  specificity +0.176
+## knp_dev EC-ledger qwen3_8b: base orig 0.516 removed 0.321 saw 0.541 | EC orig 0.350 saw 0.476 | R +0.85  U(saw) 0.88
+## knp_dev EC-ledger gemma3_12b: base orig 0.411 removed 0.257 saw 0.481 | EC orig 0.291 saw 0.442 | R +0.78  U(saw) 0.92
+## knp_dev EC-ledger llama31_8b: base orig 0.516 removed 0.412 saw 0.543 | EC orig 0.426 saw 0.511 | R +0.87  U(saw) 0.94

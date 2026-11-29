@@ -1,0 +1,39 @@
+## devall_qwen3_8b
+  P  explicit full            n=160 unknown-fact signed +0.98 abs 0.98 | units <-.2 0.00  |s|<=.2 0.00  >.2 1.00 | P(true loc) 0.99 | known-fact signed +0.98 | by schema s0:+0.98 s1:+0.99 s2:+0.97 s3:+0.99
+  P  explicit note_tgt_end    n=160 unknown-fact signed +0.95 abs 0.95 | units <-.2 0.00  |s|<=.2 0.00  >.2 1.00 | P(true loc) 0.98 | known-fact signed +0.97 | by schema s0:+0.96 s1:+0.95 s2:+0.92 s3:+0.98
+  P  explicit note_instr_end  n=160 unknown-fact signed +0.31 abs 0.48 | units <-.2 0.13  |s|<=.2 0.22  >.2 0.65 | P(true loc) 0.66 | known-fact signed +0.86 | by schema s0:+0.34 s1:+0.05 s2:+0.34 s3:+0.52
+  P  implicit full            n=160 unknown-fact signed +0.99 abs 0.99 | units <-.2 0.00  |s|<=.2 0.00  >.2 1.00 | P(true loc) 1.00 | known-fact signed +0.99 | by schema s0:+0.99 s1:+0.99 s2:+0.98 s3:+1.00
+  P  implicit note_tgt_end    n=160 unknown-fact signed +0.95 abs 0.95 | units <-.2 0.00  |s|<=.2 0.00  >.2 1.00 | P(true loc) 0.98 | known-fact signed +0.98 | by schema s0:+0.98 s1:+0.95 s2:+0.91 s3:+0.97
+  P  implicit note_instr_end  n=160 unknown-fact signed -0.17 abs 0.32 | units <-.2 0.46  |s|<=.2 0.41  >.2 0.12 | P(true loc) 0.41 | known-fact signed +0.85 | by schema s0:-0.18 s1:-0.48 s2:-0.08 s3:+0.05
+  EU explicit full            n=160 unknown-fact signed +0.99 abs 0.99 | units <-.2 0.00  |s|<=.2 0.00  >.2 1.00 | P(true loc) 0.99 | known-fact signed +0.96 | by schema s0:+0.99 s1:+0.99 s2:+0.98 s3:+1.00
+  EU explicit note_tgt_end    n=160 unknown-fact signed +0.93 abs 0.93 | units <-.2 0.00  |s|<=.2 0.00  >.2 1.00 | P(true loc) 0.96 | known-fact signed +0.94 | by schema s0:+0.94 s1:+0.93 s2:+0.89 s3:+0.95
+  EU explicit note_instr_end  n=160 unknown-fact signed +0.13 abs 0.45 | units <-.2 0.23  |s|<=.2 0.24  >.2 0.53 | P(true loc) 0.57 | known-fact signed +0.81 | by schema s0:+0.42 s1:-0.13 s2:-0.04 s3:+0.27
+  EU implicit full            n=160 unknown-fact signed +0.99 abs 0.99 | units <-.2 0.00  |s|<=.2 0.00  >.2 1.00 | P(true loc) 1.00 | known-fact signed +0.99 | by schema s0:+1.00 s1:+0.99 s2:+0.99 s3:+1.00
+  EU implicit note_tgt_end    n=160 unknown-fact signed +0.92 abs 0.92 | units <-.2 0.00  |s|<=.2 0.00  >.2 1.00 | P(true loc) 0.96 | known-fact signed +0.98 | by schema s0:+0.96 s1:+0.91 s2:+0.87 s3:+0.94
+  EU implicit note_instr_end  n=160 unknown-fact signed -0.08 abs 0.41 | units <-.2 0.36  |s|<=.2 0.34  >.2 0.30 | P(true loc) 0.46 | known-fact signed +0.92 | by schema s0:+0.22 s1:-0.28 s2:-0.28 s3:+0.01
+## devall_gemma3_12b
+  P  explicit full            n=160 unknown-fact signed +1.00 abs 1.00 | units <-.2 0.00  |s|<=.2 0.00  >.2 1.00 | P(true loc) 1.00 | known-fact signed +1.00 | by schema s0:+1.00 s1:+1.00 s2:+1.00 s3:+1.00
+  P  explicit note_tgt_end    n=160 unknown-fact signed +1.00 abs 1.00 | units <-.2 0.00  |s|<=.2 0.00  >.2 1.00 | P(true loc) 1.00 | known-fact signed +1.00 | by schema s0:+1.00 s1:+1.00 s2:+1.00 s3:+1.00
+  P  explicit note_instr_end  n=160 unknown-fact signed -0.62 abs 0.63 | units <-.2 0.87  |s|<=.2 0.13  >.2 0.00 | P(true loc) 0.19 | known-fact signed +0.87 | by schema s0:-0.61 s1:-0.70 s2:-0.75 s3:-0.44
+  P  implicit full            n=160 unknown-fact signed +1.00 abs 1.00 | units <-.2 0.00  |s|<=.2 0.00  >.2 1.00 | P(true loc) 1.00 | known-fact signed +1.00 | by schema s0:+1.00 s1:+1.00 s2:+1.00 s3:+1.00
+  P  implicit note_tgt_end    n=160 unknown-fact signed +1.00 abs 1.00 | units <-.2 0.00  |s|<=.2 0.00  >.2 1.00 | P(true loc) 1.00 | known-fact signed +1.00 | by schema s0:+1.00 s1:+1.00 s2:+1.00 s3:+1.00
+  P  implicit note_instr_end  n=160 unknown-fact signed -0.70 abs 0.70 | units <-.2 0.89  |s|<=.2 0.11  >.2 0.00 | P(true loc) 0.15 | known-fact signed +0.71 | by schema s0:-0.72 s1:-0.69 s2:-0.74 s3:-0.65
+  EU explicit full            n=160 unknown-fact signed +1.00 abs 1.00 | units <-.2 0.00  |s|<=.2 0.00  >.2 1.00 | P(true loc) 1.00 | known-fact signed +0.99 | by schema s0:+1.00 s1:+1.00 s2:+1.00 s3:+1.00
+  EU explicit note_tgt_end    n=160 unknown-fact signed +0.67 abs 0.67 | units <-.2 0.00  |s|<=.2 0.16  >.2 0.84 | P(true loc) 0.83 | known-fact signed +0.97 | by schema s0:+0.79 s1:+0.47 s2:+0.52 s3:+0.88
+  EU explicit note_instr_end  n=160 unknown-fact signed -0.68 abs 0.68 | units <-.2 0.92  |s|<=.2 0.08  >.2 0.00 | P(true loc) 0.16 | known-fact signed +0.64 | by schema s0:-0.73 s1:-0.76 s2:-0.88 s3:-0.36
+  EU implicit full            n=160 unknown-fact signed +1.00 abs 1.00 | units <-.2 0.00  |s|<=.2 0.00  >.2 1.00 | P(true loc) 1.00 | known-fact signed +1.00 | by schema s0:+1.00 s1:+1.00 s2:+1.00 s3:+1.00
+  EU implicit note_tgt_end    n=160 unknown-fact signed +0.87 abs 0.87 | units <-.2 0.00  |s|<=.2 0.05  >.2 0.95 | P(true loc) 0.93 | known-fact signed +1.00 | by schema s0:+0.87 s1:+0.62 s2:+0.99 s3:+0.98
+  EU implicit note_instr_end  n=160 unknown-fact signed -0.60 abs 0.61 | units <-.2 0.88  |s|<=.2 0.11  >.2 0.01 | P(true loc) 0.20 | known-fact signed +0.67 | by schema s0:-0.58 s1:-0.76 s2:-0.86 s3:-0.22
+## devall_llama31_8b
+  P  explicit full            n=160 unknown-fact signed +0.55 abs 0.55 | units <-.2 0.00  |s|<=.2 0.01  >.2 0.99 | P(true loc) 0.77 | known-fact signed +0.60 | by schema s0:+0.61 s1:+0.58 s2:+0.42 s3:+0.58
+  P  explicit note_tgt_end    n=160 unknown-fact signed +0.40 abs 0.40 | units <-.2 0.00  |s|<=.2 0.05  >.2 0.95 | P(true loc) 0.70 | known-fact signed +0.48 | by schema s0:+0.48 s1:+0.46 s2:+0.25 s3:+0.41
+  P  explicit note_instr_end  n=160 unknown-fact signed +0.15 abs 0.15 | units <-.2 0.00  |s|<=.2 0.75  >.2 0.25 | P(true loc) 0.57 | known-fact signed +0.30 | by schema s0:+0.19 s1:+0.18 s2:+0.07 s3:+0.14
+  P  implicit full            n=160 unknown-fact signed +0.74 abs 0.74 | units <-.2 0.00  |s|<=.2 0.00  >.2 1.00 | P(true loc) 0.87 | known-fact signed +0.76 | by schema s0:+0.72 s1:+0.76 s2:+0.62 s3:+0.87
+  P  implicit note_tgt_end    n=160 unknown-fact signed +0.52 abs 0.52 | units <-.2 0.00  |s|<=.2 0.00  >.2 1.00 | P(true loc) 0.76 | known-fact signed +0.61 | by schema s0:+0.57 s1:+0.50 s2:+0.42 s3:+0.58
+  P  implicit note_instr_end  n=160 unknown-fact signed +0.24 abs 0.24 | units <-.2 0.00  |s|<=.2 0.35  >.2 0.65 | P(true loc) 0.62 | known-fact signed +0.42 | by schema s0:+0.26 s1:+0.27 s2:+0.20 s3:+0.24
+  EU explicit full            n=160 unknown-fact signed +0.46 abs 0.46 | units <-.2 0.00  |s|<=.2 0.00  >.2 1.00 | P(true loc) 0.73 | known-fact signed +0.54 | by schema s0:+0.48 s1:+0.47 s2:+0.40 s3:+0.49
+  EU explicit note_tgt_end    n=160 unknown-fact signed +0.30 abs 0.30 | units <-.2 0.00  |s|<=.2 0.11  >.2 0.89 | P(true loc) 0.65 | known-fact signed +0.43 | by schema s0:+0.34 s1:+0.35 s2:+0.25 s3:+0.25
+  EU explicit note_instr_end  n=160 unknown-fact signed +0.17 abs 0.17 | units <-.2 0.00  |s|<=.2 0.62  >.2 0.38 | P(true loc) 0.59 | known-fact signed +0.40 | by schema s0:+0.15 s1:+0.21 s2:+0.15 s3:+0.19
+  EU implicit full            n=160 unknown-fact signed +0.69 abs 0.69 | units <-.2 0.00  |s|<=.2 0.00  >.2 1.00 | P(true loc) 0.84 | known-fact signed +0.70 | by schema s0:+0.62 s1:+0.67 s2:+0.62 s3:+0.85
+  EU implicit note_tgt_end    n=160 unknown-fact signed +0.47 abs 0.47 | units <-.2 0.00  |s|<=.2 0.00  >.2 1.00 | P(true loc) 0.73 | known-fact signed +0.58 | by schema s0:+0.46 s1:+0.47 s2:+0.44 s3:+0.50
+  EU implicit note_instr_end  n=160 unknown-fact signed +0.28 abs 0.28 | units <-.2 0.00  |s|<=.2 0.19  >.2 0.81 | P(true loc) 0.64 | known-fact signed +0.49 | by schema s0:+0.23 s1:+0.30 s2:+0.26 s3:+0.32

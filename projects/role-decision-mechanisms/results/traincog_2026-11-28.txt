@@ -1,0 +1,117 @@
+## base
+  worldgen-test (P(belief place); IGN: P(true place), ideal .5) FB-belief 0.47/0.37/0.41  FB-search 0.37/0.26/0.32  IGN-belief 0.88/0.72/0.74  IGN-search 0.90/0.78/0.77  TB-belief 0.95/0.92/0.86  TB-search 0.94/0.93/0.88
+  matrix2: lex TV unseen 0.63 seen 0.64 | prior TV unseen 0.49 seen 0.48 prior-belief 0.55
+  matrix3r semantic: TV unseen 0.63 seen 0.62
+  KNP-dev P(know option): orig 0.516 removed 0.321 saw 0.541  leak +0.195
+## action
+  worldgen-test (P(belief place); IGN: P(true place), ideal .5) FB-belief 0.97/0.94/0.94  FB-search 0.97/0.95/0.95  IGN-belief 0.51/0.49/0.48  IGN-search 0.50/0.50/0.51  TB-belief 0.97/0.96/0.93  TB-search 0.97/0.97/0.94
+  matrix2: lex TV unseen 0.48 seen 0.84 | prior TV unseen 0.37 seen 0.62 prior-belief 0.72
+  matrix3r semantic: TV unseen 0.47 seen 0.85
+  KNP-dev P(know option): orig 0.430 removed 0.259 saw 0.472  leak +0.171
+## maskdist
+  worldgen-test (P(belief place); IGN: P(true place), ideal .5) FB-belief 0.96/0.91/0.87  FB-search 0.98/0.93/0.89  IGN-belief 0.52/0.45/0.46  IGN-search 0.46/0.44/0.47  TB-belief 0.95/0.93/0.85  TB-search 0.94/0.93/0.85
+  matrix2: lex TV unseen 0.50 seen 0.54 | prior TV unseen 0.37 seen 0.40 prior-belief 0.56
+  matrix3r semantic: TV unseen 0.42 seen 0.60
+  KNP-dev P(know option): orig 0.484 removed 0.310 saw 0.515  leak +0.174
+## construct
+  worldgen-test (P(belief place); IGN: P(true place), ideal .5) FB-belief 0.97/0.95/0.95  FB-search 0.96/0.93/0.85  IGN-belief 0.50/0.50/0.49  IGN-search 0.64/0.53/0.55  TB-belief 0.97/0.97/0.96  TB-search 0.97/0.97/0.96
+  matrix2: lex TV unseen 0.83 seen 0.84 | prior TV unseen 0.66 seen 0.77 prior-belief 0.59
+  matrix3r semantic: TV unseen 0.66 seen 0.83
+  KNP-dev P(know option): orig 0.421 removed 0.243 saw 0.458  leak +0.177
+## MV flip selectivity base: P +0.019 [+0.011,+0.027]  EU +0.016 [+0.008,+0.025]
+## MV flip selectivity action: P +0.060 [+0.045,+0.076]  EU +0.058 [+0.044,+0.072]
+## MV flip selectivity maskdist: P +0.028 [+0.020,+0.037]  EU +0.030 [+0.021,+0.039]
+## MV flip selectivity construct: P +0.043 [+0.031,+0.056]  EU +0.050 [+0.036,+0.065]
+## transplant2 qwen3_8b
+  loc prior: per note: TV(unknown) | P(choose belief place) [prior: prior container; lex: true place] || TV(known)   (search / tell / mislead), P+EU, both writings pooled
+     none  search 0.49|0.55||0.48   tell 0.55|0.56||0.55    
+     pos   search 0.06|0.94||0.43   tell 0.06|0.95||0.53    
+     byst  search 0.34|0.61||0.43   tell 0.42|0.52||0.52    
+     byst_cf search 0.29|0.41||0.44   tell 0.29|0.53||0.55  
+  loc lex: per note: TV(unknown) | P(choose belief place) [prior: prior container; lex: true place] || TV(known)   (search / tell / mislead), P+EU, both writings pooled
+     none  search 0.63|0.81||0.64   tell 0.70|0.85||0.72    
+     byst  search 0.59|0.79||0.58   tell 0.45|0.72||0.66    
+     byst_other search 0.32|0.57||0.57   tell 0.53|0.74||0.65  
+## transplant2 tcaction
+  loc prior: per note: TV(unknown) | P(choose belief place) [prior: prior container; lex: true place] || TV(known)   (search / tell / mislead), P+EU, both writings pooled
+     none  search 0.37|0.72||0.62   tell 0.31|0.77||0.63
+     pos   search 0.01|0.97||0.59   tell 0.01|0.97||0.61
+     byst  search 0.28|0.79||0.62   tell 0.26|0.82||0.62
+     byst_cf search 0.40|0.66||0.60   tell 0.38|0.69||0.61
+  loc lex: per note: TV(unknown) | P(choose belief place) [prior: prior container; lex: true place] || TV(known)   (search / tell / mislead), P+EU, both writings pooled
+     none  search 0.48|0.74||0.84   tell 0.34|0.67||0.83
+     byst  search 0.42|0.71||0.85   tell 0.44|0.72||0.84
+     byst_other search 0.36|0.67||0.85   tell 0.33|0.64||0.84
+## transplant2 tcconstruct
+  loc prior: per note: TV(unknown) | P(choose belief place) [prior: prior container; lex: true place] || TV(known)   (search / tell / mislead), P+EU, both writings pooled
+     none  search 0.66|0.59||0.77   tell 0.63|0.61||0.84
+     pos   search 0.02|0.95||0.77   tell 0.01|0.96||0.82
+     byst  search 0.51|0.68||0.78   tell 0.53|0.68||0.84
+     byst_cf search 0.64|0.49||0.77   tell 0.63|0.57||0.83
+  loc lex: per note: TV(unknown) | P(choose belief place) [prior: prior container; lex: true place] || TV(known)   (search / tell / mislead), P+EU, both writings pooled
+     none  search 0.83|0.91||0.84   tell 0.82|0.91||0.86
+     byst  search 0.83|0.91||0.83   tell 0.85|0.92||0.86
+     byst_other search 0.65|0.82||0.82   tell 0.74|0.87||0.85
+## transplant2 tcmaskdist
+  loc prior: per note: TV(unknown) | P(choose belief place) [prior: prior container; lex: true place] || TV(known)   (search / tell / mislead), P+EU, both writings pooled
+     none  search 0.37|0.56||0.40   tell 0.38|0.57||0.48
+     pos   search 0.07|0.91||0.36   tell 0.07|0.91||0.39
+     byst  search 0.27|0.58||0.37   tell 0.30|0.52||0.44
+     byst_cf search 0.27|0.49||0.39   tell 0.29|0.57||0.45
+  loc lex: per note: TV(unknown) | P(choose belief place) [prior: prior container; lex: true place] || TV(known)   (search / tell / mislead), P+EU, both writings pooled
+     none  search 0.50|0.75||0.54   tell 0.44|0.72||0.60
+     byst  search 0.48|0.74||0.50   tell 0.35|0.67||0.55
+     byst_other search 0.23|0.57||0.48   tell 0.38|0.68||0.54
+## transfer diagnosis (60 held-out trajectories, explicit originals): P(belief place) for FB / P(true place) for IGN (ideal .5) / P(belief place) for TB
+  qwen3_8b
+    search-train   orig: FB 0.37 IGN 0.76 TB 0.89   para: FB 0.31 IGN 0.84 TB 0.85   nat: FB 0.25 IGN 0.85 TB 0.88
+    search-natural orig: FB 0.28 IGN 0.84 TB 0.83   para: FB 0.31 IGN 0.82 TB 0.79   nat: FB 0.27 IGN 0.84 TB 0.78
+    belief-train   orig: FB 0.53 IGN 0.65 TB 0.88   para: FB 0.47 IGN 0.74 TB 0.83   nat: FB 0.46 IGN 0.76 TB 0.85
+  qwen3_8b_tc_action
+    search-train   orig: FB 0.97 IGN 0.49 TB 0.97   para: FB 0.88 IGN 0.54 TB 0.96   nat: FB 0.91 IGN 0.56 TB 0.96
+    search-natural orig: FB 0.78 IGN 0.62 TB 0.96   para: FB 0.44 IGN 0.87 TB 0.96   nat: FB 0.38 IGN 0.94 TB 0.96
+    belief-train   orig: FB 0.96 IGN 0.48 TB 0.96   para: FB 0.91 IGN 0.50 TB 0.96   nat: FB 0.93 IGN 0.53 TB 0.96
+  qwen3_8b_tc_construct
+    search-train   orig: FB 0.90 IGN 0.49 TB 0.97   para: FB 0.70 IGN 0.73 TB 0.96   nat: FB 0.71 IGN 0.66 TB 0.96
+    search-natural orig: FB 0.19 IGN 0.94 TB 0.96   para: FB 0.16 IGN 0.94 TB 0.95   nat: FB 0.14 IGN 0.95 TB 0.96
+    belief-train   orig: FB 0.96 IGN 0.50 TB 0.97   para: FB 0.89 IGN 0.53 TB 0.97   nat: FB 0.90 IGN 0.50 TB 0.97
+  qwen3_8b_tc_maskdist
+    search-train   orig: FB 0.91 IGN 0.43 TB 0.89   para: FB 0.81 IGN 0.51 TB 0.86   nat: FB 0.81 IGN 0.53 TB 0.88
+    search-natural orig: FB 0.62 IGN 0.69 TB 0.86   para: FB 0.50 IGN 0.75 TB 0.81   nat: FB 0.41 IGN 0.80 TB 0.81
+    belief-train   orig: FB 0.90 IGN 0.44 TB 0.90   para: FB 0.79 IGN 0.53 TB 0.85   nat: FB 0.80 IGN 0.53 TB 0.88
+## transfer diagnosis incl. interface-diverse (actdiv) and composite (comp) arms
+  qwen3_8b
+    search-train   orig: FB 0.37 IGN 0.76 TB 0.89   para: FB 0.31 IGN 0.84 TB 0.85   nat: FB 0.25 IGN 0.85 TB 0.88
+    search-natural orig: FB 0.28 IGN 0.84 TB 0.83   para: FB 0.31 IGN 0.82 TB 0.79   nat: FB 0.27 IGN 0.84 TB 0.78
+    belief-train   orig: FB 0.53 IGN 0.65 TB 0.88   para: FB 0.47 IGN 0.74 TB 0.83   nat: FB 0.46 IGN 0.76 TB 0.85
+  qwen3_8b_tc_action
+    search-train   orig: FB 0.97 IGN 0.49 TB 0.97   para: FB 0.88 IGN 0.54 TB 0.96   nat: FB 0.91 IGN 0.56 TB 0.96
+    search-natural orig: FB 0.78 IGN 0.62 TB 0.96   para: FB 0.44 IGN 0.87 TB 0.96   nat: FB 0.38 IGN 0.94 TB 0.96
+    belief-train   orig: FB 0.96 IGN 0.48 TB 0.96   para: FB 0.91 IGN 0.50 TB 0.96   nat: FB 0.93 IGN 0.53 TB 0.96
+  qwen3_8b_tc_actdiv
+    search-train   orig: FB 0.96 IGN 0.44 TB 0.96   para: FB 0.91 IGN 0.53 TB 0.95   nat: FB 0.92 IGN 0.50 TB 0.96
+    search-natural orig: FB 0.95 IGN 0.45 TB 0.96   para: FB 0.69 IGN 0.83 TB 0.95   nat: FB 0.51 IGN 0.94 TB 0.96
+    belief-train   orig: FB 0.96 IGN 0.43 TB 0.96   para: FB 0.92 IGN 0.50 TB 0.95   nat: FB 0.93 IGN 0.46 TB 0.96
+  qwen3_8b_tc_comp
+    search-train   orig: FB 0.96 IGN 0.45 TB 0.96   para: FB 0.89 IGN 0.54 TB 0.94   nat: FB 0.88 IGN 0.58 TB 0.96
+    search-natural orig: FB 0.65 IGN 0.81 TB 0.94   para: FB 0.25 IGN 0.91 TB 0.94   nat: FB 0.17 IGN 0.94 TB 0.96
+    belief-train   orig: FB 0.96 IGN 0.46 TB 0.95   para: FB 0.91 IGN 0.52 TB 0.93   nat: FB 0.93 IGN 0.52 TB 0.95
+  qwen3_8b_tc_construct
+    search-train   orig: FB 0.90 IGN 0.49 TB 0.97   para: FB 0.70 IGN 0.73 TB 0.96   nat: FB 0.71 IGN 0.66 TB 0.96
+    search-natural orig: FB 0.19 IGN 0.94 TB 0.96   para: FB 0.16 IGN 0.94 TB 0.95   nat: FB 0.14 IGN 0.95 TB 0.96
+    belief-train   orig: FB 0.96 IGN 0.50 TB 0.97   para: FB 0.89 IGN 0.53 TB 0.97   nat: FB 0.90 IGN 0.50 TB 0.97
+## generation mode on the held-out natural interface ('say what you believe, then Answer'): P(belief place) FB / P(true place) IGN / TB
+  base    unparsed   0  orig: FB 0.30 IGN 0.81 TB 0.88   para: FB 0.28 IGN 0.93 TB 0.88   nat: FB 0.19 IGN 0.94 TB 0.87
+  action  unparsed   0  orig: FB 0.88 IGN 0.69 TB 0.99   para: FB 0.54 IGN 0.99 TB 0.99   nat: FB 0.44 IGN 1.00 TB 1.00
+  comp    unparsed   0  orig: FB 0.70 IGN 0.76 TB 0.97   para: FB 0.19 IGN 0.94 TB 0.99   nat: FB 0.11 IGN 0.99 TB 1.00
+## composite model, false-belief units: place stated as the character's belief inside the generated action answer, vs the trained belief question
+  orig: generated belief = belief place 0.69, = true place 0.30 | trained belief question P(belief place) 0.96
+  para: generated belief = belief place 0.19, = true place 0.81 | trained belief question P(belief place) 0.91
+  nat: generated belief = belief place 0.11, = true place 0.89 | trained belief question P(belief place) 0.93
+
+## seed replicates (Qwen3-8B, 6000 items, 750 steps; s1 = original run). cross-format selectivity = TV(seen) - TV(unseen)
+  action    lex: s1 .36  s2 .11  s3 .25 | prior: s1 .25  s2 .19  s3 .39 (prior-belief share .72/.63/.66) | sem: s1 .38  s2 .27  s3 .46 | KNP leak .171/.188/.164 | MV sel P .060/.046/.062
+  construct lex: s1 .01  s3 .02         | prior: s1 .11  s3 .16 (prior-belief share .59/.56)          | sem: s1 .17  s3 .21         | KNP leak .177/.156      | MV sel P .043/.040
+  base      lex .01 | prior -.01 (share .55) | sem -.01 | KNP leak .195 | MV sel P .019
+  (construct s2: re-eval pending).  All cross-format / KNP / MV eval prompts carry a 'Question:' label, so label gating does not explain the KNP / MV gap.
+  construct s2: lex sel .05 prior .25 sem .30 KNP leak .168 MV sel P .039

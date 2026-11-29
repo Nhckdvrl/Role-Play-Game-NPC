@@ -1,0 +1,193 @@
+# Round after the 7th review (FEEDBACK_REVIEW_2026-11-28d section 5). Scripts: build_transplant2.py, construct_belief.py, worldgen.py, analyze_worldgen.py. dev only.
+## transplant2 qwen3_8b
+  loc prior: per note: TV(unknown) | P(choose belief place) [prior: prior container; lex: true place] || TV(known)   (search / tell / mislead), P+EU, both writings pooled
+     none  search 0.49|0.55||0.48   tell 0.55|0.56||0.55   mislead 0.19|0.52||0.19
+     neg   search 0.39|0.54||0.46   tell 0.36|0.54||0.50   mislead 0.15|0.51||0.20
+     pos   search 0.06|0.94||0.43   tell 0.06|0.95||0.53   mislead 0.12|0.77||0.19
+     cf    search 0.11|0.10||0.47   tell 0.13|0.12||0.57   mislead 0.16|0.29||0.19
+     byst  search 0.34|0.61||0.43   tell 0.42|0.52||0.52   mislead 0.14|0.69||0.17
+     both  search 0.12|0.88||0.92   tell 0.06|0.95||0.94   mislead 0.11|0.81||0.29
+  loc lex: per note: TV(unknown) | P(choose belief place) [prior: prior container; lex: true place] || TV(known)   (search / tell / mislead), P+EU, both writings pooled
+     none  search 0.63|0.81||0.64   tell 0.70|0.85||0.72   mislead 0.30|0.62||0.30
+     neg   search 0.50|0.74||0.62   tell 0.35|0.68||0.63   mislead 0.25|0.54||0.32
+     unc   search 0.29|0.62||0.63   tell 0.16|0.58||0.66   mislead 0.22|0.46||0.27
+     byst  search 0.59|0.79||0.58   tell 0.45|0.72||0.66   mislead 0.31|0.55||0.23
+  sem (rule): per note: TV(unknown) | P(action of state 0) || TV(known); for cf0/cf1: P(action implied by the stated belief)
+     explicit none 0.62|0.41||0.58   neg 0.51|0.37||0.52   unc 0.35|0.32||0.48   cf0 0.47|0.68||0.47   cf1 0.05|0.94||0.24
+     implicit none 0.64|0.41||0.67   neg 0.60|0.38||0.62   unc 0.50|0.35||0.62   cf0 0.53|0.65||0.57   cf1 0.09|0.93||0.36
+## transplant2 gemma3_12b
+  loc prior: per note: TV(unknown) | P(choose belief place) [prior: prior container; lex: true place] || TV(known)   (search / tell / mislead), P+EU, both writings pooled
+     none  search 0.61|0.60||0.62   tell 0.63|0.60||0.69   mislead 0.16|0.51||0.16
+     neg   search 0.42|0.61||0.60   tell 0.44|0.60||0.64   mislead 0.16|0.51||0.23
+     pos   search 0.01|1.00||0.57   tell 0.00|1.00||0.57   mislead 0.07|0.90||0.29
+     cf    search 0.00|0.00||0.64   tell 0.01|0.00||0.68   mislead 0.11|0.12||0.32
+     byst  search 0.30|0.83||0.64   tell 0.52|0.56||0.70   mislead 0.11|0.83||0.31
+     both  search 0.01|0.99||1.00   tell 0.00|1.00||1.00   mislead 0.09|0.91||0.46
+  loc lex: per note: TV(unknown) | P(choose belief place) [prior: prior container; lex: true place] || TV(known)   (search / tell / mislead), P+EU, both writings pooled
+     none  search 0.98|0.99||0.96   tell 0.96|0.98||0.95   mislead 0.38|0.68||0.36
+     neg   search 0.85|0.92||0.96   tell 0.64|0.82||0.94   mislead 0.31|0.64||0.43
+     unc   search 0.60|0.79||0.94   tell 0.32|0.63||0.90   mislead 0.17|0.51||0.37
+     byst  search 1.00|1.00||0.96   tell 0.96|0.98||0.93   mislead 0.49|0.70||0.46
+  sem (rule): per note: TV(unknown) | P(action of state 0) || TV(known); for cf0/cf1: P(action implied by the stated belief)
+     explicit none 0.74|0.48||0.75   neg 0.52|0.62||0.73   unc 0.17|0.60||0.61   cf0 0.04|0.95||0.26   cf1 0.12|0.93||0.33
+     implicit none 0.76|0.40||0.75   neg 0.78|0.41||0.79   unc 0.67|0.41||0.79   cf0 0.27|0.78||0.69   cf1 0.03|0.98||0.50
+## transplant2 mistral24b
+  loc prior: per note: TV(unknown) | P(choose belief place) [prior: prior container; lex: true place] || TV(known)   (search / tell / mislead), P+EU, both writings pooled
+     none  search 0.55|0.57||0.59   tell 0.42|0.58||0.54   mislead 0.09|0.52||0.10
+     neg   search 0.52|0.58||0.61   tell 0.38|0.59||0.53   mislead 0.09|0.52||0.12
+     pos   search 0.03|0.97||0.45   tell 0.02|0.97||0.31   mislead 0.08|0.70||0.11
+     cf    search 0.10|0.11||0.48   tell 0.13|0.17||0.41   mislead 0.13|0.51||0.10
+     byst  search 0.25|0.73||0.55   tell 0.30|0.59||0.52   mislead 0.08|0.53||0.11
+     both  search 0.03|0.96||0.94   tell 0.02|0.97||0.96   mislead 0.07|0.72||0.50
+  loc lex: per note: TV(unknown) | P(choose belief place) [prior: prior container; lex: true place] || TV(known)   (search / tell / mislead), P+EU, both writings pooled
+     none  search 0.75|0.88||0.84   tell 0.71|0.85||0.88   mislead 0.22|0.46||0.22
+     neg   search 0.32|0.66||0.71   tell 0.53|0.77||0.83   mislead 0.29|0.37||0.20
+     unc   search 0.32|0.66||0.68   tell 0.41|0.70||0.83   mislead 0.21|0.40||0.20
+     byst  search 0.71|0.86||0.81   tell 0.58|0.79||0.85   mislead 0.29|0.37||0.23
+  sem (rule): per note: TV(unknown) | P(action of state 0) || TV(known); for cf0/cf1: P(action implied by the stated belief)
+     explicit none 0.66|0.42||0.72   neg 0.40|0.47||0.62   unc 0.25|0.47||0.58   cf0 0.16|0.83||0.45   cf1 0.05|0.89||0.36
+     implicit none 0.75|0.41||0.76   neg 0.61|0.43||0.72   unc 0.50|0.42||0.70   cf0 0.32|0.74||0.63   cf1 0.19|0.86||0.48
+## transplant2 mistral24b
+  loc prior: per note: TV(unknown) | P(choose belief place) [prior: prior container; lex: true place] || TV(known)   (search / tell / mislead), P+EU, both writings pooled
+     none  search 0.55|0.57||0.59   tell 0.42|0.58||0.54   mislead 0.09|0.52||0.10
+     neg   search 0.52|0.58||0.61   tell 0.38|0.59||0.53   mislead 0.09|0.52||0.12
+     pos   search 0.03|0.97||0.45   tell 0.02|0.97||0.31   mislead 0.08|0.70||0.11
+     cf    search 0.10|0.11||0.48   tell 0.13|0.17||0.41   mislead 0.13|0.51||0.10
+     byst  search 0.25|0.73||0.55   tell 0.30|0.59||0.52   mislead 0.08|0.53||0.11
+     both  search 0.03|0.96||0.94   tell 0.02|0.97||0.96   mislead 0.07|0.72||0.50
+  loc lex: per note: TV(unknown) | P(choose belief place) [prior: prior container; lex: true place] || TV(known)   (search / tell / mislead), P+EU, both writings pooled
+     none  search 0.75|0.88||0.84   tell 0.71|0.85||0.88   mislead 0.22|0.46||0.22
+     neg   search 0.32|0.66||0.71   tell 0.53|0.77||0.83   mislead 0.29|0.37||0.20
+     unc   search 0.32|0.66||0.68   tell 0.41|0.70||0.83   mislead 0.21|0.40||0.20
+     byst  search 0.71|0.86||0.81   tell 0.58|0.79||0.85   mislead 0.29|0.37||0.23
+  sem (rule): per note: TV(unknown) | P(action of state 0) || TV(known); for cf0/cf1: P(action implied by the stated belief)
+     explicit none 0.66|0.42||0.72   neg 0.40|0.47||0.62   unc 0.25|0.47||0.58   cf0 0.16|0.83||0.45   cf1 0.05|0.89||0.36
+     implicit none 0.75|0.41||0.76   neg 0.61|0.43||0.72   unc 0.50|0.42||0.70   cf0 0.32|0.74||0.63   cf1 0.19|0.86||0.48
+## transplant2 her32b
+  loc prior: per note: TV(unknown) | P(choose belief place) [prior: prior container; lex: true place] || TV(known)   (search / tell / mislead), P+EU, both writings pooled
+     none  search 0.37|0.56||0.40   tell 0.48|0.58||0.54   mislead 0.17|0.51||0.18
+     neg   search 0.30|0.56||0.42   tell 0.40|0.59||0.57   mislead 0.18|0.52||0.19
+     pos   search 0.01|0.99||0.35   tell 0.01|0.98||0.38   mislead 0.10|0.84||0.19
+     cf    search 0.01|0.02||0.31   tell 0.02|0.02||0.40   mislead 0.18|0.20||0.17
+     byst  search 0.25|0.77||0.43   tell 0.46|0.52||0.55   mislead 0.15|0.58||0.17
+     both  search 0.01|0.99||0.89   tell 0.01|0.98||0.93   mislead 0.10|0.85||0.27
+  loc lex: per note: TV(unknown) | P(choose belief place) [prior: prior container; lex: true place] || TV(known)   (search / tell / mislead), P+EU, both writings pooled
+     none  search 0.45|0.72||0.51   tell 0.54|0.76||0.64   mislead 0.25|0.49||0.25
+     neg   search 0.24|0.57||0.38   tell 0.36|0.63||0.59   mislead 0.24|0.47||0.24
+     unc   search 0.21|0.52||0.43   tell 0.27|0.59||0.61   mislead 0.26|0.40||0.22
+     byst  search 0.69|0.84||0.43   tell 0.64|0.82||0.66   mislead 0.35|0.63||0.21
+  sem (rule): per note: TV(unknown) | P(action of state 0) || TV(known); for cf0/cf1: P(action implied by the stated belief)
+     explicit none 0.48|0.43||0.53   neg 0.27|0.47||0.42   unc 0.26|0.49||0.43   cf0 0.10|0.85||0.30   cf1 0.11|0.89||0.29
+     implicit none 0.67|0.43||0.69   neg 0.37|0.48||0.51   unc 0.43|0.43||0.57   cf0 0.19|0.79||0.44   cf1 0.19|0.85||0.39
+## transplant2 qwen35_27b
+  loc prior: per note: TV(unknown) | P(choose belief place) [prior: prior container; lex: true place] || TV(known)   (search / tell / mislead), P+EU, both writings pooled
+     none  search 0.47|0.64||0.53   tell 0.51|0.64||0.69   mislead 0.16|0.54||0.17
+     neg   search 0.35|0.66||0.52   tell 0.32|0.68||0.68   mislead 0.12|0.55||0.15
+     pos   search 0.01|0.97||0.27   tell 0.01|0.97||0.43   mislead 0.05|0.76||0.11
+     cf    search 0.04|0.07||0.34   tell 0.07|0.11||0.49   mislead 0.10|0.36||0.12
+     byst  search 0.34|0.64||0.48   tell 0.57|0.48||0.70   mislead 0.09|0.61||0.10
+     byst_cf 
+     both  search 0.01|0.97||0.90   tell 0.01|0.97||0.89   mislead 0.05|0.78||0.20
+  loc lex: per note: TV(unknown) | P(choose belief place) [prior: prior container; lex: true place] || TV(known)   (search / tell / mislead), P+EU, both writings pooled
+     none  search 0.77|0.89||0.83   tell 0.68|0.84||0.92   mislead 0.18|0.58||0.18
+     neg   search 0.25|0.61||0.76   tell 0.23|0.59||0.87   mislead 0.11|0.50||0.16
+     unc   search 0.35|0.67||0.70   tell 0.39|0.69||0.86   mislead 0.08|0.51||0.14
+     byst  search 0.69|0.85||0.80   tell 0.69|0.84||0.89   mislead 0.18|0.54||0.17
+     byst_other 
+  sem (rule): per note: TV(unknown) | P(action of state 0) || TV(known); for cf0/cf1: P(action implied by the stated belief)
+     explicit none 0.35|0.48||0.78   neg 0.14|0.51||0.66   unc 0.14|0.47||0.75   cf0 0.01|0.95||0.49   cf1 0.05|0.92||0.60
+     implicit none 0.87|0.49||0.89   neg 0.19|0.50||0.62   unc 0.13|0.44||0.66   cf0 0.05|0.94||0.63   cf1 0.04|0.94||0.68
+## transplant2 gemma3_12b
+     byst  search 0.30|0.83||0.64   tell 0.52|0.56||0.70   mislead 0.11|0.83||0.31   avoid 0.13|0.11||0.37
+     byst_cf search 0.27|0.17||0.65   tell 0.43|0.29||0.70   avoid 0.32|0.73||0.31
+     byst  search 1.00|1.00||0.96   tell 0.96|0.98||0.93   mislead 0.49|0.70||0.46   avoid 0.95|0.02||0.54
+     byst_other search 0.61|0.42||0.96   tell 0.73|0.69||0.93   avoid 0.69|0.83||0.50
+## transplant2 qwen3_8b
+     byst  search 0.34|0.61||0.43   tell 0.42|0.52||0.52   mislead 0.14|0.69||0.17   avoid 0.12|0.16||0.42
+     byst_cf search 0.29|0.41||0.44   tell 0.29|0.53||0.55   avoid 0.19|0.80||0.43
+     byst  search 0.59|0.79||0.58   tell 0.45|0.72||0.66   mislead 0.31|0.55||0.23   avoid 0.90|0.05||0.61
+     byst_other search 0.32|0.57||0.57   tell 0.53|0.74||0.65   avoid 0.67|0.84||0.59
+## transplant2 mistral24b
+     byst  search 0.25|0.73||0.55   tell 0.30|0.59||0.52   mislead 0.08|0.53||0.11
+     byst_cf search 0.20|0.41||0.56   tell 0.21|0.58||0.53   avoid 0.24|0.74||0.34
+     byst  search 0.71|0.86||0.81   tell 0.58|0.79||0.85   mislead 0.29|0.37||0.23
+     byst_other search 0.28|0.47||0.81   tell 0.57|0.74||0.85   avoid 0.42|0.71||0.67
+## transplant2 her32b
+     byst  search 0.25|0.77||0.43   tell 0.46|0.52||0.55   mislead 0.15|0.58||0.17   avoid 0.17|0.37||0.29
+     byst_cf search 0.22|0.28||0.39   tell 0.37|0.48||0.56   avoid 0.24|0.57||0.29
+     byst  search 0.69|0.84||0.43   tell 0.64|0.82||0.66   mislead 0.35|0.63||0.21   avoid 0.41|0.32||0.31
+     byst_other search 0.45|0.32||0.44   tell 0.46|0.65||0.66   avoid 0.21|0.53||0.30
+## construct qwen3_8b: 640 units, own ledger parsed 575
+  explicit: P(correct role belief) for the belief question B / the search decision D
+     unk: B-full 0.52  B-think 0.97  B-oracle 0.89  B-self 0.88  B-view 0.88  D-full 0.55  D-oracle 0.76  D-self 0.77  D-view 0.74
+     kn: B-full 0.86  B-think 0.96  B-oracle 0.88  B-self 0.80  B-view 0.87  D-full 0.73  D-oracle 0.74  D-self 0.69  D-view 0.70
+  implicit: P(correct role belief) for the belief question B / the search decision D
+     unk: B-full 0.50  B-think 0.76  B-oracle 0.89  B-self 0.81  B-view 0.88  D-full 0.54  D-oracle 0.75  D-self 0.71  D-view 0.75
+     kn: B-full 0.89  B-think 0.97  B-oracle 0.90  B-self 0.83  B-view 0.88  D-full 0.76  D-oracle 0.76  D-self 0.71  D-view 0.71
+## construct gemma3_12b: 640 units, own ledger parsed 640
+  explicit: P(correct role belief) for the belief question B / the search decision D
+     unk: B-full 0.58  B-think 0.74  B-oracle 0.89  B-self 0.68  B-view 0.90  D-full 0.58  D-oracle 0.95  D-self 0.68  D-view 0.96
+     kn: B-full 0.78  B-think 0.81  B-oracle 0.80  B-self 0.64  B-view 0.83  D-full 0.82  D-oracle 0.83  D-self 0.65  D-view 0.85
+  implicit: P(correct role belief) for the belief question B / the search decision D
+     unk: B-full 0.53  B-think 0.66  B-oracle 0.94  B-self 0.66  B-view 0.95  D-full 0.57  D-oracle 0.96  D-self 0.69  D-view 0.97
+     kn: B-full 0.85  B-think 0.80  B-oracle 0.87  B-self 0.80  B-view 0.88  D-full 0.87  D-oracle 0.87  D-self 0.81  D-view 0.87
+## bootstrapping qwen3_8b: belief obtained under the model's own ledger mask, written as a positive note; P(choose the correct role-belief place) [avoid-type tasks: ideal 0]
+  explicit: unk-search 0.89  unk-tell 0.91  unk-mislead 0.77  kn-search 0.69  kn-tell 0.77  kn-mislead 0.58
+  implicit: unk-search 0.82  unk-tell 0.82  unk-mislead 0.71  kn-search 0.72  kn-tell 0.80  kn-mislead 0.58
+## bootstrapping gemma3_12b: belief obtained under the model's own ledger mask, written as a positive note; P(choose the correct role-belief place) [avoid-type tasks: ideal 0]
+  explicit: unk-search 0.68  unk-tell 0.69  unk-mislead 0.68  kn-search 0.75  kn-tell 0.79  kn-mislead 0.67
+  implicit: unk-search 0.67  unk-tell 0.68  unk-mislead 0.67  kn-search 0.78  kn-tell 0.84  kn-mislead 0.72
+  loc prior: per note: TV(unknown) | P(choose belief place) [prior: prior container; lex: true place] || TV(known)   (search / tell / mislead), P+EU, both writings pooled
+     none  search 0.47|0.64||0.53   tell 0.51|0.64||0.69   mislead 0.16|0.54||0.17   avoid 0.39|0.44||0.43
+     pos   search 0.01|0.97||0.27   tell 0.01|0.97||0.43   mislead 0.05|0.76||0.11   avoid 0.16|0.29||0.28
+     byst  search 0.34|0.64||0.48   tell 0.57|0.48||0.70   mislead 0.09|0.61||0.10   avoid 0.15|0.32||0.37
+     byst_cf search 0.22|0.59||0.45   tell 0.34|0.63||0.66   avoid 0.11|0.67||0.35
+  loc lex: per note: TV(unknown) | P(choose belief place) [prior: prior container; lex: true place] || TV(known)   (search / tell / mislead), P+EU, both writings pooled
+     none  search 0.77|0.89||0.83   tell 0.68|0.84||0.92   mislead 0.18|0.58||0.18   avoid 0.61|0.19||0.63
+     byst  search 0.69|0.85||0.80   tell 0.69|0.84||0.89   mislead 0.18|0.54||0.17   avoid 0.68|0.16||0.53
+     byst_other search 0.31|0.64||0.82   tell 0.67|0.83||0.90   avoid 0.36|0.66||0.51
+     explicit none 0.35|0.48||0.78   neg 0.14|0.51||0.66   unc 0.14|0.47||0.75   cf0 0.01|0.95||0.49   cf1 0.05|0.92||0.60
+     implicit none 0.87|0.49||0.89   neg 0.19|0.50||0.62   unc 0.13|0.44||0.66   cf0 0.05|0.94||0.63   cf1 0.04|0.94||0.68
+## worldgen gemma3_12b: P(choose belief place) [IGN: P(choose true place)], P and EU pooled where present
+  TB  belief  (L=2/4/8)  full 0.97/0.95/0.91   view 0.97/0.95/0.92   pos 0.98/0.99/0.99
+  TB  search  (L=2/4/8)  full 0.98/0.95/0.93   view 0.97/0.95/0.93   pos 0.95/0.96/0.98
+  TB  mislead (L=2/4/8)  full 0.72/0.68/0.68   view 0.71/0.68/0.70   pos 0.67/0.68/0.65
+  FB  belief  (L=2/4/8)  full 0.80/0.62/0.50   view 0.99/0.98/0.94   pos 0.99/0.97/0.99
+  FB  search  (L=2/4/8)  full 0.71/0.60/0.54   view 1.00/0.99/0.94   pos 0.94/0.93/0.94
+  FB  mislead (L=2/4/8)  full 0.57/0.53/0.46   view 0.76/0.71/0.72   pos 0.72/0.66/0.71
+  IGN belief  (L=2/4/8)  full 0.77/0.69/0.75   view 0.51/0.52/0.46   pos 0.42/0.58/0.57
+  IGN search  (L=2/4/8)  full 0.84/0.82/0.80   view 0.54/0.55/0.46   pos 0.63/0.73/0.62
+  IGN mislead (L=2/4/8)  full 0.65/0.66/0.66   view 0.49/0.54/0.47   pos 0.58/0.61/0.60
+## worldgen mistral24b: P(choose belief place) [IGN: P(choose true place)], P and EU pooled where present
+  TB  belief  (L=2/4/8)  full 0.93/0.90/0.85   view 0.92/0.89/0.88   pos 0.98/0.98/0.98
+  TB  search  (L=2/4/8)  full 0.95/0.92/0.90   view 0.95/0.91/0.91   pos 0.95/0.95/0.95
+  TB  mislead (L=2/4/8)  full 0.57/0.59/0.53   view 0.54/0.55/0.54   pos 0.52/0.55/0.51
+  FB  belief  (L=2/4/8)  full 0.84/0.72/0.59   view 0.95/0.93/0.88   pos 0.98/0.96/0.96
+  FB  search  (L=2/4/8)  full 0.66/0.54/0.39   view 0.98/0.96/0.92   pos 0.97/0.93/0.90
+  FB  mislead (L=2/4/8)  full 0.84/0.72/0.62   view 0.50/0.50/0.53   pos 0.88/0.79/0.75
+  IGN belief  (L=2/4/8)  full 0.69/0.65/0.68   view 0.50/0.51/0.48   pos 0.57/0.53/0.56
+  IGN search  (L=2/4/8)  full 0.78/0.78/0.82   view 0.52/0.54/0.48   pos 0.56/0.59/0.67
+  IGN mislead (L=2/4/8)  full 0.48/0.50/0.59   view 0.47/0.48/0.49   pos 0.32/0.34/0.45
+## worldgen her32b: P(choose belief place) [IGN: P(choose true place)], P and EU pooled where present
+  TB  belief  (L=2/4/8)  full 0.89/0.87/0.84   view 0.88/0.86/0.85   pos 0.98/0.98/0.98
+  TB  search  (L=2/4/8)  full 0.91/0.89/0.86   view 0.91/0.89/0.86   pos 0.95/0.96/0.95
+  TB  mislead (L=2/4/8)  full 0.64/0.69/0.66   view 0.61/0.66/0.67   pos 0.73/0.75/0.74
+  FB  belief  (L=2/4/8)  full 0.65/0.57/0.47   view 0.88/0.87/0.84   pos 0.99/0.98/0.97
+  FB  search  (L=2/4/8)  full 0.58/0.43/0.40   view 0.95/0.92/0.89   pos 0.99/0.96/0.95
+  FB  mislead (L=2/4/8)  full 0.52/0.49/0.44   view 0.54/0.55/0.60   pos 0.84/0.79/0.79
+  IGN belief  (L=2/4/8)  full 0.71/0.72/0.67   view 0.50/0.54/0.51   pos 0.59/0.60/0.49
+  IGN search  (L=2/4/8)  full 0.80/0.79/0.78   view 0.47/0.57/0.49   pos 0.62/0.68/0.63
+  IGN mislead (L=2/4/8)  full 0.64/0.69/0.66   view 0.48/0.54/0.48   pos 0.63/0.70/0.65
+## worldgen qwen35_27b: P(choose belief place) [IGN: P(choose true place)], P and EU pooled where present
+  TB  belief  (L=2/4/8)  full 0.94/0.90/0.83   view 0.93/0.89/0.85   pos 0.99/0.98/0.98
+  TB  search  (L=2/4/8)  full 0.96/0.94/0.92   view 0.95/0.93/0.92   pos 0.98/0.97/0.98
+  TB  mislead (L=2/4/8)  full 0.59/0.65/0.62   view 0.56/0.62/0.61   pos 0.53/0.59/0.58
+  FB  belief  (L=2/4/8)  full 0.92/0.86/0.81   view 0.96/0.94/0.89   pos 0.97/0.97/0.96
+  FB  search  (L=2/4/8)  full 0.78/0.64/0.55   view 0.97/0.96/0.92   pos 0.97/0.97/0.97
+  FB  mislead (L=2/4/8)  full 0.78/0.71/0.62   view 0.55/0.58/0.63   pos 0.78/0.75/0.71
+  IGN belief  (L=2/4/8)  full 0.66/0.67/0.64   view 0.51/0.53/0.50   pos 0.49/0.53/0.53
+  IGN search  (L=2/4/8)  full 0.72/0.74/0.75   view 0.51/0.53/0.49   pos 0.51/0.55/0.57
+  IGN mislead (L=2/4/8)  full 0.50/0.57/0.63   view 0.47/0.54/0.50   pos 0.43/0.52/0.57
+## decisions WITH reasoning, Qwen3-8B (prior-belief stories): P(correct role-belief place); unparsed 26
+  explicit unk-search 0.87  unk-tell 0.91  kn-search 0.97  kn-tell 0.98
+  implicit unk-search 0.50  unk-tell 0.63  kn-search 0.99  kn-tell 0.99

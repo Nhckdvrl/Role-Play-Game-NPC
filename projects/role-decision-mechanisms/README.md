@@ -1,6 +1,6 @@
 # role-decision-mechanisms：NPC 的知识、经历与人设如何转化为决策
 
-> 状态（2026-11-27 晚）：E1–E42、判定模型盲审、多视角数据已完成；方法阶段第一轮（开发集）完成，暂停讨论（[DISCUSSION_2026-11-27.md](DISCUSSION_2026-11-27.md)）；11-28 完成外部意见评估与阶段 1–3，最新讨论稿见 [DISCUSSION_2026-11-28.md](DISCUSSION_2026-11-28.md)。**总览见 [SUMMARY.md](SUMMARY.md) 第 0 节**，论证主线见 [ARGUMENT_DRAFT.md](ARGUMENT_DRAFT.md)，全部实验见 [EXPERIMENTS_LOG.md](EXPERIMENTS_LOG.md)。
+> 状态（2026-11-27 晚）：E1–E42、判定模型盲审、多视角数据已完成；方法阶段第一轮（开发集）完成，暂停讨论（[DISCUSSION_2026-11-27.md](DISCUSSION_2026-11-27.md)）；11-28 完成外部意见评估与阶段 1–3，讨论稿见 [DISCUSSION_2026-11-28.md](DISCUSSION_2026-11-28.md)；11-28 晚完成第三、四轮意见评估与阶段 4（推理部分），讨论稿见 [DISCUSSION_2026-11-28b.md](DISCUSSION_2026-11-28b.md)；第五轮之后的集中讨论稿见 [DISCUSSION_2026-11-28c.md](DISCUSSION_2026-11-28c.md)。**总览见 [SUMMARY.md](SUMMARY.md) 第 0 节**，论证主线见 [ARGUMENT_DRAFT.md](ARGUMENT_DRAFT.md)，全部实验见 [EXPERIMENTS_LOG.md](EXPERIMENTS_LOG.md)。
 
 核心问题：NPC 的身份、知识边界、价值与经历，如何（以及为何没有）转化为它的行动与对话？失败时模型内部发生了什么？怎样修复？
 
@@ -20,7 +20,19 @@
 | [FEEDBACK_REVIEW_2026-11-27.md](FEEDBACK_REVIEW_2026-11-27.md) | 对 GPT、Gemini 关于 11-27 讨论稿意见的核查与批判性评估：论文核查总表、用现有数据做的复查（配对损失的选择性来自显式在场线索、E42 对照更正）、逐条取舍、修订后的下一步与待决问题 |
 | [MECH_A_PROTOCOL.md](MECH_A_PROTOCOL.md) | 机制研究 A 规约：寻址 × 查询类型 × 位置，事先写定判读标准；已运行（E41 行为、E42 白盒） |
 | [METHOD_PROTOCOL.md](METHOD_PROTOCOL.md) | 方法阶段规约：外部编译 vs 反事实特权自蒸馏，数据、指标、留出测试与判读 |
-| [DISCUSSION_2026-11-28.md](DISCUSSION_2026-11-28.md) | 最新讨论稿：外部意见与阶段 1–3 之后的现状（对自然访问不敏感、识别 vs 执行、后置组合、训练捷径、外部编译迁移）、撤回的说法、论文草案结构与待决问题 |
+| [DISCUSSION_2026-11-29b.md](DISCUSSION_2026-11-29b.md) | 最新集中讨论稿：视角选择（门控 / 过度应用，两个家族）、三类问题对照训练修复、内容迁移金标准与合成数据的互补、最终配方 |
+| [FREEZE2_PROTOCOL.md](FREEZE2_PROTOCOL.md) | Freeze 2 规约草案（训练方法；M1–M4；diag7 类型级留出包装、KNP-test、MV test） |
+| [FEEDBACK_REVIEW_2026-11-29b.md](FEEDBACK_REVIEW_2026-11-29b.md) | 第九轮外部意见评估：文献核查、DiD、MV 按访问类型、diag6、任务接口移植 |
+| [DISCUSSION_2026-11-29.md](DISCUSSION_2026-11-29.md) | 集中讨论稿：Freeze 1 测试结果（C1–C5 全部通过）、训练迁移被扮演框架下的模板门控、外壳多样化修复、内容迁移仍是开放问题、种子 |
+| [FREEZE1_PROTOCOL.md](FREEZE1_PROTOCOL.md) | Freeze 1 规约（现象与机制，测试集一次运行）；结果 results/freeze1_test_2026-11-29.txt |
+| [FEEDBACK_REVIEW_2026-11-29.md](FEEDBACK_REVIEW_2026-11-29.md) | 第八轮外部意见评估：文献核查、训练后模型的旁观者绑定、取舍 |
+| [DISCUSSION_2026-11-28e.md](DISCUSSION_2026-11-28e.md) | 集中讨论稿：第七轮意见后的四轮推进（给定认知被计算但多数模型不绑定角色、构造信念需推理且只在访问写明时可靠、多步放大、训练检验与训练诱发的 K–D 分离） |
+| [DISCUSSION_2026-11-28d.md](DISCUSSION_2026-11-28d.md) | 一页总结：认知移植、自我门控、混合架构 |
+| [DISCUSSION_2026-11-28c.md](DISCUSSION_2026-11-28c.md) | 集中讨论稿：第五轮之后（现象经三项对照、指令改变行动依据、作答时屏蔽恢复正确行为、读取不看访问、手段全景、应用路线）|
+| [REFLECTION_2026-11-28.md](REFLECTION_2026-11-28.md) | 复盘：被什么推着走、真正改变的认识、工作方式调整 |
+| [FEEDBACK_REVIEW_2026-11-28b.md](FEEDBACK_REVIEW_2026-11-28b.md) | 第五轮外部意见评估与实验包 A、B1 结果 |
+| [DISCUSSION_2026-11-28b.md](DISCUSSION_2026-11-28b.md) | 讨论稿：第三、四轮意见与阶段 4 之后（不可区分性框架、修正而非条件化、功能标记 × 位置、内容在中前层读入、7 个模型、受控诊断集的显著性混杂）、待决问题 |
+| [DISCUSSION_2026-11-28.md](DISCUSSION_2026-11-28.md) | 讨论稿：外部意见与阶段 1–3 之后的现状（对自然访问不敏感、识别 vs 执行、后置组合、训练捷径、外部编译迁移）、撤回的说法、论文草案结构与待决问题 |
 | [DISCUSSION_2026-11-27.md](DISCUSSION_2026-11-27.md) | 讨论稿：从出发点到方法阶段第一轮的来龙去脉（现象、位置规律、盲审、机制研究 A、方法准备与第一轮结果）、现在能说什么，以及待讨论的问题与下一步 |
 | [ARGUMENT_DRAFT.md](ARGUMENT_DRAFT.md) | 论证主线：主张、证据链、替代解释、与文献的关系、候选贡献、开放问题 |
 | [EXPERIMENTS_LOG.md](EXPERIMENTS_LOG.md) | 全部实验的设计、数字与更正，按时间顺序 |
