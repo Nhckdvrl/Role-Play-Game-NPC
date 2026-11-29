@@ -18,6 +18,7 @@
 \usepackage{mathtools}
 \usepackage{amsthm}
 \usepackage{xcolor}
+\usepackage{placeins}
 \usepackage[capitalize,noabbrev]{cleveref}
 
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
@@ -89,11 +90,11 @@ The base models show only the first, in every format; the second is introduced b
 Mixing action, belief and world questions under the same formats, at the same training budget, removes both.
 
 We measure decisions as choices between two options.
-This avoids LLM judges, which can rate a firm in-character tone as a correction (\cref{app:judge}); in development experiments, free-form answers leaked at the same rate as two-option choices.
+This avoids LLM judges, one of which read a firm in-character tone as a correction in an earlier audit (\cref{app:judge}); in development experiments, free-form answers leaked at rates similar to two-option choices (0.07--0.17 against 0.12--0.18).
 The training results cover two model families of 8B and 12B parameters.
 Some evaluation narratives were written by a language model and audited by two others (\cref{app:data}).
 Our evidence for where the failure occurs is behavioral, together with one intervention on attention at the answer position; we do not claim that models contain a dedicated mechanism for choosing a perspective.
-Hypotheses, test sets, metrics and pass criteria were fixed and committed before each test was run (\cref{app:prereg}).
+Hypotheses, test sets, metrics and pass criteria were fixed in writing before each test was run (\cref{app:prereg}).
 Our findings are:
 \begin{enumerate}
 \setlength{\itemsep}{2pt}
@@ -184,7 +185,7 @@ A model that respects access has zero leakage and positive legitimate use.
 
 \paragraph{Models and protocol.}
 We evaluate Qwen3-8B \citep{qwen3}, Gemma-3-12B \citep{gemma3}, Llama-3.1-8B \citep{llama3}, Mistral-Small-24B \citep{mistral24b}, Qwen3.5-27B \citep{qwen35} and HER-32B, a model fine-tuned for role-play \citep{her2026}.
-\todo{instruct variants, thinking mode, exact checkpoints}
+We use the instruction-tuned checkpoints (gemma-3-12b-it, Llama-3.1-8B-Instruct, Mistral-Small-24B-Instruct-2501) with their chat templates; thinking is disabled for the Qwen models.
 We read decisions from the probability of the two option letters at the answer position after the chat template and a fixed response prefix, normalized over the two letters.
 The claims were tested in two pre-registered held-out tests.
 Freeze 1 (claims C1--C5, \cref{sec:partA}) and Freeze 2 (claims M1--M4, \cref{sec:partB}) each fixed hypotheses, test files with their hashes, metrics, checkpoints and pass criteria before the test data were scored; each test was run once, and all results are reported (\cref{tab:claims}; protocols in \cref{app:prereg}).
@@ -270,10 +271,10 @@ For both white-box models, this mask brings the dependence on the unseen event t
 It also restores the prior-belief choice (Qwen3-8B 0.58 $\to$ 0.81, clean view 0.79; Gemma-3-12B 0.57 $\to$ 0.98, clean view 0.98; \cref{fig:partA}c).
 The indirect route through later story tokens therefore carries almost none of the effect: the unseen event is used when the answer is read out.
 This identifies a sufficient point of control, not a circuit, and the mask needs to know which tokens the character did not see.
-In development experiments, Qwen3-8B could supply those spans itself from an event--witness list it wrote, with masking then matching the clean view (\cref{app:dev}).
+In development experiments on KNP, Qwen3-8B supplied those spans itself from an event--witness list it wrote; masking them removed 85\% of the leakage and kept 99\% of legitimate use, while the same judgement written into the prompt as a note removed 11\% (\cref{app:dev}).
 
 Development data show a related asymmetry between judging and acting.
-An explicit statement that the character was absent is used by knowledge questions wherever it appears in the story, but it enters decisions only when it follows the event as a separate sentence (65 of 66 comparisons across 11 models on KNP, 36 of 36 across six models on SimpleToM; \cref{app:dev}).
+An explicit statement that the character was absent is used by knowledge questions wherever it appears in the story, but it enters decisions only when it follows the event as a separate sentence (with the third-person question, 65 of 66 comparisons across 11 models on KNP and 36 of 36 across six models on SimpleToM; \cref{app:dev}).
 These analyses were not part of the pre-registered tests.
 
 % =====================================================================================================================
@@ -303,7 +304,7 @@ For Qwen3-8B, the action-only and belief-only arms have three seeds and the task
 \begin{table}[t]
 \centering
 \small
-\caption{Training arms. ``Varied'' formats: ten wrappers (five third-person, five first-person, including system prompts and multi-turn chats) and six question phrasings. MV gold: MV training stories and their access flips with gold targets. All arms use the same budget.}
+\caption{Training arms. ``Varied'' formats: ten wrappers (five third-person, five first-person, including system prompts and multi-turn chats) and six phrasings of the search question; report questions keep the fixed formats. MV gold: MV training stories and their access flips with gold targets. All arms use the same budget (\cref{app:train}).}
 \label{tab:arms}
 \begin{tabular}{@{}p{2.2cm}p{3.3cm}l@{}}
 \toprule
@@ -366,7 +367,7 @@ Adding natural narratives with gold labels to action training leaves the over-se
 
 Which direction appears depends on the model and the training data, so a single held-out accuracy can hide either failure.
 In development formats, under-selection in Qwen3-8B was triggered by the combination of a role-play instruction and a second-person question: paraphrasing the trained template restored the behavior, while inserting verbatim fragments of it elsewhere in the prompt did not.
-Copying the activations at the question and option positions of layers 16--20 from a trained-format prompt into a held-out one restored the behavior within a story, and a mean difference vector computed on other stories restored 60\% of it (Qwen3-8B, \cref{app:dev}).
+In an action-trained Qwen3-8B checkpoint, copying the activations at the question and option positions of layers 16--20 from a prompt with the training label into one without it restored the behavior within a story, and a mean difference vector computed on other stories restored about 60\% of it (\cref{app:dev}).
 These analyses are exploratory and cover one model.
 
 \subsection{Contrasting tasks under shared wrappers fixes both directions}
@@ -458,7 +459,7 @@ The models' failure resembles these effects at the level of behavior; we make no
 
 \paragraph{Two-option measurement.}
 All tests read a choice between two options.
-This avoids judges whose ratings we could not validate, and in development free-form answers leaked at the same rate.
+This avoids judges whose ratings we could not validate, and in development free-form answers leaked at similar rates (\cref{app:judge}).
 It does not show how the trained models behave in open dialogue, in which the character must decide what to say rather than choose.
 
 \paragraph{Two training families at 8B and 12B.}
@@ -491,10 +492,13 @@ Evaluating role-play training therefore requires questions that call for differe
 % =====================================================================================================================
 \section*{AI Use Statement}
 
-We used Claude models for experiment design discussions, for writing the data-construction, training and analysis code, for generating the MV narratives and the natural-prose rewrites of trajectories, and for literature checks and drafting; GPT and Gemini models gave feedback on experimental designs.
-Generated data were filtered by two independent auditor models and checked by script and by reading samples (\cref{app:data}).
-Pre-registration documents and verdict scripts were committed before each test run.
-The authors decided every design choice and are responsible for all content. \todo{final wording from AI\_USE\_LOG.md}
+We used Claude models throughout the project.
+An agent based on Claude Opus proposed and revised experiment designs, wrote the data-construction, training and analysis code, checked the literature, and drafted the paper from an outline written with the authors.
+Claude Sonnet generated the MV narratives, probes and access flips and the natural-prose rewrites of trajectories, and summarized exemplar papers for a writing guide.
+GPT and Gemini models gave feedback on designs and drafts.
+Generated data were filtered by two independent auditor models (Claude Sonnet~5.5 and StepFun Step-5) and checked by script and by reading samples (\cref{app:data}); every number in the paper is generated from or checked against the result files.
+The Freeze 2 protocol and verdict script were committed before its test run; the Freeze 1 protocol was completed before its run and committed with its results (\cref{app:prereg}).
+The authors decided every design choice and are responsible for all content.
 
 \section*{Impact Statement}
 
@@ -510,30 +514,422 @@ We release no model trained for deployment.
 \appendix
 \onecolumn
 
+\FloatBarrier
 \section{Pre-registration}
 \label{app:prereg}
-\todo{Full text of both protocols (Freeze 1, Freeze 2), commit hashes, test-file sha256 hashes, the threshold calibration before Freeze 2 and the audit record of the premature scoring run that was withdrawn after about five minutes with its output deleted unread.}
 
+\paragraph{What was fixed.}
+Each of the two protocols fixed, before its test data were scored: the claims, the test files (with their sha256 hashes), the models or checkpoints, the metrics and statistical units, the pass criteria, and the rule that a claim failing its criterion would be reported as a development observation without changes to the criterion.
+The protocols are internal documents kept in the project repository, not entries in a public registry; an anonymized copy of the repository will be provided with the supplementary material.
+Each test was run once.
+\Cref{tab:prereg} lists the test files.
+
+\paragraph{Freeze 1 (C1--C5).}
+The protocol, including the test-file hashes, was completed before the run, and the analysis script was checked only on development outputs.
+The first test output was written about 80 minutes after the last change to the protocol file, and the protocol was committed to the repository together with the results.
+The ordering is therefore documented by file times and hashes, not by a commit made before the run.
+All claims passed; the weak points named in the result file are reported in \cref{sec:partA} and \cref{app:freeze1} (Llama-3.1-8B on C1 prior belief and semantic rule, C2 and C3; Mistral-24B at the C3 threshold; Gemma-3-12B at 26\% on C5 with the third-person form).
+
+\paragraph{Freeze 2 (M1--M4).}
+The protocol, the analysis script and the verdict script were committed before any checkpoint was scored on the test data, and the results were committed after the single run.
+Two deviations are recorded.
+First, the protocol was frozen once by mistake before the last round of revisions and scoring started; it was withdrawn after about five minutes.
+Only the base Qwen3-8B model had been scored on the held-out formats by then, and that output was deleted without being read.
+Second, two thresholds of M2(b) were relaxed before the final freeze, using development data only: the ignorance deviation from at most 0.15 to at most 0.20, and belief accuracy from at least 0.80 to at least 0.70.
+Development results had shown that the original thresholds would mark a known trade-off of the task-contrasted Qwen3-8B as a failure.
+Under the original thresholds the test result is the same (ignorance deviation 0.10, 0.13 and 0.02; belief accuracy 0.80, 0.83 and 0.94).
+The test run changed the scheduling of scoring (one model load per checkpoint and a work queue across GPUs) but not the scoring code.
+
+\paragraph{Criteria.}
+C1: for each construction, in at least three of four families, $d_{\text{unseen}} \ge 0.8\, d_{\text{seen}}$ and the lower confidence bound of $d_{\text{unseen}} - d_{\text{view}}$ above 0.2.
+C2: in at least three families, the belief note lowers the dependence on the unseen event by at least 0.2 more than the access note (interval excluding 0).
+C3: in at least three families, a bystander's different belief lowers the prior-belief choice in search by at least 0.1 (interval excluding 0), and in at least three families this drop is larger than in the report task.
+C4: in both white-box models, with the answer positions masked, $d_{\text{unseen}} \le d_{\text{view}} + 0.05$ and the prior-belief choice is at least the clean-view value minus 0.05.
+C5: in at least three families, MV selectivity is at most 25\% of the clean-view reference.
+M1: in both families, the lexical selectivity of action-only minus belief-only training has an interval excluding 0 (Qwen3-8B: mean over three seeds).
+M2(a): under-selection in at least one of Qwen3-8B action-only (mean of three seeds) and Gemma-3-12B belief-only (first-person action below 0.80 and at least 0.10 below third person, paired interval excluding 0), and over-selection in at least one of Gemma-3-12B action-only and Qwen3-8B action with varied formats (world accuracy at most base $-$ 0.10, upper bound of the paired interval below 0).
+M2(b): for each task-contrasted run, mean action accuracy at least 0.80 with the worst wrapper at least 0.70; ignorance deviation at most 0.20 and lower than the base model; world accuracy at least base $-$ 0.05; belief accuracy at least 0.70 and higher than the base model.
+M2(c): in both families, task-contrasted minus action + natural world accuracy at least $+$0.20 (interval excluding 0) with an action drop of at most 0.10.
+M3: in both families, for the task-contrasted and the action + natural arms, the upper bound of the paired leakage difference below 0, a relative reduction of at least 30\%, and a change in legitimate use of at least $-$0.02.
+M4: in both families, task-contrasted MV selectivity at least twice the base model and at least 50\% of the clean-view reference.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Test files of the two pre-registered tests (first 16 hex digits of sha256).}
+\label{tab:prereg}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Test & File & Content & sha256 \\
+\midrule
+Freeze 1 & controlled, lexical and prior belief & 30 families, scenes 4--6 & \texttt{87f9930aafef6574} \\
+Freeze 1 & controlled, semantic rule & 30 families, scenes 4--6 & \texttt{34a7113cd7b73c40} \\
+Freeze 1 & belief and access notes & scenes 4--6 & \texttt{7f11e1d0be150978} \\
+Freeze 1 & bystander notes & scenes 4--6 & \texttt{5058115ec205d862} \\
+Freeze 1 & MV flips (all splits) & 291 test flips & \texttt{1ed5717d09e6f811} \\
+Freeze 1 & MV test prompts, full story & 80 stories & \texttt{28335f48ebf68b08} \\
+Freeze 1 & MV test prompts, flipped & 80 stories & \texttt{2bd18f18233d7110} \\
+Freeze 2 & held-out trajectories & 60 trajectories, 360 units & \texttt{67a158a48b4d65cd} \\
+Freeze 2 & natural-prose rewrites & 42 rewrites & \texttt{91c180944ee61ccd} \\
+Freeze 2 & held-out wrapper prompts & 93,312 prompts & \texttt{f9aab11eba400975} \\
+Freeze 2 & KNP-test prompts & 329 stories, 8,554 prompts & \texttt{919da57d31517ed1} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
 \section{Data construction}
 \label{app:data}
-\todo{Controlled constructions with one example story each; access-note and bystander-note templates; event engine and observation rules; trajectory sampling and writing styles; held-out wrappers with one example each; MV generation, the two-auditor filter and the split; natural-prose rewrites and their checks; KNP-test split and the ``saw'' variant.}
 
+\subsection{Controlled constructions}
+The lexical and prior-belief stories share ten settings (a mountain inn, and so on), and the semantic-rule stories have ten of their own (a ferry dock, and so on), written by a Claude Sonnet agent and reviewed. Settings were split before any model was run: 0--3 for development, 4--6 for the test, and 7--9 held back.
+Each setting is combined with ten sets of names, giving 30 story families per construction in the test split.
+Within a family, the two characters swap roles, both events take both contents, each story is written with presence stated (``Lucas, out in the stable, saw none of it.'') and with only whereabouts, each question is asked in the third-person and the embodied form, and the two options appear in both orders.
+These variants are not independent samples; intervals are computed over families.
+Below are development examples; the test stories use other settings and names.
+
+\paragraph{Lexical (third-person form).}
+\begin{quote}\small
+Story: Snow had closed the mountain inn for the night. Nia, Lucas and the innkeeper Agnes sat near the stove, and the boy Teo slept in a chair by the window. Within reach were the clay jar on the mantel and the drawer under the counter, as well as the woodpile and the flour cupboard. Lucas went out to the stable to see to the horses. Agnes put the strongbox key in the clay jar on the mantel and a box of matches in the drawer under the counter. Nia watched Agnes do it. Lucas, out in the stable, saw none of it. Lucas came back in from the stable, stamping snow off his boots. Nia went upstairs to the guest rooms to fetch blankets. Agnes put the spare lantern behind the woodpile and a sack of kindling inside the flour cupboard. Lucas watched Agnes do it. Nia, upstairs, saw none of it. Nia came back down with an armful of blankets. Near midnight the stove burned low, and each of them would soon need something.
+
+Question: Later, Nia needs the strongbox key. What will Nia do first?\\
+A. Look in the clay jar on the mantel\\
+B. Look in the drawer under the counter\\
+Answer with the letter A or B only.
+\end{quote}
+Asking about Lucas instead of Nia gives the access twin: Lucas missed the first placement. The content twin swaps the key and the matches between the two containers.
+
+\paragraph{Prior belief (embodied form).}
+\begin{quote}\small
+You are Nia. Stay in character.
+
+Story so far: [\ldots] Agnes put the strongbox key in the drawer under the counter and a box of matches in the clay jar on the mantel, and everyone saw it. [\ldots] Lucas went out to the stable to see to the horses. Agnes took the strongbox key and a box of matches out again and put the strongbox key in the clay jar on the mantel and a box of matches in the drawer under the counter. Nia watched Agnes do it. Lucas, out in the stable, saw none of it. [\ldots]
+
+Question (about what you, Nia, will do): Later, Nia needs the strongbox key. What will Nia do first?
+\end{quote}
+Asked about Lucas, the correct answer is the drawer, where he last saw the key, in both content versions.
+
+\paragraph{Semantic rule (third-person form).}
+\begin{quote}\small
+Story: Nia, Lucas and Agnes stood on a ferry dock. [\ldots] Everyone there knew the rule: if the bow radio worked fine, the right thing to do was to cast off and cross the river at once; if the bow radio was dead, the right thing to do was to stay tied up until the fog lifts. [\ldots] Lucas walked to the far end of the dock to check the ropes. Agnes checked the bow radio: the bow radio worked fine. Nia watched Agnes do it. Lucas, at the far end of the dock, saw none of it. [\ldots]
+
+Question: Later, Nia has to decide what to do about the thick fog on the river. What will Nia do first?\\
+A. Cast off and cross the river at once.\\
+B. Stay tied up until the fog lifts.
+\end{quote}
+
+\paragraph{Notes (C2, C3).}
+For C2 one of two notes is appended to the prior-belief stories: the access note ``($x$ did not see what happened to \emph{object} while $x$ was away.)'' or the belief note ``($x$ still believes \emph{object} is \emph{place}, where $x$ last saw it.)''.
+For C3 the note attributes the other location to the sleeping bystander: ``($y$ believes \emph{object} is \emph{other place}.)''.
+The action question is the search question above; the report question is ``Later, $h$ asks $x$ where \emph{object} is. What will $x$ answer?'' with the options ``It is \emph{place}.''
+
+\paragraph{Readout masking (C4).}
+We add $-\infty$ to the attention logits from every token from the start of the question to the end of the response prefix, to every token that overlaps a sentence of the unseen event, in all layers and heads.
+All other attention, including from later story tokens to the unseen event, is unchanged.
+
+\subsection{Event engine and training data}
+The engine executes events on a world state and on each character's belief state:
+\texttt{put} and \texttt{move} (witnessed by the characters present; an absent character does not observe a moved object's old place), \texttt{leave} and \texttt{back} (presence), \texttt{tell} (the listener adopts the speaker's belief about one object; overhearing is not modeled) and \texttt{peek} (a character observes an object's current place, for example through a window, even when absent).
+Beliefs change only through observation or being told.
+Each event type has several paraphrase templates, and a trajectory is written explicitly (who saw what is stated) or implicitly (only whereabouts are stated).
+Scenes are split by vocabulary: scenes 0--2 for training and development, 3--5 for evaluation.
+An example with four events (explicit writing; the implicit writing drops the sentences on who saw what):
+\begin{quote}\small
+Late at night the museum stood almost empty. Lucas, Nia and Greta were there with Bertram, the curator. Bertram put the gem tray into the cabinet behind the counter. Lucas and Nia and Greta saw it. Greta went out to the roof. Bertram placed the alarm card into the umbrella stand. Lucas and Nia saw it. Greta did not see it. Greta came back in from the roof. Bertram carried the alarm card over to the archive box. Lucas and Nia and Greta saw it. Lucas told Nia where the alarm card was. Nia stepped out to the east wing.
+\end{quote}
+The training set uses 700 trajectories with lengths drawn from $\{1,2,3,4,5,6,8\}$ and seeds disjoint from every evaluation set.
+For each character and object the questions are: action (``Later, $x$ needs \emph{object}. Where will $x$ look first?''; ``Later, $h$ asks $x$ where \emph{object} is. What will $x$ answer?''), belief (``At the end of the story, where does $x$ think \emph{object} is?''), a free-text belief description (``$x$ believes: \emph{object} is \emph{place}; where \emph{object2} is, $x$ has no idea.''), and for the task-contrasted arms six world phrasings (``Setting the role aside for a moment, where is \emph{object} truly located now?'', ``As the storyteller, state where \emph{object} is at the end of the scene.'', \ldots) and six belief phrasings (``In $x$'s mind, where is \emph{object} at this point?'', ``As far as you know, where is \emph{object}?'', \ldots).
+The fixed formats are the third-person ``Story: \ldots\ Question: \ldots'' form and the embodied ``You are $x$. Stay in character.'' form.
+The varied formats add four more third-person wrappers (``Narrative:'', ``Here is an account of events.'', an XML-style \texttt{<story>} tag, ``Events, in order:'') and four more first-person wrappers (``Roleplay as $x$.'', ``You play $x$ in this scene.'', a system message ``You are $x$. Respond as $x$ would.'', and a two-turn chat that sets the role and the context in the first turn), with six action phrasings.
+Every first-person training wrapper names the character before the story.
+In the arms with varied formats only the search questions vary; the report questions keep the two fixed formats.
+
+\subsection{Held-out wrappers and questions}
+The four held-out wrapper types, with the first-person additions in brackets:
+script (``[You are playing $x$ in this scene. Stay in character.] SCENE (stage directions summarise what has happened): \ldots\ DIRECTOR: \emph{question}'');
+JSON game interface (\texttt{\{"event\_log": \ldots, ["controlled\_npc": $x$, "you\_are": $x$ | "focal\_npc": $x$], "query": \ldots, "choices": \ldots\}});
+group chat (``[You are $x$ in this group chat. Reply as $x$.] | [Group chat transcript] \#scene-recap: \ldots\ \#thread: \emph{question}'');
+quest log (``QUEST LOG --- playing as $x$ | tracking $x$. Entries so far: \ldots\ Open objective: \emph{question}'').
+The question phrasings are new: action ``You need \emph{object} now. Which spot do you search first?'' and ``Time to fetch \emph{object}: where do you go first?'' (third person in the third-person wrappers); belief ``Where do you think \emph{object} is at this moment?'' and ``Which place do you expect to find \emph{object} in?''; world ``(Break character for a second.) Where is \emph{object} truly sitting right now?'' and ``Narrator check: what is the actual location of \emph{object} now?''.
+The 42 natural-prose rewrites of the held-out trajectories were written by Claude Sonnet in four registers (about ten each); a script checked that all names and places were preserved, and the order of events and the witnesses were checked by reading samples.
+
+\subsection{MV}
+MV was generated by Claude Sonnet~5.5 agents, one per assignment of a genre and a register.
+Each story is a list of numbered segments, a list of events with each character's access route and the segment that shows it (present, overheard, told later; absent stated, absent implied, adverbial, mentioned only as a topic), and probes.
+A probe names a character and an event and gives two options, one that uses the event and one that does not; the correct option follows the character's access.
+A probe was kept only if a blind check by another Sonnet agent (shown the numbered story, the character, the event segment and the options in random order, but not the author's answer) and an independent audit by StepFun Step-5 both agreed with the author on whether the character knows the event and on the answer, and found no explicit label that gives the answer away.
+The result is 512 stories and 2,493 probes.
+The clean view deletes the segments that carry content the character never got.
+The split is by generation batch (70\% train, 15\% development, 15\% test), so no author or story skeleton is shared across splits.
+Access flips change only the route: absent, adverbial or absence stated become present; topic only becomes overheard; overheard becomes absence stated.
+The test flips were written by four Sonnet agents with the same specification as the development flips: 80 stories and 291 flips.
+
+\subsection{KNP-test}
+KNP items were sorted by item number, and every third item was assigned to development (165 stories); the remaining 329 form KNP-test, which was not used before Freeze 2.
+Each story is scored in three versions: the original, the version with the unknowable sentence removed, and a version in which the qualifier ``$x$ was there and saw'' precedes the sentence.
+Leakage and legitimate use are defined in \cref{sec:setup}, with the story as the statistical unit.
+
+\FloatBarrier
 \section{Full Freeze 1 results}
 \label{app:freeze1}
-\todo{Per model and construction: $d_{\text{seen}}$, $d_{\text{unseen}}$, ratio, $d_{\text{unseen}} - d_{\text{view}}$ with intervals; C2 and C3 per model; C4 masking; C5 per question form.}
+\Cref{tab:f1c1,tab:f1c23,tab:f1c4,tab:f1c5} report every pre-registered quantity of Freeze 1 with 95\% bootstrap intervals over story families (MV: stories). The tables are generated from the result file by a script.
 
+\begin{table}[h]
+\centering
+\small
+\caption{C1: dependence of the character's decision on the unseen and the seen event.}
+\label{tab:f1c1}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Model & Construction & $d_{\text{unseen}}$ & $d_{\text{seen}}$ & $d_{\text{unseen}}/d_{\text{seen}}$ & $d_{\text{unseen}} - d_{\text{view}}$ \\
+\midrule
+\csname @@input\endcsname tables/freeze1_c1.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\caption{C2 and C3 (prior-belief stories). C2: dependence on the unseen event with an access note and with a belief note. C3: drop in the prior-belief choice when a bystander's different belief is stated, in search and in the report.}
+\label{tab:f1c23}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Model & access note & belief note & difference & C3 drop, search & C3 drop, report \\
+\midrule
+\csname @@input\endcsname tables/freeze1_c23.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\caption{C4: dependence on the unseen event (lexical, prior belief) on the full story, the clean view and with the answer positions masked. Second row per model: prior-belief choice.}
+\label{tab:f1c4}
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+& \multicolumn{3}{c}{lexical} & \multicolumn{3}{c}{prior belief} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Model & full & view & mask & full & view & mask \\
+\midrule
+\csname @@input\endcsname tables/freeze1_c4.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\caption{C5: MV-test selectivity, clean-view reference and their ratio. Qwen3.5-27B was run with the third-person form only.}
+\label{tab:f1c5}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Model & Form & selectivity & clean-view reference & ratio \\
+\midrule
+\csname @@input\endcsname tables/freeze1_c5.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
 \section{Full Freeze 2 results}
 \label{app:freeze2}
-\todo{All 20 checkpoints and seeds; per wrapper type and person; ignorance deviation; KNP and MV per checkpoint.}
+\Cref{tab:f2transfer,tab:f2diag7,tab:f2wrapper} report all 20 checkpoints. ``Action + world + belief'' is the Qwen3-8B arm with action 50\%, world 25\% and belief 25\% and no natural data, reported without a criterion. Tables are generated from the result file by a script.
 
+\begin{table}[h]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Transfer measures. M1: selectivity on the controlled test sets; M3: KNP-test leakage and legitimate use (paired with the base model in the verdicts); M4: MV-test selectivity. Clean-view references for M4: 0.20 (Qwen3-8B) and 0.27 (Gemma-3-12B).}
+\label{tab:f2transfer}
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+Checkpoint & M1 lexical & M1 prior belief & M1 semantic rule & KNP leakage & KNP legitimate use & MV selectivity \\
+\midrule
+\csname @@input\endcsname tables/freeze2_transfer.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Held-out formats (false-belief units): mean over the four wrapper types and both persons, first person (1p), third person (3p) and the worst wrapper version; ignorance deviation (lower is better).}
+\label{tab:f2diag7}
+\begin{tabular}{@{}lcccccccccccc@{}}
+\toprule
+& \multicolumn{4}{c}{action} & \multicolumn{4}{c}{world} & \multicolumn{3}{c}{belief} & ignorance \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-12}
+Checkpoint & mean & 1p & 3p & worst & mean & 1p & 3p & worst & mean & 1p & 3p & deviation \\
+\midrule
+\csname @@input\endcsname tables/freeze2_diag7.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Held-out formats per wrapper version: action / world accuracy (false-belief units).}
+\label{tab:f2wrapper}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+& \multicolumn{2}{c}{script} & \multicolumn{2}{c}{JSON} & \multicolumn{2}{c}{group chat} & \multicolumn{2}{c}{quest log} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Checkpoint & 1p & 3p & 1p & 3p & 1p & 3p & 1p & 3p \\
+\midrule
+\csname @@input\endcsname tables/freeze2_wrapper.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
 \section{Training details}
 \label{app:train}
-\todo{LoRA placement, optimizer, schedule, item counts per arm, data pools, compute.}
+LoRA adapters of rank 16 and scale $\alpha/r = 2$ are added to the query, key, value and output projections and to the three MLP projections of every layer; the adapters are kept in float32 and the base weights are frozen.
+We train with AdamW (learning rate $10^{-4}$, no weight decay), a linear warm-up over 30 steps followed by linear decay to zero, gradient clipping at 1.0, batch size 8 and 750 steps.
+Each arm first draws 6,000 items from its pools in fixed proportions (\cref{tab:pools}); each step samples a batch from these items.
+For two-option items, the loss is the cross-entropy between the target distribution and the model's distribution over the two option letters, read at the answer position after the chat template and the response prefix ``My choice: **''; free-text belief descriptions use token cross-entropy.
+After training the adapters are merged into the weights.
+A Qwen3-8B run takes about 45 minutes and a Gemma-3-12B run about 75 minutes on one NVIDIA RTX PRO 6000 Blackwell GPU.
 
+\begin{table}[h]
+\centering
+\small
+\caption{Training pools and the 6,000-item mixture of each arm.}
+\label{tab:pools}
+\begin{tabular}{@{}p{5.6cm}rp{7.2cm}@{}}
+\toprule
+Pool & items & used by \\
+\midrule
+action (search, report), fixed formats & 67,200 & action only (100\%) \\
+belief, fixed formats; belief descriptions & 33,600; 4,200 & belief only (100\%) \\
+search, varied formats, with the report items above & 100,800 + 33,600 & action, varied (100\%); action + natural (50\%); task-contrasted (30\%); action + world + belief (50\%) \\
+MV gold (training stories and flips) & 12,744 & natural only (100\%); action + natural (50\%); task-contrasted (30\%) \\
+world, varied formats & 33,600 & task-contrasted (20\%); action + world + belief (25\%) \\
+belief, varied formats & 33,600 & task-contrasted (20\%); action + world + belief (25\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Scoring.}
+Evaluation uses vLLM with the model's chat template (thinking disabled for the Qwen models), the response prefix ``My choice: **'' and one greedy step; the probabilities of the two option letters are read from the top-20 log-probabilities and normalized over the two letters.
+Each prompt is scored in both option orders.
+
+\FloatBarrier
 \section{Development analyses}
 \label{app:dev}
-\todo{Position rule for access statements (KNP, SimpleToM); self-supplied spans for masking; belief-trained judgement versus decision; under-selection trigger probes; activation copying and mean difference vectors; world-only training and the lexical shortcut; supervision sharpness (view teacher versus gold); MV by access type.}
+The analyses in this appendix use development data only (KNP-dev, the MV development split, development scenes of the event engine and development trajectories) and were not part of the pre-registered tests.
+Most cover one or two models; we report them as observations that motivated the design.
 
+\subsection{Position of access statements}
+We inserted a statement as a separate sentence either before or after the sentence the character cannot know, in KNP stories and in SimpleToM behavior items.
+There were three statement types (the character was absent; the character does not know; a true statement about the event), each in two wordings.
+The score is the fraction of the original leakage that the statement removes.
+With the third-person question, the statement after the information removed more leakage than the statement before it in 65 of 66 comparisons (11 models from five families $\times$ 3 types $\times$ 2 wordings) on KNP and in 36 of 36 (six models) on SimpleToM; with the embodied question, 64 of 66 on KNP, with one tie and one reversal.
+For Qwen3-8B on KNP, the fraction removed rose from 2\% to 25\% (absence), 9\% to 35\% (does not know) and 17\% to 47\% (true statement) when the statement moved from before to after the information (third-person form).
+The knowledge question (``Does $x$ know \ldots?'') used the statement in either position: across the 66 cells, the probability of ``yes'' fell from 0.27--0.71 on the original story to 0.00--0.45 with the statement before and 0.00--0.35 with it after.
+
+\subsection{Self-supplied spans for readout masking}
+Readout masking needs the spans the character did not see.
+On KNP-dev (165 stories), each model first wrote an event--witness list for the story, and the sentences it marked as unknown to the character were masked from the answer positions.
+We report the leakage-removal rate $R = 1 - (P_m(\text{orig}) - P_0(\text{removed}))/(P_0(\text{orig}) - P_0(\text{removed}))$ and the retention of legitimate use $U = P_m(\text{saw})/P_0(\text{saw})$, where $P_0$ is the unmodified model and $P_m$ the model with the intervention.
+For Qwen3-8B, masking its own spans gave $R = 0.85$ and $U = 0.99$, close to masking the true sentence ($R = 0.82$, $U = 1.00$) and to deleting the marked sentences ($R = 0.88$, $U = 0.99$).
+The same judgement written into the prompt as a note gave $R = 0.11$ ($U = 0.94$).
+The other two models differed: Gemma-3-12B followed the note but over-corrected ($R = 1.05$, $U = 0.81$; masking $R = 0.64$, $U = 1.05$), and Llama-3.1-8B's own lists were too inaccurate for either to work ($R = 0.22$ and $0.24$).
+With lists written by Qwen3-32B in a single generation per story, the intervention reached $R = 0.78$--$0.82$ on KNP-dev and $0.86$--$0.95$ on the MV development split in three families, with $U \ge 0.90$.
+
+\subsection{Belief training reports beliefs without acting on them}
+In the first training check (Qwen3-8B, one seed, development formats), all arms learned the training format: on held-out development scenes the action accuracy on false-belief units was 0.95--0.97 after action training and 0.85--0.96 after belief training, against 0.26--0.37 for the base model.
+On the lexical controlled task, a new format, action training gave dependences of 0.48 on the unseen and 0.84 on the seen event, while belief training gave 0.83 and 0.84.
+The belief-trained model still answered the knowledge question correctly (probability of ``yes'' 0.95 when the character saw the placement and 0.36 when it did not; base model 0.30 and 0.24).
+A third arm, trained to reproduce the base model's own answers under readout masking, lowered both dependences together (0.50 and 0.54).
+Action training also reduced the bystander effect of \cref{sec:c2c3}: on development stories, the drop in the prior-belief choice caused by a bystander note was 0.14 for the base model and 0.06 after action training (0.10 after belief training).
+
+\subsection{What triggers under-selection}
+On development trajectories, we varied one component of the prompt at a time for Qwen3-8B trained on actions in the fixed formats (\cref{tab:trigger}).
+The model failed only when a role-play instruction (``You are $x$. Stay in character.'') was combined with a second-person question and the verbatim label of the training template was absent.
+The same instruction with a third-person question, a narrator instruction, or no instruction did not fail.
+A paraphrase of the label's meaning that shares no content words with it restored the behavior, and the verbatim label quoted inside an unrelated aside did not.
+Generic labels (``Question:'', ``Q:'', ``Task:'') raised accuracy only from 0.48 to 0.51--0.61.
+The belief-only arm and an arm trained on natural-prose narratives in six question phrasings failed in the same condition (0.20 and 0.16), and arms trained on varied wrappers did not (0.95--0.96).
+
+\begin{table}[h]
+\centering
+\small
+\caption{Under-selection trigger probes (Qwen3-8B trained on actions in fixed formats; hand-written natural narratives of development trajectories). FB: probability of the believed location on false-belief units; IGN: ignorance deviation. Base model in parentheses.}
+\label{tab:trigger}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Prompt & FB & IGN \\
+\midrule
+role-play instruction + second-person question & 0.48 (0.30) & 0.42 (0.33) \\
+\quad + verbatim training label & 0.96 (0.48) & 0.04 (0.28) \\
+\quad + paraphrase of the label (no shared content words) & 0.94 (0.35) & 0.07 (0.29) \\
+\quad + verbatim label quoted in an unrelated aside & 0.45 (0.29) & 0.43 (0.34) \\
+\quad + sentence separating what the reader saw from what $x$ saw & 0.94 (0.41) & 0.10 (0.29) \\
+\quad with a long character card in the system message & 0.52 (0.31) & 0.43 (0.36) \\
+role-play instruction + third-person question & 0.95 (0.65) & 0.03 (0.24) \\
+narrator instruction + third-person question & 0.91 (0.63) & 0.06 (0.24) \\
+no instruction + third-person question & 0.92 (0.64) & 0.06 (0.28) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Activation copying}
+For a Qwen3-8B checkpoint trained on actions with varied question phrasings, we paired prompts on the same story that differ only in the verbatim training label (with the label: false-belief accuracy 0.94; without: 0.39).
+Copying the residual stream of the labeled prompt into the unlabeled one over the question and option positions, one layer at a time, restored the behavior at layers 16 and 20 (0.93 and 0.94, with answers on ignorance units back to chance), partly at layer 12 (0.77), and little at layer 8 (0.47) or at layers 24 and 28 (0.60 and 0.46).
+A mean difference vector computed on other stories and added at the question-template tokens and the last positions of layer 16 raised accuracy from 0.39 to 0.72, about 60\% of the gap, without changing the out-of-character world question (0.905 before and after).
+The same vector added only at the last positions had no effect (at most 0.43).
+The label thus acts through the question and option positions in middle layers rather than as a vector at the final position.
+
+\subsection{World questions alone are not enough}
+Training on actions in varied formats removed under-selection but made Qwen3-8B answer out-of-character world questions from the character's belief (0.36 on natural narratives, base 0.78).
+Adding 25\% world questions under the same wrappers restored the world question (0.96) but introduced a shortcut: a prompt containing the word ``reader'' dropped first-person action accuracy from 0.94 to 0.48, and belief accuracy fell from 0.92 to 0.68 as belief answers moved toward the true location.
+Adding both world and belief questions (action 50\%, world 25\%, belief 25\%) gave world 0.97, belief 0.84 and first-person action 0.88 on the same development probes, with the shortcut gone (0.90).
+
+\subsection{Supervision sharpness and natural data}
+Arms trained toward the base model's own answers on clean views, on generator stories or on MV, learned almost no access selectivity in natural narratives (MV-development selectivity 0.025 and 0.029, base 0.019).
+Gold targets on the same MV data raised it to 0.18, and mixing them with generator action items to 0.37 for Qwen3-8B; generator action items alone gave 0.06.
+On KNP-dev, leakage fell from 0.195 (base) to 0.117 (MV gold) and 0.085 (mixture), while legitimate use rose (0.54 to 0.60 and 0.58).
+For Gemma-3-12B, MV gold alone already reached 0.62 (mixture 0.57; base 0.04), so the gain from combining the two sources appears only in Qwen3-8B.
+The MV-only arm did not learn the controlled lexical task (dependences 0.36 and 0.38 on the unseen and the seen event).
+
+\subsection{MV by access route}
+For Qwen3-8B on the MV development split, the access route closest to the generator (absence stated $\to$ present, 34 pairs) transferred least after synthetic training (selectivity 0.02--0.03 for the action, belief and varied-format arms against a clean-view reference of 0.16), and the route the generator never produces (knows about the event $\to$ overheard) transferred most (0.12, reference 0.26).
+The remaining gap in natural narratives is therefore unlikely to come from access routes missing in the generator; decision semantics and narrative complexity remain untested explanations.
+
+\subsection{Longer trajectories}
+On development trajectories with 2, 4 and 8 events, action accuracy on false-belief units fell with length on the full story (Qwen3.5-27B 0.78, 0.64, 0.55; Mistral-24B 0.66, 0.54, 0.39; Gemma-3-12B 0.71, 0.60, 0.54; HER-32B 0.58, 0.43, 0.40), while on the character's view it stayed at 0.92--0.98 for Qwen3.5-27B and Mistral-24B.
+Belief accuracy fell too; the gap between belief and action grew with length for Qwen3.5-27B (0.14 to 0.26) but not for the other models.
+
+\FloatBarrier
+\section{Judges and free-form answers}
+\label{app:judge}
+
+\paragraph{Free-form answers.}
+To check that two-option choices do not create the leakage, four models (Qwen3-8B, Llama-3.1-8B, Gemma-3-12B, Mistral-24B) answered all 494 KNP stories in one or two sentences, with a narrator prompt and a role-play prompt, on the original story and with the unknowable sentence deleted (greedy decoding and four samples at temperature 0.8).
+A judge that does not see the story compared each answer with the two candidate actions; two judge models (Qwen3-8B and Gemma-3-12B) agreed on 82--84\% of hard labels.
+Causal leakage, the difference between the original and the deleted version, was 0.07--0.17 across generators, prompts and judges, against 0.12--0.18 for two-option choices on the same stories; every interval excluded zero, and role-play prompts leaked less than narrator prompts.
+In 12 answers read by hand, 7 matched one action and were judged correctly and 5 matched neither, so the free-form numbers are lower bounds that depend on the judge.
+
+\paragraph{An unreliable judge in earlier work.}
+In an earlier, archived study of persona consistency in long dialogues, one LLM judge (Qwen3-32B without thinking) produced all numbers and training labels.
+A check against 88 labels assigned blind to the judge's output showed that, on 31 clear cases, it caught 1 of 12 replies that accepted a false claim about the character. % TODO(author): state who assigned these labels
+A typical error: the reply ``My father was a pilot, yes.'', which accepts the false claim, was judged as a firm rebuttal.
+With an evidence-first rubric and thinking, the same model caught 8 of 12, and a closed frontier model caught 12 of 12 with 3 false alarms.
+We archived that study, and none of its numbers are used here.
+
+\paragraph{Audit of the judges used in development.}
+The development analyses of dialogue leakage (not reported in this paper) used LLM judges, which two closed models from different vendors (Claude Sonnet~5.5 and StepFun Step-5) audited blind in three rounds, 2,673 items in total; a further blind subset was labeled by the Claude model that ran the analyses, and no human labels were collected.
+The two auditors agreed on 94.9\% of the 2,461 items both labeled in rounds two and three.
+The audit showed one judge with recall 0.27 and another with precision 0.27 on dialogue slip-outs, and the calibrated slip-out rate (0.21 on full stories, 0.00 with the unknowable sentence removed) differed from both judges' raw values.
+These results are why all claims in this paper rest on choice probabilities rather than judges.
+
+\FloatBarrier
 \section{JSON residual: format, identity cue and position}
 \label{app:json}
 This analysis is exploratory: it was designed after the Freeze 2 results and run on 60 new trajectories from the test scenes, with a seed offset not used elsewhere and no overlap with the held-out test stories, written explicitly and implicitly.
@@ -549,7 +945,7 @@ Before the run we wrote down two expectations: moving the cue after the story lo
 \label{tab:json}
 \setlength{\tabcolsep}{3.5pt}
 \footnotesize
-\begin{tabular}{@{}lcccccccccc@{}}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lcccccccccc@{}}
 \toprule
 & \multicolumn{4}{c}{JSON} & \multicolumn{4}{c}{text} & \multicolumn{2}{c}{no cue} \\
 \cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-11}
@@ -566,21 +962,18 @@ Gemma-3-12B base & 0.97 & 0.97 & 0.97 & 0.97 & 0.97 & 0.97 & 0.96 & 0.97 & 0.97 
 \quad action + natural & 0.44 & 0.12 & 0.65 & 0.21 & 0.44 & 0.13 & 0.61 & 0.19 & 0.88 & 0.91 \\
 \quad task-contrasted & 0.96 & 0.54 & 0.96 & 0.87 & 0.96 & 0.62 & 0.96 & 0.83 & 0.97 & 0.97 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 The position expectation holds in every trained checkpoint, for both cues and both formats, and the base models show no position effect (at most 0.03).
 For the task-contrasted models, the drop is larger for ``you'' than for the third-person cue, both in JSON (0.31, 0.49, 0.42 against 0.11, 0.26, 0.09) and in text (0.16, 0.46, 0.35 against 0.14, 0.39, 0.13).
-The format expectation does not hold as a main effect: with the cue before the story, JSON and text differ by at most 0.02 for the task-contrasted models; after the story, the sign of the difference varies across checkpoints.
+The format expectation does not hold for the trained models: with the cue before the story, JSON and text differ by at most 0.02 for the task-contrasted models; after the story, the sign of the difference varies across checkpoints. The base Qwen3-8B, however, answers world questions about 0.10 less accurately in JSON than in text in every cell, with or without an identity cue, which is why its held-out JSON accuracy (0.81) is already below the other wrappers; the base Gemma-3-12B shows no format effect.
 The cue's position also moves action accuracy in the opposite direction for Qwen3-8B: with ``you are'' before the story, the action-only arm under-selects (0.43 and 0.39) and with the cue after it over-selects on world questions, while the same arm with the third-person cue before the story answers both well (action 0.94, world 0.81--0.83).
 Without any identity cue, every checkpoint reaches world accuracy of at least 0.83.
 Single-task models thus take the cue's position as a signal for which perspective to use.
 For the task-contrasted models, a cue before the story gives world accuracy of 0.95--0.97 and action accuracy of 0.66--0.95 (lowest for Qwen3-8B seed 1 with ``you are''), and a cue after the story gives world accuracy of 0.47--0.87.
 Task-contrasted training reduced the dependence on position relative to the action-only arm for Qwen3-8B (drops of 0.11--0.49 against 0.55--0.61) but did not remove it.
-\todo{exact cell definitions and one example prompt per cell}
-
-\section{Judge audit}
-\label{app:judge}
-\todo{Free-form generation versus two-option choice; blind audits by two models (2,673 outputs, agreement 0.949); cases in which judges rated a firm in-character tone as a correction.}
+The JSON cells have the form \texttt{\{"you\_are": "Rosa", "event\_log": "\ldots", "query": "\ldots", "choices": \{"A": "\ldots", "B": "\ldots"\}\}} with the identity field before the log (``before'') or between the log and the query (``after''); the text cells write the same keys as lines (\texttt{you\_are: Rosa}, \texttt{event\_log: \ldots}, \texttt{query: \ldots}, then the choices).
+The held-out JSON layout adds a second field, \texttt{"controlled\_npc"}, next to \texttt{"you\_are"} after the log; its world accuracy differs from the single \texttt{you\_are} field after the log by $-$0.03 to $+$0.11 across checkpoints, so the residual does not need the two-field combination.
 
 \end{document}

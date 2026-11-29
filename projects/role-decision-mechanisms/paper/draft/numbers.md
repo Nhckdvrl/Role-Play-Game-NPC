@@ -30,3 +30,15 @@
 | 4.5 | JSON 第一人称世界 final .56 / .55 / .62，底座 .81 / .93，其余七个包装 .84–.97；Qwen 单任务组在该包装 .09–.43 | analyze world_FB 逐包装 |
 | 4.5、附录 G | 位置效应 .31 / .49 / .42（JSON you）、.16 / .46 / .35（text you）、focal .09–.39；底座 ≤ .03；所有训练检查点 .09–.61；格式效应（前置）≤ .02 | `results/diag8_json_residual_2026-11-29.txt`；附录表格由 `src/table_diag8.py` 生成 |
 
+
+## 附录（`../icml/main.tex` 附录 A–E、G）
+
+| 位置 | 数字 | 出处 |
+|---|---|---|
+| 附录 A | Freeze 1 规约最后修改 01:00:41，首个测试输出 02:21:43（约 80 分钟后），结果 06:47，与结果一起提交（173bc87） | `ls --time-style=full-iso` 文件时间；`git log` |
+| 附录 A | Freeze 2 规约提交 2126875（18:39），结果 93cf6f3（20:03）；阈值校准 .15 → .20、.80 → .70 | `git log`；FREEZE2_PROTOCOL.md 第 5、7 节 |
+| 附录 A 表 | 测试文件 sha256 前 16 位 | FREEZE1_PROTOCOL.md、FREEZE2_PROTOCOL.md 第 7 节 |
+| 附录 B | 30 个故事族（场景 4–6 × 10 组人名）；MV 512 个故事、2,493 个探针；KNP-dev 165 / KNP-test 329 | test1.jsonl 的 fid 计数；AI_USE_LOG；knowledge/03 |
+| 附录 C、D 表 | 全部数字 | `src/table_freeze1.py`、`src/table_freeze2.py` 从结果文件生成（`../icml/tables/`） |
+| 附录 E | 训练池 67,200 / 33,600 + 4,200 / 100,800 + 33,600 / 12,744 / 33,600 / 33,600；Qwen 约 45 分钟、Gemma 约 75 分钟 | `~/rp_mech/traincog/train_items*.jsonl` 计数；`run_*/train.log` 第 700 步耗时 2605 s / 4068 s |
+| 附录 F、H | 开发集分析的全部数字 | `appendix_dev_sources.md`（逐项 file:line 出处，Sonnet 子 agent 只读提取，主笔逐条核对后写入） |

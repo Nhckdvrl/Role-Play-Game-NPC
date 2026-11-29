@@ -1,5 +1,5 @@
-% Author lists for arXiv papers were taken from the arXiv API (export.arxiv.org, 2026-11-29) or from the first page of the
-% local PDF text (~/rp_mech/kb_papers). Entries marked "TODO" still need a check of venue, author list or year.
+% Author lists: arXiv API (export.arxiv.org) or the first page of the paper; venues and pages: ACL Anthology .bib files,
+% PMLR, ICLR proceedings pages and publishers' pages (checked 2026-11-29). Qwen3.5 has no technical report; the model card is cited.
 
 % ---------------- knowledge boundaries, theory of mind in LLMs
 @article{zhang2026curse,
@@ -12,8 +12,7 @@
   title     = {{CHARM}: Character Hallucination for Multicultural Role Play Benchmark},
   author    = {Han, Sunkyung and Park, Nahyeon and Seo, Gaeun and Yoon, Seunghyun and Bak, JinYeong},
   booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2026},
-  year      = {2026},
-  note      = {arXiv:2609.01352}
+  year      = {2026}
 }
 @inproceedings{gu2026simpletom,
   title     = {{SimpleToM}: Exposing the Gap between Explicit {ToM} Inference and Implicit {ToM} Application in {LLMs}},
@@ -37,22 +36,23 @@
   title     = {Perceptions to Beliefs: Exploring Precursory Inferences for Theory of Mind in Large Language Models},
   author    = {Jung, Chani and Kim, Dongkwan and Jin, Jiho and Kim, Jiseon and Seonwoo, Yeon and Choi, Yejin and Oh, Alice and Kim, Hyunwoo},
   booktitle = {Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing},
+  pages     = {19794--19809},
   year      = {2024},
-  note      = {TODO verify venue; arXiv:2407.06004}
+  doi       = {10.18653/v1/2024.emnlp-main.1105}
 }
 @inproceedings{wilf2024think,
   title     = {Think Twice: Perspective-Taking Improves Large Language Models' Theory-of-Mind Capabilities},
-  author    = {Wilf, Alex and Lee, Sihyun Shawn and Liang, Paul Pu and Morency, Louis-Philippe},
-  booktitle = {Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics},
+  author    = {Wilf, Alex and Lee, Sihyun and Liang, Paul Pu and Morency, Louis-Philippe},
+  booktitle = {Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages     = {8292--8308},
   year      = {2024},
-  note      = {TODO verify venue; arXiv:2311.10227}
+  doi       = {10.18653/v1/2024.acl-long.451}
 }
-@article{sclar2024explore,
-  title   = {Explore Theory of Mind: Program-Guided Adversarial Data Generation for Theory of Mind Reasoning},
-  author  = {Sclar, Melanie and Yu, Jane and Fazel-Zarandi, Maryam and Tsvetkov, Yulia and Bisk, Yonatan and Choi, Yejin and Celikyilmaz, Asli},
-  journal = {arXiv preprint arXiv:2412.12175},
-  year    = {2024},
-  note    = {TODO check for a published version}
+@inproceedings{sclar2024explore,
+  title     = {Explore Theory of Mind: Program-Guided Adversarial Data Generation for Theory of Mind Reasoning},
+  author    = {Sclar, Melanie and Dwivedi-Yu, Jane and Fazel-Zarandi, Maryam and Tsvetkov, Yulia and Bisk, Yonatan and Choi, Yejin and Celikyilmaz, Asli},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2025}
 }
 @inproceedings{le2019revisiting,
   title     = {Revisiting the Evaluation of Theory of Mind through Question Answering},
@@ -80,12 +80,14 @@
 }
 
 % ---------------- role-playing systems
-@article{wang2025coser,
-  title   = {{CoSER}: A Comprehensive Literary Dataset and Framework for Training and Evaluating {LLM} Role-Playing and Persona Simulation},
-  author  = {Wang, Xintao and Wang, Heng and Zhang, Yifei and Yuan, Xinfeng and Xu, Rui and Huang, Jen-tse and Yuan, Siyu and Guo, Haoran and Chen, Jiangjie and Zhou, Shuchang and Wang, Wei and Xiao, Yanghua},
-  journal = {arXiv preprint arXiv:2502.09082},
-  year    = {2025},
-  note    = {TODO check for a published version}
+@inproceedings{wang2025coser,
+  title     = {{CoSER}: Coordinating {LLM}-Based Persona Simulation of Established Roles},
+  author    = {Wang, Xintao and Wang, Heng and Zhang, Yifei and Yuan, Xinfeng and Xu, Rui and Huang, Jen-tse and Yuan, Siyu and Guo, Haoran and Chen, Jiangjie and Zhou, Shuchang and Wang, Wei and Xiao, Yanghua},
+  booktitle = {Proceedings of the 42nd International Conference on Machine Learning},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {267},
+  pages     = {64822--64858},
+  year      = {2025}
 }
 @article{tang2026staying,
   title   = {Staying In Character: Role-Playing Agents with Perspective-Bounded Memory},
@@ -93,10 +95,13 @@
   journal = {arXiv preprint arXiv:2606.25632},
   year    = {2026}
 }
-@misc{her2026,
-  title  = {{HER}: role-playing model with dual-layer thinking (TODO: full title, authors, arXiv id)},
-  author = {TODO},
-  year   = {2026}
+@inproceedings{her2026,
+  title     = {{HER}: Human-like Reasoning and Reinforcement Learning for {LLM} Role-playing},
+  author    = {Du, Chengyu and Wang, Xintao and Chen, Aili and Li, Weiyuan and Xu, Rui and Liu, Junteng and Huang, Zishan and Tian, Rong and Sun, Zijun and Li, Yuhao and Feng, Liheng and Ding, Deming and Zhao, Pengyu and Xiao, Yanghua},
+  booktitle = {Findings of the Association for Computational Linguistics: ACL 2026},
+  pages     = {25725--25762},
+  year      = {2026},
+  doi       = {10.18653/v1/2026.findings-acl.1283}
 }
 @inproceedings{park2023generative,
   title     = {Generative Agents: Interactive Simulacra of Human Behavior},
@@ -146,15 +151,15 @@
   title     = {Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design or: How {I} Learned to Start Worrying about Prompt Formatting},
   author    = {Sclar, Melanie and Choi, Yejin and Tsvetkov, Yulia and Suhr, Alane},
   booktitle = {International Conference on Learning Representations},
-  year      = {2024},
-  note      = {arXiv:2310.11324}
+  year      = {2024}
 }
 @inproceedings{paft2025,
-  title     = {{PAFT}: Prompt-Agnostic Fine-Tuning (TODO: verify title and authors)},
-  author    = {TODO},
+  title     = {{PAFT}: Prompt-Agnostic Fine-Tuning},
+  author    = {Wei, Chenxing and Ou, Mingwen and He, Ying and Shu, Yao and Yu, Fei},
   booktitle = {Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing},
+  pages     = {694--717},
   year      = {2025},
-  note      = {aclanthology 2025.emnlp-main.37}
+  doi       = {10.18653/v1/2025.emnlp-main.37}
 }
 
 % ---------------- mechanisms
@@ -235,12 +240,15 @@
   year    = {2024}
 }
 @misc{mistral24b,
-  title  = {Mistral Small 3 (TODO: exact model card citation)},
-  author = {{Mistral AI}},
-  year   = {2025}
+  title        = {Mistral Small 3},
+  author       = {{Mistral AI}},
+  year         = {2025},
+  howpublished = {\url{https://mistral.ai/news/mistral-small-3}},
+  note         = {Checkpoint: Mistral-Small-24B-Instruct-2501}
 }
 @misc{qwen35,
-  title  = {Qwen3.5 (TODO: technical report or model card)},
-  author = {{Qwen Team}},
-  year   = {2026}
+  title        = {{Qwen3.5-27B} Model Card},
+  author       = {{Qwen Team}},
+  year         = {2026},
+  howpublished = {\url{https://huggingface.co/Qwen/Qwen3.5-27B}}
 }
