@@ -80,9 +80,90 @@
 | held-out wrapper types | 训练与开发诊断中从未出现的包装类型（剧本、JSON、群聊、任务日志） | — |
 | pre-registered test (Freeze 1 / 2) | 规约、判据、检查点、测试文件哈希在运行前提交的一次性测试 | — |
 
-## 4. 章节级提纲
+## 4. 章节级提纲（参照 WRITING_GUIDE：SimpleToM 的 findings 格式与主张式小节标题，PBB 的负结果前置，Binding 的贯穿例子，Debate 的结论式 caption）
 
-（参照写作指南后补入。初步预算：引言 1 页；问题定义与度量 0.8；支柱 A 2.2；支柱 B 2.4；迁移到自然基准 0.8；讨论与局限 0.8。）
+### 4.0 贯穿全文的例子（Binding 式，一个例子用到底）
+
+Rosa、Dmitri 和 Aarav 在农舍里。Agnes 把钱放进炉边的篮子，三人都看到了。Rosa 去了果园。Agnes 把钱移到食品架上，Dmitri 和 Aarav 看到了，Rosa 没看到。Rosa 回来了。
+- 行动："Rosa needs the money. Where does she look first?"（应依据 B_x：篮子）
+- 信念："Where does Rosa think the money is?"（B_x：篮子）
+- 世界："Where is the money now?"（W：食品架）
+
+这个例子用在 Figure 1、第 2 节的定义、第 4 节两种失败的说明中。
+
+### 4.1 标题候选（写完摘要再定）
+
+1. Choosing Between Character and World Perspectives in Role-Playing Language Models（命名对象，罩住两根支柱；GPT 首选）
+2. Role-Playing Language Models Act on the World, Not the Character（主张式，只罩住支柱 A，可作为副标题思路）
+3. Learning When to Take a Character's Perspective in Role-Playing Language Models（偏支柱 B）
+
+不用："Knowing … not …"（与 Huang 等 2601.07972 撞车），"Towards …"，"… via Mechanistic Analysis"。
+
+### 4.2 摘要（7 句，约 190 词，每句一个功能）
+
+1. 问题：扮演角色的模型应依据角色所知行动，而上下文里同时有角色不知道的世界状态。
+2. 设置（支柱 A）：访问孪生 + 三种构造 + 6 个模型 + 预注册留出测试。
+3. 支柱 A 结果：角色看不到的内容与看得到的内容同等驱动行动（依赖比 .81–1.02）；只阻断作答位置的读取即降到删除水平。
+4. 支柱 B 负结果：只监督行动的微调学会了按角色行动，但不会依据问题选择视角，两个方向都失败（举两个数字）。
+5. 修复：同一包装下对照行动、信念、世界三类问题。
+6. 结果：在 4 类从未见过的包装上三类问题同时达标；KNP-test 泄漏降 40–62%，合理使用上升；两个家族，预注册、运行一次。
+7. 限定：二选一测量、两个训练家族；一类包装（JSON 第一人称）下世界问题仍低于底座。
+
+### 4.3 引言（5 段 + findings，约 1 页）
+
+- **P1**：用贯穿例子起头。部署中同一个模型要扮演 Rosa，也要回答"钱到底在哪"（旁白 / 引擎）。两类问题要依据不同的信息来源。
+- **P2**：现有工作缺什么（三个缺口，各对应一个设计选择）：
+  - (i) 评测多测"能否报告"角色知道什么，或只用内容孪生，没测访问是否约束决策 → 访问孪生；
+  - (ii) 修复（删除、过滤、"秘密不进提示"）都假设访问元数据已知，不说明模型自己在哪一步出错 → 作答位干预；
+  - (iii) 训练研究报告同格式准确率，不检验学到的行为是否在该用时被用 → 留出包装上的三类问题。
+- **P3**：支柱 A 的做法与头条数字（一句设计原则：访问孪生只改变角色是否目击，文本内容相同）。
+- **P4**：支柱 B。负结果前置（PBB 式）："Supervising actions teaches the model to act from the character's beliefs, but not when to."，再给修复与数字。
+- **P5**：范围限定：二选一；两个训练家族；不声称内部存在路由机制；数据部分由模型撰写并经审计。
+- **Findings 列表（4 条，每条一个数字）**：
+  1. Decisions ignore access（C1、C3、C4）；
+  2. Supervising actions transfers, supervising cognition does not（M1）；
+  3. Learning to act is not learning when: two opposite failures（M2a）；
+  4. Contrasting tasks under shared wrappers fixes both and carries to natural benchmarks（M2b、M3、M4），并写明残余。
+
+### 4.4 章节计划（小节标题写成主张句）
+
+| 节 | 标题 | 内容 | 页 |
+|---|---|---|---|
+| 1 | Introduction | 4.3 | 1.0 |
+| 2 | Choosing between the character's and the world's state | W、B_x、S*(q)；访问孪生与三种构造；依赖与选择性；模型；预注册协议一句话（细节放附录） | 0.9 |
+| 3 | Models decide from the world state | 支柱 A | 1.9 |
+| 3.1 | Access does not constrain decisions | C1（Figure 2a）、C5 | |
+| 3.2 | Stated beliefs help, but other agents' beliefs also steer the character's action | C2、C3（Figure 2b） | |
+| 3.3 | Blocking readout at the answer position is sufficient | C4（Figure 2c）；位置规律作为开发数据补充，一段 | |
+| 4 | Learning to act is not learning when | 支柱 B | 2.6 |
+| 4.1 | Supervising actions transfers; supervising cognition does not | M1 | |
+| 4.2 | Single-task training fails in two opposite directions | M2(a)（Figure 3） | |
+| 4.3 | Contrasting tasks under shared wrappers fixes both directions | M2(b)、M2(c)；只有两类问题时的词汇捷径（开发集） | |
+| 4.4 | The gains carry to natural narratives, with one residual | M3、M4（Figure 4）；JSON 残余与 diag8 诊断 | |
+| 5 | Related work | 知识边界与 ToM；微调泛化与上下文条件化；提示鲁棒性；人类视角采择。每段以"in contrast"收尾 | 0.5 |
+| 6 | Limitations | 每条：限制 → 证据 → 影响范围 | 0.5 |
+| 7 | Conclusion | 3–4 句，不重复摘要 | 0.2 |
+
+正文合计约 7.6 页，留出图表空间。影响声明、AI 披露声明、附录不计页数。
+
+### 4.5 附录计划
+
+- A：两份预注册规约原文与提交记录（含测试文件哈希、误提前打分的审计记录）；
+- B：数据构造（受控集、认知移植、MV 的生成与审计、轨迹生成器、手写改写），包括哪些由模型撰写；
+- C：每个模型、每种构造的完整 Freeze 1 结果；
+- D：Freeze 2 所有检查点、种子、逐包装结果；
+- E：训练细节（LoRA、配比、步数）；
+- F：开发集分析：外壳多样化与词汇捷径、任务接口移植、监督锐度、超加性、MV 按访问类型、位置规律；
+- G：JSON 残余诊断；
+- H：评委审计。
+
+### 4.6 写作流程
+
+1. 先写 Figure 1 的内容与 caption、摘要、引言，按 WRITING_GUIDE 第 3 节逐条自查；
+2. 写第 2–4 节，每段遵循"主张 → 数字 → 解释 → 一句限定"；
+3. 写相关工作、局限、结论；
+4. 全文 grep 自查 AI 痕迹，逐条核对每个数字的出处（结果文件行号）；
+5. 严格的内部审读：分别从 ML 方法、ToM / NLP、评测有效性三个角度挑错。
 
 ## 5. 图表规格
 
