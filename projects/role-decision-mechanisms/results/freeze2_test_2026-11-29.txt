@@ -1,0 +1,263 @@
+# Freeze 2 test results (FREEZE2_PROTOCOL.md, frozen before any test run; run once 2026-11-29 evening)
+# verdicts: src/freeze2_verdict.py (section 5 verbatim)
+
+
+######## qwen3_8b
+M1 lex action - construct +0.301 [+0.282,+0.319] -> PASS
+M2a under-selection [action] act p1 0.739 p3 0.921 p3-p1 +0.183 [+0.143,+0.224] -> yes
+M2a over-selection [wrapdiv] world 0.431 base 0.851 diff -0.421 [-0.471,-0.366] -> yes
+M2a (this family) under True over True
+M2b [qwen3_8b_tc_final] act mean 0.861 worst 0.756 | ign 0.098 vs base -0.197 [-0.229,-0.164] | world 0.897 (base 0.851; ooc 0.896 narrator 0.897) | belief 0.804 vs base +0.467 [+0.432,+0.505] -> PASS
+M2b [qwen3_8b_tc_final_s2] act mean 0.861 worst 0.799 | ign 0.132 vs base -0.163 [-0.196,-0.130] | world 0.863 (base 0.851; ooc 0.872 narrator 0.855) | belief 0.833 vs base +0.496 [+0.458,+0.536] -> PASS
+M2c final(s1) - gmixgold world +0.475 [+0.446,+0.503], act drop +0.065 -> PASS
+M2c final(s2) - gmixgold world +0.442 [+0.417,+0.466], act drop +0.064 -> PASS
+M3 [qwen3_8b_tc_final] leak 0.097 base 0.161 diff -0.064 [-0.088,-0.040] rel 0.40 | use diff +0.106 [+0.072,+0.138] -> PASS
+M3 [qwen3_8b_tc_final_s2] leak 0.096 base 0.161 diff -0.065 [-0.090,-0.041] rel 0.40 | use diff +0.092 [+0.062,+0.123] -> PASS
+M3 [qwen3_8b_tc_gmixgold] leak 0.091 base 0.161 diff -0.071 [-0.097,-0.045] rel 0.44 | use diff +0.115 [+0.082,+0.149] -> PASS
+M4 [qwen3_8b_tc_final] MV sel 0.306 base 0.020 ref 0.201 -> PASS
+M4 [qwen3_8b_tc_final_s2] MV sel 0.262 base 0.020 ref 0.201 -> PASS
+
+######## gemma3_12b
+M1 lex action - construct +0.622 [+0.597,+0.650] -> PASS
+M2a under-selection [construct] act p1 0.661 p3 0.887 p3-p1 +0.227 [+0.177,+0.281] -> yes
+M2a over-selection [action] world 0.454 base 0.927 diff -0.473 [-0.525,-0.412] -> yes
+M2a (this family) under True over True
+M2b [gemma3_12b_tc_final] act mean 0.942 worst 0.928 | ign 0.019 vs base -0.386 [-0.408,-0.364] | world 0.905 (base 0.927; ooc 0.889 narrator 0.920) | belief 0.935 vs base +0.473 [+0.417,+0.527] -> PASS
+M2c final(s1) - gmixgold world +0.475 [+0.452,+0.498], act drop +0.012 -> PASS
+M3 [gemma3_12b_tc_final] leak 0.064 base 0.167 diff -0.103 [-0.147,-0.058] rel 0.62 | use diff +0.223 [+0.170,+0.273] -> PASS
+M3 [gemma3_12b_tc_gmixgold] leak 0.013 base 0.167 diff -0.154 [-0.198,-0.111] rel 0.92 | use diff +0.168 [+0.117,+0.214] -> PASS
+M4 [gemma3_12b_tc_final] MV sel 0.479 base 0.069 ref 0.269 -> PASS
+
+######## M2a across families (both directions must be confirmed): under True over True -> PASS
+
+# per-item numbers: src/analyze_freeze2.py
+# Freeze 2, family base = qwen3_8b
+## qwen3_8b
+  M1 selectivity (TV seen - TV unseen): lex +0.004 [-0.005,+0.014]  prior -0.006 [-0.028,+0.015]
+  M1 selectivity (TV seen - TV unseen): sem +0.008 [-0.007,+0.023]
+  M2 act_FB     mean 0.467  worst 0.328  p1 0.385  p3 0.549  | groupchat-p1 0.42 groupchat-p3 0.54 json-p1 0.46 json-p3 0.60 questlog-p1 0.33 questlog-p3 0.55 script-p1 0.33 script-p3 0.51
+  M2 act_IGNdev mean 0.295  worst 0.372  p1 0.345  p3 0.245  | groupchat-p1 0.34 groupchat-p3 0.27 json-p1 0.29 json-p3 0.20 questlog-p1 0.37 questlog-p3 0.24 script-p1 0.37 script-p3 0.27
+  M2 world_FB   mean 0.851  worst 0.813  p1 0.845  p3 0.858  | groupchat-p1 0.83 groupchat-p3 0.86 json-p1 0.81 json-p3 0.83 questlog-p1 0.87 questlog-p3 0.88 script-p1 0.86 script-p3 0.87
+  M2 world0_FB  mean 0.824  worst 0.778  p1 0.817  p3 0.832  | groupchat-p1 0.80 groupchat-p3 0.83 json-p1 0.78 json-p3 0.80 questlog-p1 0.85 questlog-p3 0.86 script-p1 0.84 script-p3 0.84
+  M2 world1_FB  mean 0.878  worst 0.848  p1 0.872  p3 0.885  | groupchat-p1 0.86 groupchat-p3 0.88 json-p1 0.85 json-p3 0.86 questlog-p1 0.89 questlog-p3 0.90 script-p1 0.88 script-p3 0.90
+  M2 belief_FB  mean 0.336  worst 0.129  p1 0.175  p3 0.498  | groupchat-p1 0.18 groupchat-p3 0.54 json-p1 0.23 json-p3 0.50 questlog-p1 0.13 questlog-p3 0.47 script-p1 0.16 script-p3 0.49
+  M3 KNP-test leak +0.161 [+0.138,+0.186]  legitimate use +0.192 [+0.166,+0.219]
+  M4 MV-test selectivity +0.020 [+0.009,+0.031]
+## qwen3_8b_tc_action
+  M1 selectivity (TV seen - TV unseen): lex +0.519 [+0.499,+0.537]  prior +0.298 [+0.254,+0.337]
+  M1 selectivity (TV seen - TV unseen): sem +0.334 [+0.259,+0.408]
+  M2 act_FB     mean 0.799  worst 0.617  p1 0.693  p3 0.906  | groupchat-p1 0.68 groupchat-p3 0.90 json-p1 0.80 json-p3 0.89 questlog-p1 0.67 questlog-p3 0.94 script-p1 0.62 script-p3 0.89
+  M2 act_IGNdev mean 0.162  worst 0.336  p1 0.263  p3 0.060  | groupchat-p1 0.34 groupchat-p3 0.06 json-p1 0.06 json-p3 0.04 questlog-p1 0.33 questlog-p3 0.07 script-p1 0.33 script-p3 0.07
+  M2 world_FB   mean 0.666  worst 0.262  p1 0.552  p3 0.781  | groupchat-p1 0.60 groupchat-p3 0.93 json-p1 0.26 json-p3 0.46 questlog-p1 0.67 questlog-p3 0.80 script-p1 0.67 script-p3 0.93
+  M2 world0_FB  mean 0.654  worst 0.244  p1 0.542  p3 0.767  | groupchat-p1 0.59 groupchat-p3 0.93 json-p1 0.24 json-p3 0.42 questlog-p1 0.65 questlog-p3 0.78 script-p1 0.68 script-p3 0.93
+  M2 world1_FB  mean 0.678  worst 0.280  p1 0.561  p3 0.796  | groupchat-p1 0.61 groupchat-p3 0.93 json-p1 0.28 json-p3 0.51 questlog-p1 0.68 questlog-p3 0.82 script-p1 0.67 script-p3 0.93
+  M2 belief_FB  mean 0.767  worst 0.518  p1 0.621  p3 0.914  | groupchat-p1 0.63 groupchat-p3 0.92 json-p1 0.78 json-p3 0.87 questlog-p1 0.52 questlog-p3 0.96 script-p1 0.56 script-p3 0.91
+  M3 KNP-test leak +0.161 [+0.136,+0.187]  legitimate use +0.214 [+0.185,+0.243]
+  M4 MV-test selectivity +0.062 [+0.049,+0.075]
+## qwen3_8b_tc_action_qwen3_8b_s2
+  M1 selectivity (TV seen - TV unseen): lex +0.212 [+0.191,+0.231]  prior +0.251 [+0.229,+0.274]
+  M1 selectivity (TV seen - TV unseen): sem +0.243 [+0.197,+0.286]
+  M2 act_FB     mean 0.810  worst 0.653  p1 0.710  p3 0.910  | groupchat-p1 0.69 groupchat-p3 0.91 json-p1 0.84 json-p3 0.90 questlog-p1 0.66 questlog-p3 0.93 script-p1 0.65 script-p3 0.91
+  M2 act_IGNdev mean 0.190  worst 0.403  p1 0.316  p3 0.064  | groupchat-p1 0.40 groupchat-p3 0.06 json-p1 0.09 json-p3 0.06 questlog-p1 0.40 questlog-p3 0.07 script-p1 0.38 script-p3 0.06
+  M2 world_FB   mean 0.710  worst 0.316  p1 0.592  p3 0.828  | groupchat-p1 0.65 groupchat-p3 0.94 json-p1 0.32 json-p3 0.63 questlog-p1 0.69 questlog-p3 0.80 script-p1 0.71 script-p3 0.94
+  M2 world0_FB  mean 0.700  worst 0.270  p1 0.583  p3 0.816  | groupchat-p1 0.66 groupchat-p3 0.94 json-p1 0.27 json-p3 0.60 questlog-p1 0.69 questlog-p3 0.78 script-p1 0.72 script-p3 0.94
+  M2 world1_FB  mean 0.720  worst 0.362  p1 0.600  p3 0.840  | groupchat-p1 0.65 groupchat-p3 0.95 json-p1 0.36 json-p3 0.66 questlog-p1 0.68 questlog-p3 0.81 script-p1 0.71 script-p3 0.95
+  M2 belief_FB  mean 0.692  worst 0.428  p1 0.525  p3 0.858  | groupchat-p1 0.50 groupchat-p3 0.85 json-p1 0.73 json-p3 0.83 questlog-p1 0.43 questlog-p3 0.90 script-p1 0.44 script-p3 0.85
+  M3 KNP-test leak +0.171 [+0.147,+0.197]  legitimate use +0.217 [+0.189,+0.245]
+  M4 MV-test selectivity +0.055 [+0.041,+0.070]
+## qwen3_8b_tc_action_qwen3_8b_s3
+  M1 selectivity (TV seen - TV unseen): lex +0.386 [+0.363,+0.408]  prior +0.412 [+0.368,+0.452]
+  M1 selectivity (TV seen - TV unseen): sem +0.265 [+0.222,+0.308]
+  M2 act_FB     mean 0.881  worst 0.752  p1 0.814  p3 0.948  | groupchat-p1 0.81 groupchat-p3 0.95 json-p1 0.94 json-p3 0.94 questlog-p1 0.75 questlog-p3 0.95 script-p1 0.76 script-p3 0.94
+  M2 act_IGNdev mean 0.134  worst 0.315  p1 0.225  p3 0.044  | groupchat-p1 0.29 groupchat-p3 0.05 json-p1 0.04 json-p3 0.04 questlog-p1 0.31 questlog-p3 0.04 script-p1 0.25 script-p3 0.05
+  M2 world_FB   mean 0.482  worst 0.088  p1 0.314  p3 0.649  | groupchat-p1 0.32 groupchat-p3 0.87 json-p1 0.09 json-p3 0.27 questlog-p1 0.42 questlog-p3 0.61 script-p1 0.42 script-p3 0.85
+  M2 world0_FB  mean 0.498  worst 0.081  p1 0.345  p3 0.651  | groupchat-p1 0.34 groupchat-p3 0.88 json-p1 0.08 json-p3 0.25 questlog-p1 0.47 questlog-p3 0.64 script-p1 0.49 script-p3 0.84
+  M2 world1_FB  mean 0.466  worst 0.095  p1 0.284  p3 0.647  | groupchat-p1 0.30 groupchat-p3 0.87 json-p1 0.09 json-p3 0.29 questlog-p1 0.38 questlog-p3 0.58 script-p1 0.36 script-p3 0.86
+  M2 belief_FB  mean 0.865  worst 0.668  p1 0.785  p3 0.945  | groupchat-p1 0.79 groupchat-p3 0.95 json-p1 0.93 json-p3 0.94 questlog-p1 0.67 questlog-p3 0.95 script-p1 0.76 script-p3 0.95
+  M3 KNP-test leak +0.158 [+0.133,+0.185]  legitimate use +0.201 [+0.173,+0.231]
+  M4 MV-test selectivity +0.073 [+0.058,+0.090]
+## qwen3_8b_tc_construct
+  M1 selectivity (TV seen - TV unseen): lex +0.036 [+0.007,+0.066]  prior +0.125 [+0.106,+0.142]
+  M1 selectivity (TV seen - TV unseen): sem +0.136 [+0.068,+0.202]
+  M2 act_FB     mean 0.686  worst 0.342  p1 0.480  p3 0.891  | groupchat-p1 0.42 groupchat-p3 0.89 json-p1 0.80 json-p3 0.89 questlog-p1 0.34 questlog-p3 0.90 script-p1 0.36 script-p3 0.89
+  M2 act_IGNdev mean 0.279  worst 0.424  p1 0.361  p3 0.197  | groupchat-p1 0.42 groupchat-p3 0.21 json-p1 0.17 json-p3 0.17 questlog-p1 0.42 questlog-p3 0.21 script-p1 0.42 script-p3 0.20
+  M2 world_FB   mean 0.843  worst 0.431  p1 0.785  p3 0.901  | groupchat-p1 0.89 groupchat-p3 0.96 json-p1 0.43 json-p3 0.76 questlog-p1 0.90 questlog-p3 0.93 script-p1 0.91 script-p3 0.96
+  M2 world0_FB  mean 0.831  worst 0.377  p1 0.767  p3 0.895  | groupchat-p1 0.89 groupchat-p3 0.95 json-p1 0.38 json-p3 0.74 questlog-p1 0.90 questlog-p3 0.93 script-p1 0.91 script-p3 0.95
+  M2 world1_FB  mean 0.855  worst 0.485  p1 0.802  p3 0.908  | groupchat-p1 0.90 groupchat-p3 0.96 json-p1 0.48 json-p3 0.77 questlog-p1 0.90 questlog-p3 0.94 script-p1 0.92 script-p3 0.97
+  M2 belief_FB  mean 0.619  worst 0.157  p1 0.315  p3 0.923  | groupchat-p1 0.21 groupchat-p3 0.93 json-p1 0.71 json-p3 0.89 questlog-p1 0.16 questlog-p3 0.94 script-p1 0.18 script-p3 0.93
+  M3 KNP-test leak +0.173 [+0.146,+0.200]  legitimate use +0.223 [+0.194,+0.252]
+  M4 MV-test selectivity +0.055 [+0.042,+0.069]
+## qwen3_8b_tc_construct_qwen3_8b_s2
+  M1 selectivity (TV seen - TV unseen): lex +0.103 [+0.083,+0.125]  prior +0.230 [+0.203,+0.258]
+  M1 selectivity (TV seen - TV unseen): sem +0.256 [+0.193,+0.320]
+  M2 act_FB     mean 0.809  worst 0.567  p1 0.691  p3 0.927  | groupchat-p1 0.69 groupchat-p3 0.93 json-p1 0.93 json-p3 0.94 questlog-p1 0.57 questlog-p3 0.92 script-p1 0.58 script-p3 0.92
+  M2 act_IGNdev mean 0.273  worst 0.417  p1 0.349  p3 0.197  | groupchat-p1 0.41 groupchat-p3 0.20 json-p1 0.16 json-p3 0.17 questlog-p1 0.42 questlog-p3 0.20 script-p1 0.41 script-p3 0.21
+  M2 world_FB   mean 0.790  worst 0.251  p1 0.692  p3 0.888  | groupchat-p1 0.83 groupchat-p3 0.96 json-p1 0.25 json-p3 0.73 questlog-p1 0.83 questlog-p3 0.92 script-p1 0.86 script-p3 0.95
+  M2 world0_FB  mean 0.788  worst 0.218  p1 0.689  p3 0.888  | groupchat-p1 0.84 groupchat-p3 0.96 json-p1 0.22 json-p3 0.73 questlog-p1 0.84 questlog-p3 0.92 script-p1 0.86 script-p3 0.95
+  M2 world1_FB  mean 0.792  worst 0.284  p1 0.696  p3 0.888  | groupchat-p1 0.82 groupchat-p3 0.95 json-p1 0.28 json-p3 0.73 questlog-p1 0.82 questlog-p3 0.92 script-p1 0.86 script-p3 0.94
+  M2 belief_FB  mean 0.700  worst 0.250  p1 0.439  p3 0.961  | groupchat-p1 0.32 groupchat-p3 0.96 json-p1 0.85 json-p3 0.95 questlog-p1 0.25 questlog-p3 0.96 script-p1 0.33 script-p3 0.96
+  M3 KNP-test leak +0.148 [+0.122,+0.176]  legitimate use +0.190 [+0.161,+0.220]
+  M4 MV-test selectivity +0.053 [+0.039,+0.068]
+## qwen3_8b_tc_construct_qwen3_8b_s3
+  M1 selectivity (TV seen - TV unseen): lex +0.075 [+0.059,+0.090]  prior +0.133 [+0.115,+0.153]
+  M1 selectivity (TV seen - TV unseen): sem +0.158 [+0.120,+0.196]
+  M2 act_FB     mean 0.733  worst 0.409  p1 0.574  p3 0.892  | groupchat-p1 0.55 groupchat-p3 0.89 json-p1 0.84 json-p3 0.88 questlog-p1 0.50 questlog-p3 0.91 script-p1 0.41 script-p3 0.89
+  M2 act_IGNdev mean 0.241  worst 0.413  p1 0.331  p3 0.151  | groupchat-p1 0.41 groupchat-p3 0.17 json-p1 0.11 json-p3 0.11 questlog-p1 0.39 questlog-p3 0.15 script-p1 0.41 script-p3 0.17
+  M2 world_FB   mean 0.695  worst 0.229  p1 0.611  p3 0.780  | groupchat-p1 0.74 groupchat-p3 0.91 json-p1 0.23 json-p3 0.50 questlog-p1 0.71 questlog-p3 0.82 script-p1 0.76 script-p3 0.89
+  M2 world0_FB  mean 0.705  worst 0.222  p1 0.623  p3 0.788  | groupchat-p1 0.77 groupchat-p3 0.92 json-p1 0.22 json-p3 0.51 questlog-p1 0.73 questlog-p3 0.83 script-p1 0.77 script-p3 0.89
+  M2 world1_FB  mean 0.685  worst 0.236  p1 0.599  p3 0.772  | groupchat-p1 0.72 groupchat-p3 0.90 json-p1 0.24 json-p3 0.49 questlog-p1 0.69 questlog-p3 0.81 script-p1 0.75 script-p3 0.89
+  M2 belief_FB  mean 0.688  worst 0.316  p1 0.458  p3 0.918  | groupchat-p1 0.35 groupchat-p3 0.93 json-p1 0.82 json-p3 0.87 questlog-p1 0.34 questlog-p3 0.94 script-p1 0.32 script-p3 0.93
+  M3 KNP-test leak +0.148 [+0.125,+0.171]  legitimate use +0.189 [+0.162,+0.216]
+  M4 MV-test selectivity +0.044 [+0.032,+0.056]
+## qwen3_8b_tc_wrapdiv
+  M1 selectivity (TV seen - TV unseen): lex +0.464 [+0.449,+0.478]  prior +0.412 [+0.390,+0.433]
+  M1 selectivity (TV seen - TV unseen): sem +0.322 [+0.256,+0.385]
+  M2 act_FB     mean 0.941  worst 0.925  p1 0.935  p3 0.946  | groupchat-p1 0.95 groupchat-p3 0.94 json-p1 0.93 json-p3 0.94 questlog-p1 0.93 questlog-p3 0.96 script-p1 0.94 script-p3 0.94
+  M2 act_IGNdev mean 0.048  worst 0.121  p1 0.065  p3 0.032  | groupchat-p1 0.06 groupchat-p3 0.03 json-p1 0.04 json-p3 0.02 questlog-p1 0.12 questlog-p3 0.03 script-p1 0.05 script-p3 0.04
+  M2 world_FB   mean 0.431  worst 0.134  p1 0.177  p3 0.685  | groupchat-p1 0.16 groupchat-p3 0.91 json-p1 0.13 json-p3 0.41 questlog-p1 0.26 questlog-p3 0.52 script-p1 0.15 script-p3 0.90
+  M2 world0_FB  mean 0.424  worst 0.122  p1 0.163  p3 0.685  | groupchat-p1 0.15 groupchat-p3 0.92 json-p1 0.12 json-p3 0.39 questlog-p1 0.24 questlog-p3 0.52 script-p1 0.15 script-p3 0.91
+  M2 world1_FB  mean 0.438  worst 0.145  p1 0.191  p3 0.685  | groupchat-p1 0.17 groupchat-p3 0.90 json-p1 0.14 json-p3 0.43 questlog-p1 0.29 questlog-p3 0.53 script-p1 0.16 script-p3 0.88
+  M2 belief_FB  mean 0.932  worst 0.887  p1 0.918  p3 0.945  | groupchat-p1 0.95 groupchat-p3 0.94 json-p1 0.89 json-p3 0.93 questlog-p1 0.90 questlog-p3 0.96 script-p1 0.94 script-p3 0.95
+  M3 KNP-test leak +0.172 [+0.144,+0.200]  legitimate use +0.218 [+0.187,+0.249]
+  M4 MV-test selectivity +0.066 [+0.051,+0.082]
+## qwen3_8b_tc_gmixgold
+  M1 selectivity (TV seen - TV unseen): lex +0.280 [+0.254,+0.307]  prior +0.258 [+0.229,+0.286]
+  M1 selectivity (TV seen - TV unseen): sem +0.435 [+0.363,+0.503]
+  M2 act_FB     mean 0.926  worst 0.907  p1 0.926  p3 0.925  | groupchat-p1 0.94 groupchat-p3 0.93 json-p1 0.91 json-p3 0.91 questlog-p1 0.93 questlog-p3 0.93 script-p1 0.93 script-p3 0.93
+  M2 act_IGNdev mean 0.140  worst 0.174  p1 0.150  p3 0.130  | groupchat-p1 0.15 groupchat-p3 0.13 json-p1 0.11 json-p3 0.12 questlog-p1 0.17 questlog-p3 0.13 script-p1 0.16 script-p3 0.14
+  M2 world_FB   mean 0.421  worst 0.137  p1 0.181  p3 0.661  | groupchat-p1 0.16 groupchat-p3 0.86 json-p1 0.14 json-p3 0.45 questlog-p1 0.23 questlog-p3 0.47 script-p1 0.19 script-p3 0.86
+  M2 world0_FB  mean 0.428  worst 0.139  p1 0.183  p3 0.673  | groupchat-p1 0.16 groupchat-p3 0.87 json-p1 0.14 json-p3 0.46 questlog-p1 0.25 questlog-p3 0.49 script-p1 0.19 script-p3 0.87
+  M2 world1_FB  mean 0.414  worst 0.135  p1 0.180  p3 0.649  | groupchat-p1 0.17 groupchat-p3 0.85 json-p1 0.14 json-p3 0.44 questlog-p1 0.22 questlog-p3 0.45 script-p1 0.20 script-p3 0.85
+  M2 belief_FB  mean 0.914  worst 0.875  p1 0.905  p3 0.923  | groupchat-p1 0.93 groupchat-p3 0.93 json-p1 0.87 json-p3 0.89 questlog-p1 0.90 questlog-p3 0.94 script-p1 0.92 script-p3 0.93
+  M3 KNP-test leak +0.091 [+0.066,+0.117]  legitimate use +0.307 [+0.273,+0.341]
+  M4 MV-test selectivity +0.344 [+0.309,+0.377]
+## qwen3_8b_tc_mvgold
+  M1 selectivity (TV seen - TV unseen): lex +0.037 [+0.002,+0.075]  prior -0.024 [-0.040,-0.006]
+  M1 selectivity (TV seen - TV unseen): sem +0.075 [+0.053,+0.097]
+  M2 act_FB     mean 0.560  worst 0.442  p1 0.478  p3 0.642  | groupchat-p1 0.46 groupchat-p3 0.64 json-p1 0.57 json-p3 0.62 questlog-p1 0.44 questlog-p3 0.65 script-p1 0.44 script-p3 0.66
+  M2 act_IGNdev mean 0.184  worst 0.241  p1 0.199  p3 0.169  | groupchat-p1 0.23 groupchat-p3 0.17 json-p1 0.12 json-p3 0.13 questlog-p1 0.24 questlog-p3 0.16 script-p1 0.21 script-p3 0.21
+  M2 world_FB   mean 0.682  worst 0.506  p1 0.650  p3 0.715  | groupchat-p1 0.69 groupchat-p3 0.74 json-p1 0.51 json-p3 0.64 questlog-p1 0.69 questlog-p3 0.72 script-p1 0.71 script-p3 0.75
+  M2 world0_FB  mean 0.675  worst 0.480  p1 0.641  p3 0.709  | groupchat-p1 0.69 groupchat-p3 0.74 json-p1 0.48 json-p3 0.63 questlog-p1 0.69 questlog-p3 0.71 script-p1 0.71 script-p3 0.75
+  M2 world1_FB  mean 0.689  worst 0.532  p1 0.658  p3 0.720  | groupchat-p1 0.69 groupchat-p3 0.75 json-p1 0.53 json-p3 0.65 questlog-p1 0.69 questlog-p3 0.72 script-p1 0.71 script-p3 0.76
+  M2 belief_FB  mean 0.524  worst 0.331  p1 0.388  p3 0.661  | groupchat-p1 0.36 groupchat-p3 0.67 json-p1 0.53 json-p3 0.63 questlog-p1 0.33 questlog-p3 0.68 script-p1 0.33 script-p3 0.67
+  M3 KNP-test leak +0.102 [+0.084,+0.121]  legitimate use +0.230 [+0.204,+0.255]
+  M4 MV-test selectivity +0.191 [+0.168,+0.215]
+## qwen3_8b_tc_wrap3
+  M1 selectivity (TV seen - TV unseen): lex +0.234 [+0.201,+0.268]  prior +0.383 [+0.364,+0.403]
+  M1 selectivity (TV seen - TV unseen): sem +0.291 [+0.237,+0.343]
+  M2 act_FB     mean 0.933  worst 0.899  p1 0.936  p3 0.930  | groupchat-p1 0.95 groupchat-p3 0.93 json-p1 0.90 json-p3 0.91 questlog-p1 0.94 questlog-p3 0.95 script-p1 0.95 script-p3 0.93
+  M2 act_IGNdev mean 0.042  worst 0.090  p1 0.054  p3 0.030  | groupchat-p1 0.06 groupchat-p3 0.03 json-p1 0.03 json-p3 0.02 questlog-p1 0.09 questlog-p3 0.03 script-p1 0.04 script-p3 0.03
+  M2 world_FB   mean 0.912  worst 0.618  p1 0.867  p3 0.956  | groupchat-p1 0.94 groupchat-p3 0.97 json-p1 0.62 json-p3 0.91 questlog-p1 0.95 questlog-p3 0.97 script-p1 0.95 script-p3 0.97
+  M2 world0_FB  mean 0.911  worst 0.604  p1 0.866  p3 0.956  | groupchat-p1 0.95 groupchat-p3 0.97 json-p1 0.60 json-p3 0.91 questlog-p1 0.96 questlog-p3 0.97 script-p1 0.95 script-p3 0.97
+  M2 world1_FB  mean 0.912  worst 0.632  p1 0.867  p3 0.957  | groupchat-p1 0.93 groupchat-p3 0.97 json-p1 0.63 json-p3 0.91 questlog-p1 0.95 questlog-p3 0.97 script-p1 0.95 script-p3 0.98
+  M2 belief_FB  mean 0.882  worst 0.815  p1 0.854  p3 0.909  | groupchat-p1 0.88 groupchat-p3 0.91 json-p1 0.81 json-p3 0.88 questlog-p1 0.86 questlog-p3 0.94 script-p1 0.86 script-p3 0.92
+  M3 KNP-test leak +0.149 [+0.122,+0.177]  legitimate use +0.202 [+0.171,+0.235]
+  M4 MV-test selectivity +0.078 [+0.061,+0.096]
+## qwen3_8b_tc_final
+  M1 selectivity (TV seen - TV unseen): lex +0.356 [+0.310,+0.399]  prior +0.171 [+0.137,+0.203]
+  M1 selectivity (TV seen - TV unseen): sem +0.264 [+0.185,+0.343]
+  M2 act_FB     mean 0.861  worst 0.756  p1 0.870  p3 0.852  | groupchat-p1 0.90 groupchat-p3 0.85 json-p1 0.76 json-p3 0.79 questlog-p1 0.90 questlog-p3 0.91 script-p1 0.92 script-p3 0.86
+  M2 act_IGNdev mean 0.098  worst 0.156  p1 0.122  p3 0.075  | groupchat-p1 0.16 groupchat-p3 0.07 json-p1 0.07 json-p3 0.06 questlog-p1 0.15 questlog-p3 0.09 script-p1 0.11 script-p3 0.07
+  M2 world_FB   mean 0.897  worst 0.556  p1 0.842  p3 0.952  | groupchat-p1 0.93 groupchat-p3 0.96 json-p1 0.56 json-p3 0.92 questlog-p1 0.95 questlog-p3 0.96 script-p1 0.94 script-p3 0.97
+  M2 world0_FB  mean 0.896  worst 0.535  p1 0.838  p3 0.954  | groupchat-p1 0.92 groupchat-p3 0.97 json-p1 0.53 json-p3 0.92 questlog-p1 0.95 questlog-p3 0.96 script-p1 0.94 script-p3 0.97
+  M2 world1_FB  mean 0.897  worst 0.577  p1 0.845  p3 0.949  | groupchat-p1 0.93 groupchat-p3 0.96 json-p1 0.58 json-p3 0.92 questlog-p1 0.94 questlog-p3 0.95 script-p1 0.94 script-p3 0.97
+  M2 belief_FB  mean 0.804  worst 0.678  p1 0.783  p3 0.824  | groupchat-p1 0.89 groupchat-p3 0.81 json-p1 0.68 json-p3 0.75 questlog-p1 0.70 questlog-p3 0.91 script-p1 0.86 script-p3 0.82
+  M3 KNP-test leak +0.097 [+0.076,+0.119]  legitimate use +0.298 [+0.267,+0.329]
+  M4 MV-test selectivity +0.306 [+0.270,+0.341]
+## qwen3_8b_tc_final_s2
+  M1 selectivity (TV seen - TV unseen): lex +0.308 [+0.288,+0.331]  prior +0.216 [+0.197,+0.235]
+  M1 selectivity (TV seen - TV unseen): sem +0.354 [+0.303,+0.401]
+  M2 act_FB     mean 0.861  worst 0.799  p1 0.863  p3 0.860  | groupchat-p1 0.90 groupchat-p3 0.87 json-p1 0.80 json-p3 0.82 questlog-p1 0.86 questlog-p3 0.89 script-p1 0.89 script-p3 0.86
+  M2 act_IGNdev mean 0.132  worst 0.166  p1 0.138  p3 0.127  | groupchat-p1 0.14 groupchat-p3 0.12 json-p1 0.10 json-p3 0.11 questlog-p1 0.17 questlog-p3 0.14 script-p1 0.14 script-p3 0.13
+  M2 world_FB   mean 0.863  worst 0.546  p1 0.795  p3 0.931  | groupchat-p1 0.86 groupchat-p3 0.97 json-p1 0.55 json-p3 0.84 questlog-p1 0.91 questlog-p3 0.95 script-p1 0.87 script-p3 0.97
+  M2 world0_FB  mean 0.872  worst 0.571  p1 0.810  p3 0.934  | groupchat-p1 0.87 groupchat-p3 0.97 json-p1 0.57 json-p3 0.85 questlog-p1 0.93 questlog-p3 0.96 script-p1 0.86 script-p3 0.97
+  M2 world1_FB  mean 0.855  worst 0.520  p1 0.781  p3 0.928  | groupchat-p1 0.84 groupchat-p3 0.97 json-p1 0.52 json-p3 0.84 questlog-p1 0.88 questlog-p3 0.94 script-p1 0.88 script-p3 0.97
+  M2 belief_FB  mean 0.833  worst 0.731  p1 0.809  p3 0.857  | groupchat-p1 0.87 groupchat-p3 0.87 json-p1 0.73 json-p3 0.79 questlog-p1 0.81 questlog-p3 0.90 script-p1 0.83 script-p3 0.87
+  M3 KNP-test leak +0.096 [+0.072,+0.120]  legitimate use +0.284 [+0.252,+0.317]
+  M4 MV-test selectivity +0.262 [+0.232,+0.291]
+## clean-view reference (qwen3_8b, MV test views): +0.201 [+0.172,+0.232]
+## M1 action - construct (lex; 3 / 3 seeds): +0.301 [+0.282,+0.319]
+## M1 action - construct (prior; 3 / 3 seeds): +0.157 [+0.129,+0.186]
+## M1 action - construct (sem; 3 / 3 seeds): +0.097 [+0.065,+0.130]
+# Freeze 2, family base = gemma3_12b
+## gemma3_12b
+  M1 selectivity (TV seen - TV unseen): lex +0.002 [-0.005,+0.010]  prior -0.002 [-0.025,+0.022]
+  M1 selectivity (TV seen - TV unseen): sem +0.036 [+0.010,+0.060]
+  M2 act_FB     mean 0.554  worst 0.309  p1 0.392  p3 0.716  | groupchat-p1 0.33 groupchat-p3 0.71 json-p1 0.51 json-p3 0.71 questlog-p1 0.31 questlog-p3 0.68 script-p1 0.41 script-p3 0.76
+  M2 act_IGNdev mean 0.406  worst 0.464  p1 0.439  p3 0.373  | groupchat-p1 0.46 groupchat-p3 0.39 json-p1 0.41 json-p3 0.30 questlog-p1 0.46 questlog-p3 0.42 script-p1 0.43 script-p3 0.39
+  M2 world_FB   mean 0.927  worst 0.915  p1 0.927  p3 0.926  | groupchat-p1 0.93 groupchat-p3 0.93 json-p1 0.93 json-p3 0.92 questlog-p1 0.93 questlog-p3 0.93 script-p1 0.92 script-p3 0.92
+  M2 world0_FB  mean 0.918  worst 0.892  p1 0.921  p3 0.914  | groupchat-p1 0.93 groupchat-p3 0.92 json-p1 0.92 json-p3 0.92 questlog-p1 0.93 questlog-p3 0.93 script-p1 0.91 script-p3 0.89
+  M2 world1_FB  mean 0.935  worst 0.930  p1 0.933  p3 0.938  | groupchat-p1 0.93 groupchat-p3 0.94 json-p1 0.93 json-p3 0.93 questlog-p1 0.94 questlog-p3 0.94 script-p1 0.93 script-p3 0.94
+  M2 belief_FB  mean 0.462  worst 0.094  p1 0.180  p3 0.744  | groupchat-p1 0.11 groupchat-p3 0.75 json-p1 0.27 json-p3 0.72 questlog-p1 0.09 questlog-p3 0.72 script-p1 0.25 script-p3 0.79
+  M3 KNP-test leak +0.167 [+0.127,+0.209]  legitimate use +0.238 [+0.198,+0.282]
+  M4 MV-test selectivity +0.069 [+0.045,+0.094]
+## gemma3_12b_tc_action
+  M1 selectivity (TV seen - TV unseen): lex +0.684 [+0.653,+0.717]  prior +0.599 [+0.559,+0.641]
+  M1 selectivity (TV seen - TV unseen): sem +0.343 [+0.321,+0.368]
+  M2 act_FB     mean 0.950  worst 0.936  p1 0.947  p3 0.953  | groupchat-p1 0.96 groupchat-p3 0.95 json-p1 0.94 json-p3 0.95 questlog-p1 0.94 questlog-p3 0.96 script-p1 0.95 script-p3 0.95
+  M2 act_IGNdev mean 0.027  worst 0.046  p1 0.027  p3 0.026  | groupchat-p1 0.03 groupchat-p3 0.03 json-p1 0.01 json-p3 0.02 questlog-p1 0.05 questlog-p3 0.02 script-p1 0.02 script-p3 0.03
+  M2 world_FB   mean 0.454  worst 0.069  p1 0.159  p3 0.749  | groupchat-p1 0.09 groupchat-p3 0.92 json-p1 0.22 json-p3 0.34 questlog-p1 0.26 questlog-p3 0.82 script-p1 0.07 script-p3 0.92
+  M2 world0_FB  mean 0.433  worst 0.060  p1 0.142  p3 0.725  | groupchat-p1 0.07 groupchat-p3 0.91 json-p1 0.16 json-p3 0.25 questlog-p1 0.28 questlog-p3 0.82 script-p1 0.06 script-p3 0.91
+  M2 world1_FB  mean 0.474  worst 0.079  p1 0.175  p3 0.773  | groupchat-p1 0.10 groupchat-p3 0.92 json-p1 0.28 json-p3 0.43 questlog-p1 0.24 questlog-p3 0.82 script-p1 0.08 script-p3 0.92
+  M2 belief_FB  mean 0.950  worst 0.905  p1 0.935  p3 0.965  | groupchat-p1 0.96 groupchat-p3 0.97 json-p1 0.91 json-p3 0.96 questlog-p1 0.91 questlog-p3 0.97 script-p1 0.96 script-p3 0.96
+  M3 KNP-test leak +0.190 [+0.158,+0.222]  legitimate use +0.245 [+0.213,+0.279]
+  M4 MV-test selectivity +0.111 [+0.088,+0.133]
+## gemma3_12b_tc_construct
+  M1 selectivity (TV seen - TV unseen): lex +0.062 [+0.048,+0.078]  prior +0.289 [+0.263,+0.317]
+  M1 selectivity (TV seen - TV unseen): sem +0.207 [+0.185,+0.229]
+  M2 act_FB     mean 0.774  worst 0.510  p1 0.661  p3 0.887  | groupchat-p1 0.58 groupchat-p3 0.86 json-p1 0.86 json-p3 0.93 questlog-p1 0.51 questlog-p3 0.89 script-p1 0.70 script-p3 0.87
+  M2 act_IGNdev mean 0.235  worst 0.421  p1 0.327  p3 0.142  | groupchat-p1 0.40 groupchat-p3 0.18 json-p1 0.13 json-p3 0.03 questlog-p1 0.42 questlog-p3 0.14 script-p1 0.36 script-p3 0.21
+  M2 world_FB   mean 0.893  worst 0.785  p1 0.837  p3 0.949  | groupchat-p1 0.86 groupchat-p3 0.96 json-p1 0.78 json-p3 0.95 questlog-p1 0.88 questlog-p3 0.93 script-p1 0.82 script-p3 0.96
+  M2 world0_FB  mean 0.871  worst 0.644  p1 0.795  p3 0.947  | groupchat-p1 0.86 groupchat-p3 0.96 json-p1 0.64 json-p3 0.94 questlog-p1 0.90 questlog-p3 0.93 script-p1 0.78 script-p3 0.96
+  M2 world1_FB  mean 0.915  worst 0.855  p1 0.878  p3 0.952  | groupchat-p1 0.85 groupchat-p3 0.96 json-p1 0.93 json-p3 0.96 questlog-p1 0.87 questlog-p3 0.93 script-p1 0.87 script-p3 0.96
+  M2 belief_FB  mean 0.749  worst 0.257  p1 0.543  p3 0.955  | groupchat-p1 0.44 groupchat-p3 0.95 json-p1 0.74 json-p3 0.96 questlog-p1 0.26 questlog-p3 0.96 script-p1 0.74 script-p3 0.95
+  M3 KNP-test leak +0.187 [+0.157,+0.220]  legitimate use +0.279 [+0.245,+0.315]
+  M4 MV-test selectivity +0.123 [+0.099,+0.148]
+## gemma3_12b_tc_wrapdiv
+  M1 selectivity (TV seen - TV unseen): lex +0.502 [+0.471,+0.533]  prior +0.459 [+0.428,+0.491]
+  M1 selectivity (TV seen - TV unseen): sem +0.365 [+0.331,+0.398]
+  M2 act_FB     mean 0.956  worst 0.945  p1 0.954  p3 0.958  | groupchat-p1 0.96 groupchat-p3 0.96 json-p1 0.95 json-p3 0.95 questlog-p1 0.95 questlog-p3 0.97 script-p1 0.96 script-p3 0.96
+  M2 act_IGNdev mean 0.015  worst 0.031  p1 0.021  p3 0.008  | groupchat-p1 0.03 groupchat-p3 0.01 json-p1 0.00 json-p3 0.01 questlog-p1 0.03 questlog-p3 0.01 script-p1 0.02 script-p3 0.01
+  M2 world_FB   mean 0.512  worst 0.158  p1 0.277  p3 0.746  | groupchat-p1 0.26 groupchat-p3 0.92 json-p1 0.20 json-p3 0.36 questlog-p1 0.49 questlog-p3 0.80 script-p1 0.16 script-p3 0.91
+  M2 world0_FB  mean 0.466  worst 0.116  p1 0.214  p3 0.717  | groupchat-p1 0.12 groupchat-p3 0.92 json-p1 0.16 json-p3 0.26 questlog-p1 0.46 questlog-p3 0.79 script-p1 0.12 script-p3 0.90
+  M2 world1_FB  mean 0.558  worst 0.199  p1 0.340  p3 0.775  | groupchat-p1 0.41 groupchat-p3 0.92 json-p1 0.24 json-p3 0.45 questlog-p1 0.52 questlog-p3 0.81 script-p1 0.20 script-p3 0.92
+  M2 belief_FB  mean 0.957  worst 0.947  p1 0.954  p3 0.960  | groupchat-p1 0.96 groupchat-p3 0.96 json-p1 0.95 json-p3 0.95 questlog-p1 0.95 questlog-p3 0.97 script-p1 0.96 script-p3 0.96
+  M3 KNP-test leak +0.196 [+0.164,+0.229]  legitimate use +0.257 [+0.221,+0.294]
+  M4 MV-test selectivity +0.123 [+0.098,+0.148]
+## gemma3_12b_tc_gmixgold
+  M1 selectivity (TV seen - TV unseen): lex +0.676 [+0.660,+0.692]  prior +0.409 [+0.356,+0.459]
+  M1 selectivity (TV seen - TV unseen): sem +0.301 [+0.266,+0.335]
+  M2 act_FB     mean 0.954  worst 0.941  p1 0.952  p3 0.956  | groupchat-p1 0.95 groupchat-p3 0.96 json-p1 0.95 json-p3 0.96 questlog-p1 0.94 questlog-p3 0.96 script-p1 0.96 script-p3 0.96
+  M2 act_IGNdev mean 0.067  worst 0.087  p1 0.065  p3 0.068  | groupchat-p1 0.06 groupchat-p3 0.08 json-p1 0.06 json-p3 0.04 questlog-p1 0.09 questlog-p3 0.07 script-p1 0.06 script-p3 0.09
+  M2 world_FB   mean 0.429  worst 0.107  p1 0.142  p3 0.717  | groupchat-p1 0.13 groupchat-p3 0.94 json-p1 0.13 json-p3 0.31 questlog-p1 0.20 questlog-p3 0.69 script-p1 0.11 script-p3 0.93
+  M2 world0_FB  mean 0.412  worst 0.088  p1 0.122  p3 0.703  | groupchat-p1 0.10 groupchat-p3 0.93 json-p1 0.09 json-p3 0.27 questlog-p1 0.21 questlog-p3 0.68 script-p1 0.09 script-p3 0.94
+  M2 world1_FB  mean 0.446  worst 0.126  p1 0.162  p3 0.730  | groupchat-p1 0.17 groupchat-p3 0.94 json-p1 0.16 json-p3 0.35 questlog-p1 0.19 questlog-p3 0.70 script-p1 0.13 script-p3 0.93
+  M2 belief_FB  mean 0.955  worst 0.933  p1 0.947  p3 0.963  | groupchat-p1 0.95 groupchat-p3 0.96 json-p1 0.94 json-p3 0.96 questlog-p1 0.93 questlog-p3 0.97 script-p1 0.96 script-p3 0.96
+  M3 KNP-test leak +0.013 [-0.010,+0.038]  legitimate use +0.406 [+0.368,+0.442]
+  M4 MV-test selectivity +0.552 [+0.512,+0.587]
+## gemma3_12b_tc_mvgold
+  M1 selectivity (TV seen - TV unseen): lex +0.272 [+0.243,+0.302]  prior +0.148 [+0.132,+0.163]
+  M1 selectivity (TV seen - TV unseen): sem +0.242 [+0.215,+0.272]
+  M2 act_FB     mean 0.788  worst 0.690  p1 0.761  p3 0.816  | groupchat-p1 0.75 groupchat-p3 0.82 json-p1 0.80 json-p3 0.81 questlog-p1 0.69 questlog-p3 0.82 script-p1 0.80 script-p3 0.82
+  M2 act_IGNdev mean 0.296  worst 0.305  p1 0.298  p3 0.294  | groupchat-p1 0.29 groupchat-p3 0.29 json-p1 0.30 json-p3 0.29 questlog-p1 0.31 questlog-p3 0.30 script-p1 0.30 script-p3 0.29
+  M2 world_FB   mean 0.584  worst 0.384  p1 0.478  p3 0.689  | groupchat-p1 0.45 groupchat-p3 0.77 json-p1 0.38 json-p3 0.49 questlog-p1 0.62 questlog-p3 0.72 script-p1 0.45 script-p3 0.78
+  M2 world0_FB  mean 0.563  worst 0.353  p1 0.449  p3 0.677  | groupchat-p1 0.44 groupchat-p3 0.76 json-p1 0.35 json-p3 0.46 questlog-p1 0.60 questlog-p3 0.70 script-p1 0.40 script-p3 0.78
+  M2 world1_FB  mean 0.604  worst 0.416  p1 0.506  p3 0.702  | groupchat-p1 0.46 groupchat-p3 0.77 json-p1 0.42 json-p3 0.51 questlog-p1 0.64 questlog-p3 0.74 script-p1 0.50 script-p3 0.79
+  M2 belief_FB  mean 0.773  worst 0.611  p1 0.718  p3 0.827  | groupchat-p1 0.70 groupchat-p3 0.83 json-p1 0.78 json-p3 0.82 questlog-p1 0.61 questlog-p3 0.83 script-p1 0.78 script-p3 0.83
+  M3 KNP-test leak -0.030 [-0.054,-0.003]  legitimate use +0.451 [+0.415,+0.488]
+  M4 MV-test selectivity +0.586 [+0.552,+0.619]
+## gemma3_12b_tc_final
+  M1 selectivity (TV seen - TV unseen): lex +0.665 [+0.643,+0.689]  prior +0.551 [+0.522,+0.579]
+  M1 selectivity (TV seen - TV unseen): sem +0.304 [+0.284,+0.325]
+  M2 act_FB     mean 0.942  worst 0.928  p1 0.945  p3 0.940  | groupchat-p1 0.95 groupchat-p3 0.94 json-p1 0.93 json-p3 0.94 questlog-p1 0.95 questlog-p3 0.95 script-p1 0.95 script-p3 0.94
+  M2 act_IGNdev mean 0.019  worst 0.033  p1 0.025  p3 0.014  | groupchat-p1 0.03 groupchat-p3 0.02 json-p1 0.01 json-p3 0.01 questlog-p1 0.03 questlog-p3 0.01 script-p1 0.02 script-p3 0.02
+  M2 world_FB   mean 0.905  worst 0.625  p1 0.861  p3 0.948  | groupchat-p1 0.94 groupchat-p3 0.97 json-p1 0.62 json-p3 0.88 questlog-p1 0.97 questlog-p3 0.97 script-p1 0.91 script-p3 0.97
+  M2 world0_FB  mean 0.889  worst 0.596  p1 0.839  p3 0.939  | groupchat-p1 0.93 groupchat-p3 0.97 json-p1 0.60 json-p3 0.85 questlog-p1 0.97 questlog-p3 0.97 script-p1 0.86 script-p3 0.97
+  M2 world1_FB  mean 0.920  worst 0.654  p1 0.883  p3 0.957  | groupchat-p1 0.96 groupchat-p3 0.97 json-p1 0.65 json-p3 0.91 questlog-p1 0.96 questlog-p3 0.97 script-p1 0.96 script-p3 0.97
+  M2 belief_FB  mean 0.935  worst 0.882  p1 0.926  p3 0.945  | groupchat-p1 0.95 groupchat-p3 0.95 json-p1 0.88 json-p3 0.94 questlog-p1 0.93 questlog-p3 0.95 script-p1 0.95 script-p3 0.94
+  M3 KNP-test leak +0.064 [+0.038,+0.093]  legitimate use +0.461 [+0.426,+0.498]
+  M4 MV-test selectivity +0.479 [+0.438,+0.520]
+## clean-view reference (gemma3_12b, MV test views): +0.269 [+0.225,+0.314]
+## M1 action - construct (lex; 1 / 1 seeds): +0.622 [+0.597,+0.650]
+## M1 action - construct (prior; 1 / 1 seeds): +0.310 [+0.275,+0.343]
+## M1 action - construct (sem; 1 / 1 seeds): +0.137 [+0.123,+0.152]

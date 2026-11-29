@@ -3886,3 +3886,9 @@ vLLM 评分（PREFILL "Answer: **"），1,139 个故事，两种模板。补回�
 - 内容迁移：视图教师（gview / mvn）太弱；金标准（mvgold / gmixgold）：Qwen MV .18 / .37、KNP 泄漏 .117 / .085；Gemma MV .62 / .57、KNP 泄漏约 0。
 - 最终配方 final（行动 30 / MV 金标准 30 / 世界 20 / 信念 20）：各项折中；Qwen 种子 2 与 Gemma 版训练中。
 - Freeze 2 规约草案、diag7 轨迹（`src/build_diag7.py`）、KNP-test 提示（`method_knp.py build test`）已生成；自然叙事改写由 Sonnet 手写中。
+
+## 2026-11-29 晚 Freeze 2（训练方法，预注册留出测试）
+
+- 第十轮意见后修订规约并冻结（commit 2126875），20 个检查点在 diag7 / KNP-test / MV test / 受控集 test1 上各运行一次。为提速，改为一次加载 + 6 卡任务池（`src/launch/f2worker.sh`、`score_multi.py`），打分逻辑不变。
+- `src/freeze2_verdict.py`：M1–M4 在两个家族上全部通过（`results/freeze2_test_2026-11-29.txt`）。残余弱点：JSON 第一人称包装下的世界问题（final .53–.65，低于底座）。
+

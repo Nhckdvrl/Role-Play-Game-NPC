@@ -109,3 +109,5 @@
   - `~/rp_mech/freeze2/diag7.jsonl`（93,312 个提示：显式 / 隐含 / 自然叙事 × 4 类包装 × 2 种人称 × 3 类问题 × 2 种问法 × 2 种选项顺序）：`f9aab11eba4097aad84554ee3f759a9c8263edc4c8bde0f8675fa458f5e65773`
   - `~/rp_mech/method/knp_test/prompts.jsonl`（329 个故事，8,554 个提示；`method_knp.py build test`）：`919da57d31517ed19951ef41b55f0fd3c87da6edb1dc14277488b83a76d86b68`
   - MV test 与受控集 test1 的哈希见 FREEZE1_PROTOCOL.md 第 7 节。
+- **测试运行**：2026-11-29 晚，20 个检查点各运行一次（6 卡任务池，只改调度，打分逻辑不变）。结果见 `results/freeze2_test_2026-11-29.txt`。**M1–M4 在两个家族上全部按判据通过**。(b) 的阈值校准不影响结果：按草案的原阈值（无知偏离 ≤ .15、信念 ≥ .80），final 同样通过（.098 / .132 / .019；.804 / .833 / .935）。
+

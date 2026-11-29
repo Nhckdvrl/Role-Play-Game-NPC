@@ -4,7 +4,7 @@
 > - **第一部分（现象与机制）**：Freeze 1 在预注册的留出测试集上一次运行，C1–C5 全部通过（[FREEZE1_PROTOCOL.md](FREEZE1_PROTOCOL.md)，结果 `results/freeze1_test_2026-11-29.txt`）。
 > - **第二部分（学习与调用）**：在开发数据上，两个家族都显示：行动监督比认知监督迁移更广；训练后的模型不会依据问题选择视角（门控 / 过度应用）；行动、世界、信念三类问题对照训练可修复；合成数据与自然金标准数据合并后收益都保留。
 > - **当前讨论稿**：[DISCUSSION_2026-11-29b.md](DISCUSSION_2026-11-29b.md)（按知识库重写）；第十轮外部意见评估见 [FEEDBACK_REVIEW_2026-11-29c.md](FEEDBACK_REVIEW_2026-11-29c.md)。
-> - **Freeze 2**（训练方法）：规约见 [FREEZE2_PROTOCOL.md](FREEZE2_PROTOCOL.md)。
+> - **Freeze 2**（训练方法）：M1–M4 在预注册留出测试上全部通过（两个家族；[FREEZE2_PROTOCOL.md](FREEZE2_PROTOCOL.md)，结果 `results/freeze2_test_2026-11-29.txt`）。
 > - **领域认知**：见仓库知识库 [knowledge/](../../knowledge/README.md)。总览见 [SUMMARY.md](SUMMARY.md) 第 0 节（截至 11-28），全部实验见 [EXPERIMENTS_LOG.md](EXPERIMENTS_LOG.md)。
 
 核心问题：NPC 的身份、知识边界、价值与经历，如何（以及为何没有）转化为它的行动与对话？失败时模型内部发生了什么？怎样修复？
