@@ -3892,3 +3892,8 @@ vLLM 评分（PREFILL "Answer: **"），1,139 个故事，两种模板。补回�
 - 第十轮意见后修订规约并冻结（commit 2126875），20 个检查点在 diag7 / KNP-test / MV test / 受控集 test1 上各运行一次。为提速，改为一次加载 + 6 卡任务池（`src/launch/f2worker.sh`、`score_multi.py`），打分逻辑不变。
 - `src/freeze2_verdict.py`：M1–M4 在两个家族上全部通过（`results/freeze2_test_2026-11-29.txt`）。残余弱点：JSON 第一人称包装下的世界问题（final .53–.65，低于底座）。
 
+## 2026-11-29 深夜 JSON 残余因子诊断（diag8，冻结后探索性）与 ICML 初稿 v1
+
+- diag8（`src/build_diag8.py`、`src/analyze_diag8.py`、`src/table_diag8.py`，`results/diag8_json_residual_2026-11-29.txt`）：格式 × 身份 × 位置，60 条新轨迹，10 个检查点，任务池（本机 0/2/3 + fvcrc21 2/3）。位置假说成立（训练后检查点下降 .09–.61，底座 ≤ .03），格式假说不成立（前置时 ≤ .02）。详见 FEEDBACK_REVIEW_2026-11-29d 第 3 节。
+- ICML 2027 初稿 v1：`paper/icml/main.tex`（官方 icml2027 样式，匿名提交模式，latexmk 编译通过，13 页，未压篇幅），`paper/icml/refs.bib`（arXiv 作者经 API 核对，未核实的标 TODO），图 `paper/icml/figs/make_figs.py`。
+

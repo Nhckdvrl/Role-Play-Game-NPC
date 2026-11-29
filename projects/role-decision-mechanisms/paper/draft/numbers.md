@@ -11,3 +11,22 @@
 | finding 4 | 行动 0.86–0.94；世界 0.86–0.91；信念 0.80–0.94 | M2b：Qwen final .861/.861、.897/.863、.804/.833；Gemma .942、.905、.935 |
 | 摘要、finding 4 | KNP 泄漏降 40% / 62% | M3：Qwen final rel .40（两种子），Gemma final rel .62 |
 | finding 4 | JSON 第一人称世界 0.55–0.63 | analyze_freeze2 逐包装：final json-p1 world0/world1 均值 Qwen s1 .556、s2 .546、Gemma .625 |
+
+## ICML 初稿 v1（`../icml/main.tex`）新增数字的出处
+
+| 正文位置 | 数字 | 出处 |
+|---|---|---|
+| 3.1 | 依赖比 0.81–1.02；看不到 − 干净视图 0.15–0.93；Llama 看得到 0.16–0.36、比值 0.94–1.02 | Freeze 1 C1 各模型行 |
+| 3.1 | 先验信念选择 Qwen .58 / .79，Gemma .57 / .98 | Freeze 1 C4 prior share full / view |
+| 3.1 | MV 选择性 0.02–0.07，参考 0.09–0.31，比例 10–26%，Gemma P 26% [17, 34] | Freeze 1 C5 各行 |
+| 3.2 | 访问说明 .30–.51，认知说明 .01–.05，差 .29–.49；Llama .07 | Freeze 1 C2（Llama、Qwen3、Gemma、Mistral、Qwen3.5、HER） |
+| 3.2 | 旁观者 search 下降 .19 / .41 / .10 / .34；Llama .07，Qwen3.5 .02；tell −.04 到 .21 | Freeze 1 C3 |
+| 3.3 | 屏蔽：Qwen lex .84 → .07（view .06），prior .56 → .06（.06），share .58 → .81（.79）；Gemma .98 → .05，.77 → .01，.57 → .98 | Freeze 1 C4 |
+| 4.2 | 底座 lex 选择性 .00；行动 .21–.52（Qwen 三种子）/ .68；认知 .04–.10 / .06；差 .30、.62；prior .16 / .31，sem .10 / .14 | Freeze 2 analyze 各检查点 M1 行与 "M1 action − construct" 汇总行 |
+| 4.3 | 底座行动 .47 / .55，第一 / 第三人称 .39 / .55、.39 / .72；Qwen action s1 第一人称 .62–.68 vs 第三人称 .89–.94 | Freeze 2 analyze act_FB 行 |
+| 4.3 | wrapdiv 行动 .94 / .95；世界第一 / 第三人称 .18 / .69；Gemma action .16 / .75；底座世界 .85 / .86、.93 / .93；gmixgold 世界 .42 / .43；Qwen action 种子世界下降 .14–.37 | Freeze 2 analyze world_FB 行 |
+| 4.4 | final 出戏 / 叙述者 .90 / .90、.87 / .86、.89 / .92；信念比底座高 .47–.50；无知偏离底座 .30 / .41；M2c 行动降 .06–.07 / .01；wrap3 .93 / .91 / .88；Qwen final JSON 行动 .76–.82 | freeze2_verdict 输出与 analyze 行 |
+| 4.5 | 只用合成数据的组 KNP 泄漏 .15–.17 / .19–.20，MV .04–.12；natural only 行动 .56 / .79 | analyze M3、M4、act_FB 行（action 三种子、construct 三种子、wrapdiv、wrap3；Gemma action、construct、wrapdiv） |
+| 4.5 | JSON 第一人称世界 final .56 / .55 / .62，底座 .81 / .93，其余七个包装 .84–.97；Qwen 单任务组在该包装 .09–.43 | analyze world_FB 逐包装 |
+| 4.5、附录 G | 位置效应 .31 / .49 / .42（JSON you）、.16 / .46 / .35（text you）、focal .09–.39；底座 ≤ .03；所有训练检查点 .09–.61；格式效应（前置）≤ .02 | `results/diag8_json_residual_2026-11-29.txt`；附录表格由 `src/table_diag8.py` 生成 |
+
