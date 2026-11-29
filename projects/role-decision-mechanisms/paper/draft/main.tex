@@ -1,0 +1,77 @@
+% Draft v0 (2026-11-29). Final submission will use the icml2027 style; this file uses article for drafting.
+% Every number must trace to results/freeze1_test_2026-11-29.txt or results/freeze2_test_2026-11-29.txt (see numbers.md).
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,enumitem}
+\usepackage[hidelinks]{hyperref}
+\title{Choosing Between Character and World Perspectives\\in Role-Playing Language Models}
+\author{Anonymous}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A model that plays a character should act on what the character knows, but its context also holds facts the character never saw.
+We test whether role-playing language models use the right source of information for each question.
+With access twins, pairs of stories that differ only in whether the character witnessed an event, we find in six open models and three constructions that facts the character could not see move its actions as much as facts it saw (ratio of dependences 0.81--1.02).
+Blocking the question and answer positions from attending to the hidden sentence is enough to bring this dependence down to the level of deleting the sentence.
+Fine-tuning on the character's actions teaches a model to act from the character's beliefs, but not when to: on prompt formats unseen in training, it either falls back to the world state when the character's view is required or keeps the character's view when asked where things really are.
+Training on action, belief and world questions under the same formats removes both failures in two model families, and on an external benchmark it cuts leakage of unseen facts by 40--62\% while increasing the use of facts the character did see.
+All nine claims were pre-registered and tested once on held-out data.
+One held-out format still lowers the accuracy of world questions.
+\end{abstract}
+
+\section{Introduction}
+
+Rosa hid her savings in a basket by the hearth and went out to the orchard.
+While she was away, another character moved the money to a shelf.
+When Rosa comes back and needs the money, she should look in the basket.
+When a player asks the narrator where the money is, the answer is the shelf.
+A language model that plays the story sees both facts in its context, and the correct one depends on the question: Rosa's actions and beliefs should follow what she witnessed, while a statement about the world should follow what happened.
+Game characters, interactive fiction and social simulations all put the same model in both positions, often within one session.
+
+Models are known to struggle with the first kind of question.
+They state correctly what a character knows and still act on information the character could not have \citep{charm,curse,simpletom}, and practitioners building game characters keep secrets out of the prompt altogether rather than trust the model to respect them.
+Three questions are still open.
+First, most evaluations ask whether a model can report what a character knows, or change the content of a fact; they do not change only the character's access to a fact while keeping the text fixed, so they cannot separate the use of a fact from its salience.
+Second, the repairs that work, from deleting unseen sentences to filtering memories by visibility, assume that access is already annotated, and they do not locate where the model goes wrong.
+Third, studies that train models on such tasks report accuracy in the training format; they do not test whether the learned behavior is used when a task calls for it and only then.
+
+We address the first two questions with \emph{access twins}: two versions of a story that are identical except for whether the character witnessed an event.
+Holding the text fixed, we measure how much the character's action depends on the event's content when the character saw it and when it did not.
+Across six models and three constructions that rule out lexical and prior-belief confounds, facts the character did not see drive its decisions as much as facts it saw.
+Stating the character's belief constrains the decision more than stating what the character did not see, and a belief that the story attributes to a bystander shifts the character's own search more than its verbal report.
+Blocking only the question and answer positions from attending to the hidden sentence brings the dependence to the level of deleting the sentence and restores the character's earlier belief.
+
+We then ask whether training can teach the model to use the right source.
+Supervising the character's actions works better than supervising its belief reports: the learned behavior transfers further to tasks absent from training.
+It does not teach the model when to act from the character's view.
+On prompt formats never seen in training, a model trained only on action questions either falls back to the world state when the character's view is required, or, when trained on varied formats, keeps answering from the character's view when asked where things really are.
+Which failure appears depends on the model and the training data, and neither appears in the base models.
+Mixing action, belief and world questions under the same formats, at the same training budget, removes both.
+
+We measure decisions as choices between two options.
+This avoids LLM judges, which can rate a firm in-character tone as a correction (Appendix~H); in development experiments, free-form answers leaked at the same rate as two-option choices.
+The training results cover two model families of 8B and 12B parameters.
+Some evaluation narratives were written by a language model and audited by two others (Appendix~B).
+Our evidence for where the failure occurs is behavioral, together with one intervention on attention at the answer position; we do not claim that models contain a dedicated mechanism for choosing a perspective.
+Hypotheses, test sets, metrics and pass criteria were fixed and committed before each test was run (Appendix~A).
+Our findings are:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Access does not constrain decisions.} In six models, unseen facts move the character's action as much as seen ones (dependence ratio 0.81--1.02 across three constructions). In four of the six models, a belief attributed to a bystander lowers the probability that the character searches where it last saw the object by 0.10--0.41. Blocking readout at the answer position matches deletion to within 0.02.
+\item \textbf{Supervising actions transfers further than supervising beliefs.} On held-out tasks, the gap in selectivity between the two is 0.30 for Qwen3-8B (three seeds) and 0.62 for Gemma-3-12B.
+\item \textbf{Learning to act is not learning when.} After training on a single question type, models fail on held-out formats in one of two directions. They use the character's view less when addressed as the character (accuracy 0.74 in first-person formats against 0.92 in third-person ones for Qwen3-8B; 0.66 against 0.89 for Gemma-3-12B), or they keep using it when asked about the world (world accuracy 0.43 and 0.45, against 0.85 and 0.93 for the base models).
+\item \textbf{Contrasting tasks fixes both failures and carries over to natural narratives.} On four held-out formats, the final models reach accuracy 0.86--0.94 on action, 0.86--0.91 on world and 0.80--0.94 on belief questions. Leakage on the external KNP test falls by 40\% and 62\%, and the use of facts the character saw rises. In one format, a JSON interface addressed to the character, world accuracy stays at 0.55--0.63, below the base models.
+\end{enumerate}
+
+% ---------------------------------------------------------------------------
+% Figure 1 (content spec in ../OUTLINE.md section 5)
+% Caption draft:
+% Figure 1. The same context calls for different sources of information, and models pick the wrong one.
+% Left: Rosa does not see the money being moved. Questions about her action and her belief should follow what she saw
+% (basket); the world question should follow what happened (shelf). Right: base models act from the world state
+% (Section 3). Models trained only on action questions fail on held-out formats in one of two directions; training
+% that contrasts the three question types answers all three as required (Section 4).
+% ---------------------------------------------------------------------------
+
+\end{document}
