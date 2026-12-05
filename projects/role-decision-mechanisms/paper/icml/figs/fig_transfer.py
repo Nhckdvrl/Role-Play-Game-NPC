@@ -38,7 +38,7 @@ for k, (fam, name) in enumerate((("qwen3_8b", "Qwen3-8B"), ("gemma3_12b", "Gemma
     ax = fig.add_subplot(gs[0, k]); S.grid(ax, "both")
     ax.add_patch(Rectangle((-0.04, 0.35), 0.11, 0.17, color=S.FINAL, alpha=0.07, lw=0, zorder=0))
     b = knp(fam)
-    ax.scatter([b[0]], [b[3]], s=20, color=S.BASE, edgecolor="white", lw=0.4, zorder=4)
+    ax.scatter([b[0]], [b[3]], s=20, color=S.BASE, edgecolor=S.BASE_EDGE, lw=0.4, zorder=4)
     dx, dy, ha = LAB[fam]["base"]; ax.text(b[0] + dx, b[3] + dy, "base", fontsize=5.8, color=S.INK2, ha=ha, va="center")
     for suf, lab, col, mk in ARMS:
         v = knp(fam + suf)
@@ -60,9 +60,9 @@ ROWS = [("qwen3_8b", "Qwen3-8B base", S.BASE), ("gemma3_12b", "Gemma-3-12B base"
 for i, (tag, lab, col) in enumerate(ROWS):
     y = len(ROWS) - 1 - i
     pre, post = d8(tag, "json-you-pre"), d8(tag, "json-you-post")
-    ax.annotate("", xy=(post, y), xytext=(pre, y), arrowprops=dict(arrowstyle="-|>", color=col, lw=0.8, mutation_scale=6, shrinkA=2.5, shrinkB=2.5), zorder=2)
-    ax.scatter([pre], [y], s=16, facecolor="white", edgecolor=col, lw=0.8, zorder=3)
-    ax.scatter([post], [y], s=16, color=col, zorder=4)
+    ax.annotate("", xy=(post, y), xytext=(pre, y), arrowprops=dict(arrowstyle="-|>", color=S.line(col), lw=0.8, mutation_scale=6, shrinkA=2.5, shrinkB=2.5), zorder=2)
+    ax.scatter([pre], [y], s=16, facecolor="white", edgecolor=S.line(col), lw=0.8, zorder=3)
+    ax.scatter([post], [y], s=16, color=col, edgecolor=S.edge(col), lw=0.4, zorder=4)
 ax.set_yticks(range(len(ROWS))); ax.set_yticklabels([r[1] for r in ROWS][::-1]); ax.tick_params(axis="y", length=0)
 ax.set_xlim(0, 1.02); ax.set_xticks([0, 0.25, 0.5, 0.75, 1]); ax.set_xticklabels(["0", ".25", ".5", ".75", "1"])
 ax.set_xlabel("world-question accuracy")

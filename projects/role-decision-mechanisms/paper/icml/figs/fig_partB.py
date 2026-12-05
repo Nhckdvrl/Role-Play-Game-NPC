@@ -55,7 +55,7 @@ for k, (fam, title) in enumerate((("q", "(a) Qwen3-8B"), ("g", "(b) Gemma-3-12B"
         if lab != "base":
             ax.annotate("", xy=(a, w), xytext=b0, arrowprops=dict(arrowstyle="-|>", color=col, lw=0.6, alpha=0.55, mutation_scale=5,
                                                                 shrinkA=3, shrinkB=3), zorder=2)
-        ax.scatter([a], [w], marker=mk, s=22 if lab != "task-contrasted" else 30, color=col, edgecolor="white", lw=0.5, zorder=4)
+        ax.scatter([a], [w], marker=mk, s=22 if lab != "task-contrasted" else 30, color=col, edgecolor=S.edge(col), lw=0.5, zorder=4)
         dx, dy = OFF[lab]
         if fam == "q" or lab in ("base", "task-contrasted"):
             ax.text(a + dx, w + dy, lab, fontsize=5.6, color=S.INK2, ha="center", va="center")
@@ -75,12 +75,12 @@ for i, (lab, col, mk, qt, gt) in enumerate(ARMS):
         if len(vals) > 1:
             ax.scatter([v[0] for v in vals], [y + dy] * len(vals), s=5, color=col, alpha=0.45, lw=0, zorder=3)
         else:
-            ax.plot([vals[0][1], vals[0][2]], [y + dy, y + dy], color=col, lw=0.7, zorder=2)
-        ax.scatter([est], [y + dy], marker=fmk, s=17, color=col, edgecolor="white", lw=0.4, zorder=4)
+            ax.plot([vals[0][1], vals[0][2]], [y + dy, y + dy], color=S.line(col), lw=0.7, zorder=2)
+        ax.scatter([est], [y + dy], marker=fmk, s=17, color=col, edgecolor=S.edge(col), lw=0.4, zorder=4)
         ffv = [sel(t.replace("_qwen3_8b_s", "_s"), FF, "selection accuracy (act and both world) all") for t in tags] if FF else []
         ffv = [v for v in ffv if v]
         if ffv:
-            ax.scatter([mean(v[0] for v in ffv)], [y + dy], marker=fmk, s=17, facecolor="white", edgecolor=col, lw=0.7, zorder=5)
+            ax.scatter([mean(v[0] for v in ffv)], [y + dy], marker=fmk, s=17, facecolor="white", edgecolor=S.line(col), lw=0.7, zorder=5)
 base_q = sel("qwen3_8b")[0]
 ax.set_yticks(range(len(ARMS))); ax.set_yticklabels(labels[::-1]); ax.tick_params(axis="y", length=0)
 ax.set_xlim(0, 1); ax.set_xticks([0, 0.25, 0.5, 0.75, 1]); ax.set_xticklabels(["0", ".25", ".5", ".75", "1"])

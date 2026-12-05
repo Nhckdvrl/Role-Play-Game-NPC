@@ -2,12 +2,24 @@
 import matplotlib as mpl
 
 INK = "#222222"; INK2 = "#6B6B6B"; RULE = "#D9D4CC"; GRID = "#ECE8E2"; PAPER = "#FAF8F5"
-BASE = "#8C8681"      # base models (reference)
+BASE = "#B3AEA9"      # base models (recessive reference; markers carry BASE_EDGE and a direct label)
+BASE_EDGE = "#7D7873" # outline and interval colour for base-model marks
+REF = "#7D7873"       # reference marks (clean view)
 CHAR = "#C0582D"      # character perspective; arms trained on actions
 WORLD = "#3A4A5C"     # world perspective
-BELIEF = "#4E9A6B"    # arm trained on beliefs
+BELIEF = "#3E9C7A"    # arm trained on beliefs
 FINAL = "#2B5FA8"     # task-contrasted arm
-NAT = "#B8902A"       # natural-narrative gold data
+NAT = "#AD8828"       # natural-narrative gold data
+
+
+def edge(col):
+    """Marker outline: base-model marks get a darker outline, coloured marks a white ring."""
+    return BASE_EDGE if col == BASE else "white"
+
+
+def line(col):
+    """Colour for intervals, arrows and hollow outlines (base marks use the darker outline colour)."""
+    return BASE_EDGE if col == BASE else col
 
 
 def setup():

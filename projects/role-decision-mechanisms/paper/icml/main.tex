@@ -59,7 +59,7 @@ Work on role-playing models asks whether information the character lacks stays o
 We study the choice itself, which we call perspective selection, with two measurements: access twins, which keep a story fixed and change only whether the character witnessed an event, and selection accuracy, the share of stories on which a model answers both a question that needs the character's view and one that needs the world's.
 Six open models decide from the world state: events the character could not see move its actions as much as events it saw.
 Fine-tuning on the character's actions makes the character's view the default and does not teach the choice. Which view the model takes then depends on how the prompt addresses the character. Selection accuracy therefore stays at the level of the base models, even as action accuracy approaches its ceiling.
-Training that contrasts action, belief and world questions within the same formats nearly doubles selection accuracy in two model families on formats never seen in training, and with natural narratives in the mixture it also lowers leakage on an external benchmark; these claims were pre-registered and tested once on held-out data.
+Training that contrasts action, belief and world questions within the same formats nearly doubles selection accuracy in two model families on formats never seen in training, and with natural narratives in the mixture it also lowers leakage on an external benchmark. These claims were pre-registered and tested once on held-out data.
 \end{abstract}
 
 % =====================================================================================================================
@@ -127,7 +127,7 @@ Asking the same question about $x_1$ and about $x_2$ gives an \emph{access twin}
 Each event has two contents, $e^0$ and $e^1$ (the money ends up in the basket or on the shelf).
 For a choice between two options $a_0$ and $a_1$, the \emph{dependence} of $x$'s decision on an event is $\lvert P(a_0 \mid e^0) - P(a_0 \mid e^1) \rvert$, the total variation distance between the choice distributions under the two contents, averaged over the two orders in which the options are listed.
 A model that acts from $B_x$ depends on the events $x$ saw and not on those $x$ missed.
-Because the text of the two twins is identical, any difference between the two dependences can only come from what the character saw; a model that ignores access gives the same dependence in both, however salient the event is.
+Because the text of the two twins is identical, any difference between the two dependences can only come from what the character saw. A model that ignores access gives the same dependence in both, however salient the event is.
 The \emph{clean view}, the story with the unseen event deleted, gives the floor that a model acting from $B_x$ would reach on that event.
 
 \paragraph{Measuring the choice.}
@@ -204,7 +204,7 @@ A statement about someone's mind thus enters the decision the way the unseen eve
 Information about the unseen event can reach the answer directly, through attention from the question and answer positions, or indirectly, through later story tokens that absorb it.
 Masking only the direct route, in every layer, brings the dependence on the unseen event down to the clean view and restores the choice of the place the character last saw (\cref{fig:partA}b).
 The indirect route therefore contributes little, and the unseen event is used where the question is read.
-The model does not have to forget the event to act from the character's view; it has to leave the event unread when the question is about the character.
+To act from the character's view, the model does not have to forget the event, only leave it unread when the question is about the character.
 The mask can also be built without annotations, from the model's own judgement of who saw what (\cref{app:dev}).
 
 % =====================================================================================================================
@@ -317,7 +317,7 @@ On true-belief cases, where the character's view and the world agree, all three 
 
 \paragraph{Written answers and reasoning.}
 The training objective and the two-option test read the same answer position, so we also removed the options and asked the models to name the place in a sentence, scoring each answer by the place it names (\cref{app:freeform}).
-With written answers the task-contrasted models remain the best arm in both families and stay far above the base models; absolute levels are lower because an answer that names a third place from the story counts as wrong (\cref{tab:main}).
+With written answers the task-contrasted models remain the best arm in both families and stay far above the base models. Absolute levels are lower because an answer that names a third place from the story counts as wrong (\cref{tab:main}).
 Reasoning does not make the choice for the base model either.
 With thinking enabled, Qwen3-8B answers both questions correctly in about half of the third-person cases and in almost none of the first-person ones, where it reasons its way to the world state even when asked, as the character, what it will do.
 
@@ -332,7 +332,7 @@ Both kinds of contrasting question matter: with world questions alone, Qwen3-8B 
 
 Synthetic training teaches selection in templated narratives but not in natural ones: arms trained only on generated stories leave KNP leakage where it was (\cref{fig:transfer}a).
 With MV gold data in the mixture, leakage on KNP-test, which was never used to develop the methods, falls by 40\% for Qwen3-8B and 62\% for Gemma-3-12B relative to the base models, and the use of facts the character did see rises, so the drop does not come from general caution.
-A model that had simply learned to ignore every sentence about the event would lower both quantities; the trained models lower the first and raise the second.
+A model that had simply learned to ignore every sentence about the event would lower both quantities, whereas the trained models lower the first and raise the second.
 On MV, the trained models also become more selective than the base models are when the unseen content is removed for them (\cref{app:freeze2}).
 
 One held-out format stays below the base models on world questions: a JSON interface that names the character in a field after the story, right next to the question.
@@ -409,9 +409,9 @@ The models' failure resembles these effects in behavior only.
 
 We measure decisions as choices between options, which makes every effect a probability that can be compared across models and conditions without an LLM judge, and written answers lead to the same conclusions (\cref{app:judge,app:freeform}).
 Extending selection accuracy to open dialogue, where a character decides what to say as well as where to look, is a natural next step.
-The diagnosis covers six open models from five developers and the training study two open families at 8B and 12B; both measurements apply to any model, including closed ones.
-Our training stories track seeing and being told, and the natural narratives add overhearing, being told later and cues that must be inferred from the narration; richer kinds of knowledge, such as secrets, plans and hidden identities, can be added to the same event engine.
-We study the two perspectives that a role-play agent needs most often, the character's and the world's; the same contrastive data extend to a narrator, a referee or other characters, and to varying where the prompt names the character.
+The diagnosis covers six open models from five developers and the training study two open families at 8B and 12B, and both measurements apply to any model, including closed ones.
+Our training stories track seeing and being told, and the natural narratives add overhearing, being told later and cues that must be inferred from the narration. Richer kinds of knowledge, such as secrets, plans and hidden identities, can be added to the same event engine.
+We study the two perspectives that a role-play agent needs most often, the character's and the world's. The same contrastive data extend to a narrator, a referee or other characters, and to varying where the prompt names the character.
 
 % =====================================================================================================================
 \section{Conclusion}

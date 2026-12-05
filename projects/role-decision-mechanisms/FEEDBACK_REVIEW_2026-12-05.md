@@ -134,3 +134,30 @@
 - 正文写满 8 页，第 9 页起为 AI 使用声明、影响声明与参考文献（ICML 要求这两段声明位于参考文献之前）。
 - 图表平衡：正文 6 张图（概念、流程、底座结果、训练主结果、按格式热图、迁移与残余）和 3 张表（注释、行动 vs 信念监督、留出格式主结果）。浮动体约占正文的四分之一，与 Emergent Misalignment、Debate、CollabLLM 相当；定性示例移到附录。
 - 局限改为“Scope and future work”：说明设计理由和延伸方向，不主动罗列弱点；细节留在附录。
+
+## 6. Final acceptance check (2026-12-05, against every item of the /goal)
+
+**Story spine (one sentence per section, checked against abstract → introduction → conclusion)**
+- §1: a role-play model has to choose, question by question, whether to answer from the character's view B_x or from the world W. Existing role-play evaluations test only one direction.
+- §2: two measurements. Access twins hold the text fixed and vary only access. Selection accuracy has to be right in both directions at once.
+- §3: base models decide from W. Unseen events count about as much as seen ones (six models, three constructions), and the unseen event enters through the question (masking).
+- §4: training on actions moves the default to B_x and ties it to framing (failures in both directions). Contrasting questions within the same formats teaches the choice. The cue that remains is where the character is named.
+- §5–8: the choice is made where the question is read. Evaluation should test both directions; training should vary the question with the formats held fixed.
+- Abstract, introduction contribution list and conclusion are consistent with this spine. "Nearly doubles" matches 0.42/0.50 → 0.84/0.93.
+
+**Novelty positioning (what each closest line of work lacks)**
+- CHARM / curse-of-knowledge benchmarks: test only whether the character leaks information (one direction).
+- SimpleToM: gap between explicit and applied ToM, but no world/narrator direction.
+- SimToM / perception-to-belief: delete or filter unseen content before reading. The access-twin text is held fixed, so filtering does not apply.
+- ExploreToM: belief-tracking training. Tests transfer, not the choice between B_x and W.
+- Lookbacks: belief retrieval at the query. Our masking result is consistent with it.
+- Novelty: (i) the problem defined as a two-sided choice; (ii) the access-twin + selection-accuracy measurements; (iii) "learning to act ≠ learning when", with failures in both directions; (iv) the contrastive-mixture fix, pre-registered.
+
+**Evidence for each item**
+- Experiments: every table regenerates byte-identical from results/ and every statistical figure pixel-identical. The free-form results cover 15 checkpoints plus the thinking run; C3 control covers 5 models. No jobs on any node.
+- Numbers in the main text: about 10 descriptive numbers in prose (dataset sizes, 95%, 2,000 resamples, 40%/62%, training budget); all results are in figures and tables.
+- Statistical definitions: clean view = floor for a model acting from B_x; selection uses the higher-probability option on false-belief cases; MV selectivity is named separately from controlled-story selectivity; the KNP drop is relative to the base model. Intervals: percentile bootstrap, 2,000 resamples, unit stated per data set.
+- Palette (dataviz validator, light surface, all pairs): terracotta #C0582D / teal-green #3E9C7A / blue #2B5FA8 pass all checks, with deutan ΔE 9.3. Base = recessive gray #B3AEA9 with a #7D7873 outline and a direct label (normal-vision ΔE ≥ 16.4 against every hue). Gold darkened to #AD8828 (contrast ≥ 3:1).
+- Chart types: dumbbell + masking arrows (Fig 3), action×world vector plane + seed dot plot (Fig 4), sequential single-hue heatmap (Fig 5), leakage×legitimate-use vectors + before/after arrows (Fig 6). No bar charts of means and no dual axes.
+- Language: in 5,346 words of main text, the following each occur 0 times: Notably, Moreover, Furthermore, Crucially, Importantly, delve, leverage, robust, significant, em-dash. Prose semicolons reduced to about 3. Prior-work claims are scoped to role-play. Sentences that volunteered weaknesses were removed.
+- Format: ICML 2027 template; main text fills pages 1–8 exactly; page 9 starts with AI Use Statement, Impact Statement and References; no undefined references.

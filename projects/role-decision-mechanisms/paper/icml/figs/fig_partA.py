@@ -31,7 +31,7 @@ for k, (c, title) in enumerate((("lex", "lexical"), ("prior", "prior belief"), (
         v = u - float(m.group(10)); y = len(MODELS) - 1 - i
         ax.plot([s_, u], [y, y], color=S.RULE, lw=2.2, solid_capstyle="round", zorder=1)
         ax.plot([ulo, uhi], [y, y], color=S.CHAR, lw=0.7, zorder=2)
-        ax.scatter([v], [y], marker="|", s=26, color=S.BASE, lw=1.0, zorder=3)
+        ax.scatter([v], [y], marker="|", s=26, color=S.REF, lw=1.0, zorder=3)
         ax.scatter([s_], [y], s=16, facecolor="white", edgecolor=S.INK, lw=0.8, zorder=4)
         ax.scatter([u], [y], s=13, color=S.CHAR, zorder=5)
     ax.set_xlim(-0.02, 1.02); ax.set_xticks([0, 0.5, 1]); ax.set_xticklabels(["0", ".5", "1"])
@@ -43,7 +43,7 @@ for k, (c, title) in enumerate((("lex", "lexical"), ("prior", "prior belief"), (
 axs[0].text(-0.02, 1.16, "(a) Unseen events move the action as much as seen ones", transform=axs[0].transAxes, fontsize=7.5, fontweight="bold")
 h = [Line2D([], [], marker="o", ls="", mfc="white", mec=S.INK, ms=3.6, label="seen event"),
      Line2D([], [], marker="o", ls="", color=S.CHAR, ms=3.4, label="unseen event"),
-     Line2D([], [], marker="|", ls="", color=S.BASE, ms=5, label="clean view")]
+     Line2D([], [], marker="|", ls="", color=S.REF, ms=5, label="clean view")]
 axs[1].legend(handles=h, loc="upper center", bbox_to_anchor=(0.5, -0.27), ncol=3, fontsize=6, handletextpad=0.1, columnspacing=1.2, borderaxespad=0)
 # ---- (b) masking restores the prior belief
 ax = fig.add_subplot(gs[0, 4]); S.grid(ax)
@@ -57,7 +57,7 @@ for i, (name, (full, view, mask)) in enumerate(rows):
     ax.annotate("", xy=(mask[0] - 0.012, y), xytext=(full[0] + 0.012, y), arrowprops=dict(arrowstyle="-|>", color=S.INK2, lw=0.6, mutation_scale=6), zorder=2)
     for (est, lo, hi), mk, col, fc in ((full, "s", S.WORLD, S.WORLD), (mask, "o", S.CHAR, S.CHAR)):
         ax.plot([lo, hi], [y, y], color=col, lw=0.7, zorder=3); ax.scatter([est], [y], marker=mk, s=16, color=fc, zorder=4)
-    ax.scatter([view[0]], [y + 0.22], marker="v", s=14, color=S.BASE, zorder=4)
+    ax.scatter([view[0]], [y + 0.22], marker="v", s=14, color=S.REF, zorder=4)
 ax.set_yticks([]); ax.spines["left"].set_visible(False)
 for i, (name, _) in enumerate(rows):
     ax.text(0.455, 1 - i + 0.42, name, fontsize=6.5, color=S.INK, va="center")
@@ -69,6 +69,6 @@ ax.set_xlabel("choice of the place the character last saw", labelpad=8)
 ax.text(-0.02, 1.16, "(b) Masking the question restores the belief", transform=ax.transAxes, fontsize=7.5, fontweight="bold")
 h = [Line2D([], [], marker="s", ls="", color=S.WORLD, ms=3.4, label="full story"),
      Line2D([], [], marker="o", ls="", color=S.CHAR, ms=3.4, label="question masked"),
-     Line2D([], [], marker="v", ls="", color=S.BASE, ms=3.4, label="clean view")]
+     Line2D([], [], marker="v", ls="", color=S.REF, ms=3.4, label="clean view")]
 
 fig.savefig(os.path.join(HERE, "fig_partA.pdf")); print("wrote fig_partA.pdf")
