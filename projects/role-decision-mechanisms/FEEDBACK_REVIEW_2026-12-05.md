@@ -161,3 +161,20 @@
 - Chart types: dumbbell + masking arrows (Fig 3), action×world vector plane + seed dot plot (Fig 4), sequential single-hue heatmap (Fig 5), leakage×legitimate-use vectors + before/after arrows (Fig 6). No bar charts of means and no dual axes.
 - Language: in 5,346 words of main text, the following each occur 0 times: Notably, Moreover, Furthermore, Crucially, Importantly, delve, leverage, robust, significant, em-dash. Prose semicolons reduced to about 3. Prior-work claims are scoped to role-play. Sentences that volunteered weaknesses were removed.
 - Format: ICML 2027 template; main text fills pages 1–8 exactly; page 9 starts with AI Use Statement, Impact Statement and References; no undefined references.
+
+### 6b. Supplementary evidence (second acceptance pass)
+- **Independent first-impression review** (a separate model read the PDF in the role of an ICML AC; clarity 4/5, novelty 3/5).
+  - Main risk: the claim "prior work asks only one question" is open to attack via the reality questions in ToMi-type benchmarks.
+  - Fix: the introduction and related work now state the gap explicitly. Belief-tracking benchmarks ask reality questions of an observer outside the story; a role-play model has to step out of the character it is playing.
+  - The review said "nearly doubles" was inconsistent with Table 3. That was a misreading: Table 3 has 0.42→0.84 and 0.50→0.93, so the wording stays.
+  - It suggested changing the title. That is a decision for the user, so it is left as is.
+- **Number audit:**
+  - KNP 40%/62% = M3 rel for the task-contrasted arms (results/freeze2_test_2026-11-29.txt). The action+natural arms reach 44%/92%, so the main text now says "at least".
+  - "above 0.9" = true-belief accuracy of the task-contrasted arms (diag7: 0.939–0.969).
+  - "a tenth to a quarter" = C5 10–26%.
+  - 60/42/512/494 and 6,000/750 match the data and training appendices.
+  - "On MV, the trained models exceed what the base models reach with the unseen content removed" = M4 0.26–0.55 vs. clean-view references 0.20/0.27.
+- **Chart-type redesign history:**
+  - The previous draft (d08ab26) used make_figs.py with 4 bar charts and 1 hlines plot.
+  - The current draft replaces them with a dumbbell plot, an action×world vector plane, seed dot plots, a single-hue heatmap and before/after arrows. Commits: 5f4c20d (types), e6fef43 (palette).
+- **Fig 2:** the dependence formula now uses $a_0$, matching §2; the masking and selection-accuracy labels no longer overflow the panel border.

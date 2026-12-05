@@ -73,20 +73,20 @@ When a player asks the narrator where the money is, the answer is the shelf.
 A language model that plays this story sees both facts, and which one it should use depends on the question.
 Game characters, interactive fiction and social simulations \citep{park2023generative} put the same model in both positions, often within one session.
 
-Models are known to struggle with the first kind of question.
-They can state what a character knows and still act on information the character could not have \citep{han2026charm,zhang2026curse,gu2026simpletom}.
-Work on what characters know asks a single question: does information the character lacks stay out of its answers?
-Evaluations measure this, repairs delete or filter the unseen content before the model reads it \citep{jung2024perceptions,wilf2024think,tang2026staying}, and training studies teach models to track beliefs and test whether the gains carry to new stories \citep{sclar2024explore}.
-A model that always answered from the character's view would pass these tests and would still tell the player that the money is in the basket.
+Models are known to struggle with the first kind of question: they can state what a character knows and still act on information the character could not have \citep{han2026charm,zhang2026curse,gu2026simpletom}.
+Work on role-play asks whether information the character lacks stays out of its answers.
+Evaluations measure this, repairs delete or filter the unseen content before the model reads it \citep{jung2024perceptions,wilf2024think,tang2026staying}, and training studies teach models to track beliefs \citep{sclar2024explore}.
+Belief-tracking benchmarks also ask where an object really is, but of an observer outside the story, not of a model that is playing a character in it.
+A model that always answered from the character's view would pass the role-play tests and would still tell the player that the money is in the basket.
 What a role-playing model needs is to tell, for each question, whether it calls for the character's view or for the world's.
 
 We study this choice, which we call \emph{perspective selection}, with two measurements (\cref{fig:concept}).
 \emph{Access twins} read the same story once as a character who witnessed an event and once as a character who did not, so the text stays fixed and only access changes.
-\emph{Selection accuracy} asks two questions about the same story, one that needs the character's view and one that needs the world's, and counts how often both are answered correctly.
+\emph{Selection accuracy} asks two questions about the same story, one needing the character's view and one the world's, and counts how often both are answered correctly.
 
 Base models choose the world.
 Across six open models and three story constructions, events a character could not see drive its decisions as much as events it saw.
-The unseen event reaches the decision through the question: blocking only the question from attending to it has the same effect as deleting it from the story.
+The unseen event reaches the decision through the question: hiding it from the question alone works as well as deleting it.
 
 Training on the character's behavior does not teach the choice either.
 Models trained on actions act from the character's beliefs on prompt formats they have never seen, but which view they take depends on the \emph{framing} of the prompt, that is, on how and where it addresses the character, and not on what it asks.
@@ -331,9 +331,9 @@ Both kinds of contrasting question matter: with world questions alone, Qwen3-8B 
 
 
 Synthetic training teaches selection in templated narratives but not in natural ones: arms trained only on generated stories leave KNP leakage where it was (\cref{fig:transfer}a).
-With MV gold data in the mixture, leakage on KNP-test, which was never used to develop the methods, falls by 40\% for Qwen3-8B and 62\% for Gemma-3-12B relative to the base models, and the use of facts the character did see rises, so the drop does not come from general caution.
+With MV gold data in the mixture, leakage on KNP-test, which was never used to develop the methods, falls by at least 40\% for Qwen3-8B and 62\% for Gemma-3-12B relative to the base models, and the use of facts the character did see rises, so the drop does not come from general caution.
 A model that had simply learned to ignore every sentence about the event would lower both quantities, whereas the trained models lower the first and raise the second.
-On MV, the trained models also become more selective than the base models are when the unseen content is removed for them (\cref{app:freeze2}).
+On MV, the trained models even exceed what the base models reach with the unseen content removed (\cref{app:freeze2}).
 
 One held-out format stays below the base models on world questions: a JSON interface that names the character in a field after the story, right next to the question.
 A follow-up on new stories separates this layout from the format.
@@ -379,8 +379,8 @@ More generally, contrastive questions belong in the formats an agent will meet, 
 \paragraph{Knowledge boundaries and theory of mind.}
 Role-play benchmarks find that models recognize what a character should not know and still use it \citep{han2026charm,zhang2026curse}, and theory-of-mind work reports the same gap between explicit inference and applied behavior \citep{gu2026simpletom,saxena2026diagnosing} on top of belief-tracking benchmarks \citep{le2019revisiting,kim2023fantom,gandhi2023bigtom}.
 Perception labels barely help while deleting unperceived content does \citep{jung2024perceptions,wilf2024think}, and training on generated stories improves belief tracking on other benchmarks \citep{sclar2024explore}.
-These studies ask whether information the character lacks stays out of its answers.
-Access twins keep the text fixed and vary only access, and selection accuracy also asks whether the model keeps the world's view when the question calls for it.
+These studies ask whether information the character lacks stays out of its answers, and reality questions are asked from outside the story.
+Access twins keep the text fixed and vary only access, and selection accuracy also asks whether a model in role keeps the world's view when needed.
 
 \paragraph{Role-playing systems.}
 Role-play models are trained on literary dialogue and with reinforcement learning, and are evaluated mostly by LLM judges on character fidelity \citep{wang2025coser,her2026}.
@@ -401,7 +401,6 @@ Our masking places this retrieval at the question, where activation copying also
 
 \paragraph{Human perspective taking.}
 Adults who know what another person cannot see still reach for objects only they can see \citep{keysar2003limits} and adjust insufficiently from their own perspective \citep{epley2004perspective,birch2007curse}.
-The models' failure resembles these effects in behavior only.
 
 % =====================================================================================================================
 \section{Scope and future work}
@@ -419,7 +418,7 @@ We study the two perspectives that a role-play agent needs most often, the chara
 
 By default, role-playing models do not choose a perspective from the question.
 Base models decide from the world state, and fine-tuning on the character's behavior moves the default to the character and ties it to the framing of the prompt, so an evaluation that asks one kind of question reports success while the model loses the other.
-Contrasting questions that need different perspectives within the same formats teaches the choice, and it does so in two model families, on formats never seen in training, and with written as well as chosen answers.
+Contrasting questions that need different perspectives within the same formats teaches the choice in two model families, on formats never seen in training, and with written as well as chosen answers.
 The cue that remains, where the prompt names the character, marks the next thing such training has to vary.
 For role-play agents, the lesson is to evaluate the choice in both directions and to train it with the same stories asked from both sides, so that the question decides whose knowledge the answer comes from.
 
