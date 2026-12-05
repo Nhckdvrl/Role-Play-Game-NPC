@@ -188,3 +188,7 @@
   - "A statement about someone's mind thus enters the decision…" → "The model treats a statement about someone's mind the way it treats the unseen event…".
   - In §4, "decision" (the character's action) was overloaded with the perspective choice, so the opening now uses "this choice" for the latter.
 - **Title:** kept as "Learning to Act Is Not Learning When: Perspective Selection in Role-Playing Language Models" (recommended option; four alternatives offered to the user). §5–§6 read sentence by sentence: "point to the same place" → "point the same way"; the long sentence in "Why acting transfers further" split in two; the related-work wording on reality questions fixed.
+- **Fig 5 redesign (this pass):**
+  - The single-hue heatmap (arm × format × person; the reader had to compare shades across two panels) became a per-arm dumbbell plot. Open markers = asked about the character, filled = addressed as the character, averaged over formats; small dots are single formats, and the JSON outlier is labelled directly.
+  - The figure's only message (the choice breaks once the model plays the character, except in the task-contrasted arm) can now be read off the line length.
+  - Same data file (results/selection_by_format_2026-12-05.txt). Qwen task-contrasted is averaged over its two seeds. Height tuned so pages 1–8 remain exactly full.

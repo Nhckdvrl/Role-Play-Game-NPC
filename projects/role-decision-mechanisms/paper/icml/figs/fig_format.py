@@ -1,38 +1,55 @@
-"""Single-column figure: selection accuracy by prompt format (held-out formats; post hoc from the Freeze 2 outputs,
-src/analyze_selection_by_format.py).  The choice fails where the model is addressed as the character."""
+"""Single-column figure: selection accuracy when the model is asked about the character (third person) and when it is
+addressed as the character (first person), on the held-out formats (post hoc from the Freeze 2 outputs,
+src/analyze_selection_by_format.py).  Dumbbells show the person contrast directly; small dots are single formats."""
 import os
 import re
+from statistics import mean
 
 import matplotlib.pyplot as plt
-from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.lines import Line2D
 
 import paperstyle as S
 
 HERE = os.path.dirname(os.path.abspath(__file__)); RES = os.path.join(HERE, "../../../results")
 T = open(os.path.join(RES, "selection_by_format_2026-12-05.txt")).read()
-KINDS = [("script", "script"), ("json", "JSON"), ("groupchat", "chat"), ("questlog", "quest")]
-ROWS = [("", "base"), ("_tc_action", "action only"), ("_tc_wrapdiv", "action, varied"), ("_tc_construct", "belief only"), ("_tc_final", "task-contrasted")]
-cmap = LinearSegmentedColormap.from_list("sel", ["#F4F6F9", "#C9D7EA", "#7F9FCB", S.FINAL, "#1B3D70"])
+KINDS = ["script", "json", "groupchat", "questlog"]
+ARMS = [("base", S.BASE, "o", [""]), ("action only", S.CHAR, "o", ["_tc_action"]), ("action, varied", S.CHAR, "D", ["_tc_wrapdiv"]),
+        ("belief only", S.BELIEF, "^", ["_tc_construct"]), ("task-contrasted", S.FINAL, "o", ["_tc_final", "_tc_final_s2"])]
+
+
+def vals(tag, person):
+    b = re.search(rf"## {tag}\n(.*?)(?=\n## |\Z)", T, re.S)
+    return [float(re.search(rf"{k}-{person} ([\d.]+)", b.group(1)).group(1)) for k in KINDS] if b else None
+
+
 S.setup()
-fig, axs = plt.subplots(2, 1, figsize=(3.25, 2.35), gridspec_kw={"hspace": 0.55})
+fig, axs = plt.subplots(1, 2, figsize=(3.25, 2.1), sharey=True, gridspec_kw={"wspace": 0.08})
 for ax, (fam, name) in zip(axs, (("qwen3_8b", "Qwen3-8B"), ("gemma3_12b", "Gemma-3-12B"))):
-    M = []
-    for suf, _ in ROWS:
-        b = re.search(rf"## {fam + suf}\n(.*?)(?=\n## |\Z)", T, re.S).group(1)
-        M.append([float(re.search(rf"{k}-{p} ([\d.]+)", b).group(1)) for p in ("p1", "p3") for k, _ in KINDS])
-    im = ax.imshow(M, cmap=cmap, vmin=0, vmax=1, aspect="auto")
-    ax.set_xticks(range(8)); ax.set_xticklabels([l for _, l in KINDS] * 2, fontsize=5.8)
-    ax.set_yticks(range(len(ROWS))); ax.set_yticklabels([r[1] for r in ROWS], fontsize=6)
-    ax.tick_params(length=0)
-    for s_ in ax.spines.values():
-        s_.set_visible(False)
-    ax.axvline(3.5, color="white", lw=2.5)
-    for x in range(8):
-        for y in range(len(ROWS)):
-            ax.add_patch(plt.Rectangle((x - 0.5, y - 0.5), 1, 1, fill=False, edgecolor="white", lw=0.8))
-    ax.text(1.5, -0.85, "addressed as the character", ha="center", fontsize=6, color=S.INK)
-    ax.text(5.5, -0.85, "asked about the character", ha="center", fontsize=6, color=S.INK)
-    ax.set_title(name, fontsize=6.5, fontweight="bold", loc="left", pad=11)
-cb = fig.colorbar(im, ax=axs, fraction=0.035, pad=0.02, ticks=[0, 0.5, 1])
-cb.ax.tick_params(labelsize=5.5, length=0); cb.outline.set_visible(False); cb.set_label("selection accuracy", fontsize=6)
+    S.grid(ax)
+    for i, (lab, col, mk, sufs) in enumerate(ARMS):
+        y = len(ARMS) - 1 - i
+        per = {}
+        for p in ("p3", "p1"):
+            runs = [v for v in (vals(fam + s, p) for s in sufs) if v]
+            per[p] = [mean(r[k] for r in runs) for k in range(len(KINDS))]
+        m3, m1 = mean(per["p3"]), mean(per["p1"])
+        ax.plot([m1, m3], [y, y], color=S.line(col), lw=1.1, alpha=0.55, zorder=2, solid_capstyle="round")
+        ax.scatter(per["p3"], [y + 0.2] * 4, s=4, facecolor="white", edgecolor=S.line(col), lw=0.4, alpha=0.8, zorder=3)
+        ax.scatter(per["p1"], [y - 0.2] * 4, s=4, color=col, edgecolor="none", alpha=0.75, zorder=3)
+        ax.scatter([m3], [y], marker=mk, s=20, facecolor="white", edgecolor=S.line(col), lw=0.9, zorder=4)
+        ax.scatter([m1], [y], marker=mk, s=20, color=col, edgecolor=S.edge(col), lw=0.4, zorder=5)
+        if lab == "task-contrasted":
+            j = KINDS.index("json")
+            ax.annotate("JSON", xy=(per["p1"][j], y - 0.2), xytext=(per["p1"][j] - 0.02, y - 0.62), fontsize=5.2, color=S.INK2,
+                        ha="center", va="center", arrowprops=dict(arrowstyle="-", color=S.INK2, lw=0.4, shrinkA=0, shrinkB=1.5))
+    ax.set_xlim(-0.02, 1.04); ax.set_xticks([0, 0.5, 1]); ax.set_xticklabels(["0", ".5", "1"])
+    ax.set_ylim(-0.8, len(ARMS) - 0.45)
+    ax.set_title(name, fontsize=6.5, fontweight="bold", loc="left", pad=3)
+    ax.tick_params(axis="y", length=0)
+axs[0].set_yticks(range(len(ARMS))); axs[0].set_yticklabels([a[0] for a in ARMS][::-1], fontsize=6)
+fig.supxlabel("selection accuracy", fontsize=6.5, y=0.015)
+h = [Line2D([], [], marker="o", ls="", mfc="white", mec=S.INK2, ms=3.6, label="asked about the character"),
+     Line2D([], [], marker="o", ls="", color=S.INK2, ms=3.6, label="addressed as the character")]
+fig.legend(handles=h, loc="upper center", ncol=2, fontsize=5.8, frameon=False, bbox_to_anchor=(0.56, 1.02), handletextpad=0.2, columnspacing=1.0)
+fig.subplots_adjust(left=0.25, right=0.985, top=0.83, bottom=0.17)
 fig.savefig(os.path.join(HERE, "fig_format.pdf")); print("wrote fig_format.pdf")
