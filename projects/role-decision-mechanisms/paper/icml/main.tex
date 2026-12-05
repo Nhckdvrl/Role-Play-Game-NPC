@@ -170,7 +170,7 @@ For comparisons on the same items we resample the per-item difference, and for a
 In every model and construction, the character's decision depends on the event it did not see about as much as on the event it saw (\cref{fig:partA}a).
 In behavioral terms, the models act as if every character had watched every event.
 Llama-3.1-8B is the one model whose decisions depend little on any event, including the ones its character saw.
-The prior-belief construction shows that the models can act on what the character last saw: once the unseen event is deleted, they choose the place of the first placement far more often (\cref{fig:partA}b).
+The prior-belief construction shows that the models can act on what the character last saw: once the unseen event is deleted, they choose the place the character last saw far more often (\cref{fig:partA}b).
 The same holds in natural prose. On MV, giving a character access to an event changes its decision by only a tenth to a quarter of what deleting the unseen content does (\cref{app:freeze1}).
 
 \subsection{Statements about minds are used as evidence about the world}
@@ -196,7 +196,7 @@ Model & access & belief & search & report & mention \\
 \end{tabular}
 \end{table}
 A note that names the same place without any belief, saying only that the bystander once left a glove there, barely moves the search in any model (\cref{tab:notes}), so the shift comes from the belief and not from the mention of the place.
-A statement about someone's mind thus enters the decision the way the unseen event does, as a statement about the world.
+The model treats a statement about someone's mind the way it treats the unseen event, as information about the world.
 
 \subsection{The unseen event is read at the question}
 \label{sec:c4}
@@ -218,8 +218,8 @@ The mask can also be built without annotations, from the model's own judgement o
 \label{fig:selection}
 \end{figure*}
 
-\Cref{sec:partA} suggests that the failure is not missing knowledge: the models act on the earlier belief once the question cannot attend to the unseen event, so what they lack is the decision to leave that event unread.
-The direct repair is to train the decision, and we test what such training teaches.
+\Cref{sec:partA} suggests that the failure is not missing knowledge: the models act on the earlier belief once the question cannot attend to the unseen event, so what fails is the choice to leave that event unread.
+The direct repair is to train this choice, and we test what such training teaches.
 We fine-tune Qwen3-8B and Gemma-3-12B on the same stories with different mixtures of questions and read each model's choices on prompt formats and stories it never saw.
 
 \paragraph{Training.}

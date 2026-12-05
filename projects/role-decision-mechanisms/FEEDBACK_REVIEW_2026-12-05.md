@@ -178,3 +178,13 @@
   - The previous draft (d08ab26) used make_figs.py with 4 bar charts and 1 hlines plot.
   - The current draft replaces them with a dumbbell plot, an action×world vector plane, seed dot plots, a single-hue heatmap and before/after arrows. Commits: 5f4c20d (types), e6fef43 (palette).
 - **Fig 2:** the dependence formula now uses $a_0$, matching §2; the masking and selection-accuracy labels no longer overflow the panel border.
+
+### 6c. Third pass
+- **Pre-registered verdicts:**
+  - results/freeze1_test_2026-11-29.txt: C1–C5, PASS=5, FAIL=0.
+  - results/freeze2_test_2026-11-29.txt: M1–M4 sub-tests, PASS=17, FAIL=0.
+- **Line-by-line pass through the main text (§3–§4):**
+  - "the place of the first placement" → "the place the character last saw" (consistent with the Fig 3 terminology).
+  - "A statement about someone's mind thus enters the decision…" → "The model treats a statement about someone's mind the way it treats the unseen event…".
+  - In §4, "decision" (the character's action) was overloaded with the perspective choice, so the opening now uses "this choice" for the latter.
+- **Waiting on the user:** whether to change the title.
