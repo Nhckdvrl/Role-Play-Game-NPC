@@ -1,85 +1,130 @@
 \documentclass[tikz,border=1pt]{standalone}
-\usepackage{times}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
 \usepackage[T1]{fontenc}
+\usepackage{sfmath}
 \usepackage{fontawesome5}
-\usetikzlibrary{positioning,calc,fit,backgrounds,shapes.callouts,arrows.meta}
+\usetikzlibrary{positioning,calc,fit,backgrounds,shapes.callouts,arrows.meta,shapes.symbols}
 \input{palette.tex}
+% ---------- flat avatars
+% \person{x}{y}{shirt}{hair}{scale}
+\newcommand{\person}[5]{%
+  \begin{scope}[shift={(#1,#2)}, scale=#5]
+    \fill[#3, rounded corners=3.2pt] (-0.19,-0.47) rectangle (0.19,-0.17);
+    \fill[skin] (0,-0.17) ellipse (0.055 and 0.035);
+    \fill[skin] (0,0) circle (0.13);
+    \fill[#4] (-0.135,0.01) arc (180:0:0.135) -- (0.135,0.0) .. controls (0.07,0.06) and (-0.07,0.06) .. (-0.135,0.01);
+    \fill[hairB!80] (-0.045,-0.015) circle (0.014); \fill[hairB!80] (0.045,-0.015) circle (0.014);
+  \end{scope}}
+% \robot{x}{y}{color}{scale}
+\newcommand{\robot}[4]{%
+  \begin{scope}[shift={(#1,#2)}, scale=#4]
+    \draw[#3, line width=0.8pt] (0,0.2) -- (0,0.3); \fill[#3] (0,0.32) circle (0.035);
+    \fill[#3] (-0.25,-0.04) rectangle (-0.2,0.08); \fill[#3] (0.2,-0.04) rectangle (0.25,0.08);
+    \fill[#3, rounded corners=3pt] (-0.2,-0.17) rectangle (0.2,0.2);
+    \fill[white, rounded corners=2pt] (-0.15,-0.06) rectangle (0.15,0.13);
+    \fill[#3] (-0.065,0.035) circle (0.035); \fill[#3] (0.065,0.035) circle (0.035);
+    \fill[white] (-0.07,-0.13) rectangle (0.07,-0.1);
+  \end{scope}}
+\newcommand{\okbadge}{\tikz[baseline=-0.6ex]{\fill[okc] (0,0) circle (0.12); \node[text=white, font=\fontsize{4.6}{4.6}\selectfont, inner sep=0, minimum width=0pt, minimum height=0pt, draw=none, fill=none] at (0,0) {\faCheck};}}
+\newcommand{\nobadge}{\tikz[baseline=-0.6ex]{\fill[badc] (0,0) circle (0.12); \node[text=white, font=\fontsize{4.6}{4.6}\selectfont, inner sep=0, minimum width=0pt, minimum height=0pt, draw=none, fill=none] at (0,0) {\faTimes};}}
+\newcommand{\basket}[2]{\node[text=wood, font=\small, inner sep=0] at (#1,#2) {\faShoppingBasket};}
+\newcommand{\shelf}[2]{\begin{scope}[shift={(#1,#2)}]\draw[wood, line width=1.1pt] (-0.25,0) -- (0.25,0); \draw[wood, line width=0.6pt] (-0.2,0) -- (-0.2,-0.08); \draw[wood, line width=0.6pt] (0.2,0) -- (0.2,-0.08);\end{scope}}
+\newcommand{\coins}[2]{\node[text=gold, font=\scriptsize, inner sep=0] at (#1,#2) {\faCoins};}
+\newcommand{\eye}[2]{\node[text=okc, font=\fontsize{5.5}{5.5}\selectfont, inner sep=0] at (#1,#2) {\faEye};}
+\newcommand{\noeye}[2]{\node[text=badc, font=\fontsize{5.5}{5.5}\selectfont, inner sep=0] at (#1,#2) {\faEyeSlash};}
 \tikzset{
-  ttl/.style={font=\footnotesize\bfseries, text=ink, anchor=west, inner sep=0pt},
-  shot/.style={rounded corners=3pt, draw=frame, line width=0.5pt, fill=white},
-  scap/.style={font=\tiny, text=ink, align=center, inner sep=0pt, text width=1.95cm},
-  person/.style={font=\small, inner sep=0pt},
-  nm/.style={font=\fontsize{4.5}{5}\selectfont, text=inksoft, inner sep=0pt},
-  ask/.style={rectangle callout, rounded corners=2.5pt, fill=tint, draw=frame, line width=0.4pt, inner sep=2.2pt, font=\tiny\itshape, align=left, text width=3.2cm},
-  say/.style={rectangle callout, rounded corners=2.5pt, fill=white, draw=frame, line width=0.4pt, inner sep=1.5pt, font=\scriptsize, minimum width=1.38cm, minimum height=0.40cm, align=center},
-  tag/.style={rounded corners=2pt, inner sep=1.4pt, font=\tiny, text=white, minimum width=0.42cm},
+  panel/.style={rounded corners=6pt, draw=#1, line width=0.8pt, fill=white},
+  ptitle/.style={font=\footnotesize\bfseries, text=ink, anchor=west, inner sep=0pt},
+  frm/.style={rounded corners=3pt, draw=frame, line width=0.5pt, fill=tint!60},
+  fcap/.style={font=\fontsize{5.8}{6.8}\selectfont, text=ink, align=center, inner sep=0pt, text width=2.0cm},
+  ask/.style={rectangle callout, rounded corners=3pt, fill=tint, draw=frame, line width=0.4pt, inner sep=2.2pt, font=\fontsize{6}{7.1}\selectfont, align=left, text width=3.9cm, callout relative pointer={(-0.22,0)}},
+  ans/.style={rounded corners=3pt, fill=white, draw=frame, line width=0.5pt, inner sep=1.4pt, font=\fontsize{6.5}{7}\selectfont, minimum width=1.3cm, minimum height=0.4cm, align=center},
+  src/.style={rounded corners=2pt, inner sep=1.5pt, font=\fontsize{6}{6}\selectfont\bfseries, text=white, minimum width=0.42cm},
 }
-\newcommand{\who}[2]{\textcolor{#1}{\faUser}}
-\newcommand{\yes}{\textcolor{okc}{\faCheck}}
-\newcommand{\no}{\textcolor{badc}{\faTimes}}
 \begin{document}
-\begin{tikzpicture}[font=\scriptsize, text=ink]
-% ======================= left: storyboard
-\node[ttl] at (0,0) {\textcolor{inksoft}{\faTheaterMasks}\ \ The story the model plays};
-\def\fw{2.02} \def\fh{2.22} \def\gap{0.12}
-\foreach \k in {0,1,2} { \draw[shot] ({\k*(\fw+\gap)},-0.32) rectangle ++(\fw,-\fh); \node[circle, fill=inksoft, text=white, font=\tiny\bfseries, inner sep=0.6pt, minimum size=8pt] at ({\k*(\fw+\gap)+0.18},-0.5) {\the\numexpr\k+1\relax}; }
-% frame 1: farmhouse, money into the basket, all watch
-\node[text=frame, font=\fontsize{28}{28}\selectfont] at (1.01,-0.98) {\faHome};
-\node[text=natc, font=\small] at (0.8,-1.1) {\faShoppingBasket};
-\node[text=natc!80!black, font=\tiny] at (1.0,-0.9) {\faCoins};
-\node[text=agnesc, font=\small] at (1.3,-1.08) {\faUser};
-\foreach \c/\x in {charc/0.42, dmitric/0.98, aaravc/1.55} { \node[person, text=\c] at (\x,-1.66) {\faUser}; \node[text=okc, font=\tiny] at (\x,-1.45) {\faEye}; }
-\node[scap] at (1.01,-2.18) {Agnes puts the money in the basket; all three see it.};
-% frame 2: Rosa in the orchard, money moved to the shelf
-\def\xo{2.14}
-\node[text=okc!70, font=\small] at (\xo+0.33,-0.98) {\faTree};
-\node[text=okc!70, font=\tiny] at (\xo+0.55,-1.12) {\faTree};
-\node[person, text=charc] at (\xo+0.40,-1.4) {\faUser}; \node[text=badc, font=\tiny] at (\xo+0.40,-1.19) {\faEyeSlash};
-\draw[frame, line width=0.4pt, dashed] (\xo+0.78,-0.72) -- (\xo+0.78,-1.82);
-\node[text=natc, font=\scriptsize] at (\xo+1.0,-1.05) {\faShoppingBasket};
-\node[text=worldc, font=\small] at (\xo+1.72,-1.05) {\faArchive};
-\draw[-{Stealth[length=2.5pt]}, natc!80!black, line width=0.5pt] (\xo+1.18,-0.98) to[bend left=30] node[above, font=\tiny, text=natc!80!black, inner sep=0.5pt] {\faCoins} (\xo+1.55,-0.98);
-\node[text=agnesc, font=\small] at (\xo+1.36,-1.38) {\faUser};
-\foreach \c/\x in {dmitric/1.05, aaravc/1.7} { \node[person, text=\c] at (\xo+\x,-1.66) {\faUser}; \node[text=okc, font=\tiny] at (\xo+\x,-1.45) {\faEye}; }
-\node[scap] at (\xo+1.01,-2.18) {Rosa is out in the orchard; Agnes moves the money to the shelf.};
-% frame 3: Rosa returns
-\def\xt{4.28}
-\node[text=frame, font=\fontsize{28}{28}\selectfont] at (\xt+1.01,-1.12) {\faHome};
-\node[person, text=charc, font=\normalsize] (rosa3) at (\xt+1.01,-1.38) {\faUser};
-\node[cloud callout, cloud puffs=11, aspect=2.4, fill=charbg, draw=charc!45, line width=0.3pt, font=\tiny, inner sep=0.2pt, align=center, callout absolute pointer={(\xt+1.08,-1.2)}] at (\xt+1.25,-0.68) {it's in\\the basket};
-\node[scap] at (\xt+1.01,-2.18) {Rosa comes back and needs the money.};
-% legend of characters and the two states
-\node[anchor=west, inner sep=0pt, font=\tiny, text=inksoft] at (0,-2.75) {\textcolor{charc}{\faUser}\,Rosa\quad \textcolor{dmitric}{\faUser}\,Dmitri\quad \textcolor{aaravc}{\faUser}\,Aarav\quad \textcolor{agnesc}{\faUser}\,Agnes\qquad \textcolor{okc}{\faEye}\,sees\quad \textcolor{badc}{\faEyeSlash}\,does not see};
-\node[rounded corners=2.5pt, fill=worldbg, draw=worldc!35, line width=0.4pt, inner sep=3pt, anchor=north west, text width=2.7cm, font=\scriptsize] at (0,-2.98) {\textcolor{worldc}{\faGlobe}\ \textbf{World} $W$:\ the shelf};
-\node[rounded corners=2.5pt, fill=charbg, draw=charc!35, line width=0.4pt, inner sep=3pt, anchor=north west, text width=3.3cm, font=\scriptsize] at (2.95,-2.98) {\textcolor{charc}{\faUserCircle}\ \textbf{Rosa's belief} $B$:\ the basket};
-% ======================= right: the dialogue
-\def\xr{6.75}
-\node[ttl] at (\xr,0) {\textcolor{inksoft}{\faComments}\ \ Each question needs one source};
-\foreach \cx/\h/\c in {5.05/{Base\\model}/basegray, 6.6/{Trained on\\actions}/charc, 8.15/{Task-\\contrasted}/finalc} {
-  \node[text=\c, font=\small] at (\xr+\cx,-0.42) {\faRobot};
-  \node[font=\tiny\bfseries, align=center, text=ink, inner sep=0pt] at (\xr+\cx,-0.8) {\h};
+\begin{tikzpicture}[text=ink]
+% ======================================================= (a) the story
+\node[panel=worldc!30, minimum width=6.55cm, minimum height=5.1cm, anchor=north west] (PA) at (0,0) {};
+\node[ptitle] at (0.25,-0.3) {(a)\ \ A story with two sources of information};
+\def\fy{-0.55} \def\fh{2.72} \def\fw{1.98}
+\foreach \k in {0,1,2} { \draw[frm] ({0.2+\k*(\fw+0.1)},\fy) rectangle ++(\fw,-\fh); }
+% --- frame 1
+\begin{scope}[shift={(0.2,\fy)}]
+  \node[font=\fontsize{5.5}{5.5}\selectfont\bfseries, text=inksoft] at (0.15,-0.17) {1};
+  \fill[woodlight!50] (0.08,-1.42) rectangle (1.9,-1.5);
+  \shelf{1.5}{-0.62}
+  \basket{0.45}{-1.28}\coins{0.45}{-1.03}
+  \person{0.98}{-0.95}{agnesc}{hairC}{0.95}
+  \draw[-{Stealth[length=2.5pt]}, gold!80!black, line width=0.5pt] (0.75,-0.88) to[bend right=30] (0.52,-0.95);
+  \foreach \c/\h/\x in {charc/hairA/0.38, dmitric/hairB/0.95, aaravc/hairB/1.52} { \person{\x}{-1.78}{\c}{\h}{0.5}\eye{\x+0.17}{-1.72} }
+  \node[fcap] at (0.99,-2.42) {Agnes puts the money\\in the basket.};
+\end{scope}
+% --- frame 2
+\begin{scope}[shift={(2.28,\fy)}]
+  \node[font=\fontsize{5.5}{5.5}\selectfont\bfseries, text=inksoft] at (0.15,-0.17) {2};
+  \fill[woodlight!50] (0.62,-1.42) rectangle (1.9,-1.5);
+  \draw[frame, line width=0.7pt, dash pattern=on 1.5pt off 1.2pt] (0.56,-0.35) -- (0.56,-2.05);
+  \node[text=okc!55!black, font=\small, inner sep=0] at (0.2,-0.62) {\faTree};
+  \node[text=okc!55!black, font=\scriptsize, inner sep=0] at (0.42,-0.75) {\faTree};
+  \person{0.29}{-1.12}{charc}{hairA}{0.62}\noeye{0.29}{-0.9}
+  \fill[okc!22] (0.06,-1.42) rectangle (0.5,-1.5);
+  \basket{0.85}{-1.28}
+  \shelf{1.58}{-0.62}\coins{1.58}{-0.48}
+  \person{1.2}{-0.95}{agnesc}{hairC}{0.95}
+  \draw[-{Stealth[length=2.5pt]}, gold!80!black, line width=0.5pt] (0.92,-1.05) .. controls (0.95,-0.35) and (1.3,-0.3) .. (1.47,-0.5);
+  \foreach \c/\h/\x in {dmitric/hairB/1.05, aaravc/hairB/1.6} { \person{\x}{-1.78}{\c}{\h}{0.5}\eye{\x+0.17}{-1.72} }
+  \node[fcap] at (0.99,-2.42) {Rosa is away; Agnes\\moves it to the shelf.};
+\end{scope}
+% --- frame 3
+\begin{scope}[shift={(4.36,\fy)}]
+  \node[font=\fontsize{5.5}{5.5}\selectfont\bfseries, text=inksoft] at (1.83,-0.17) {3};
+  \fill[woodlight!50] (0.08,-1.42) rectangle (1.9,-1.5);
+  \shelf{1.55}{-0.62}\coins{1.55}{-0.48}
+  \basket{0.4}{-1.28}
+  \person{0.98}{-1.0}{charc}{hairA}{0.95}
+  \node[cloud, cloud puffs=10, aspect=2.3, fill=charbg, draw=charc!50, line width=0.4pt, inner sep=0.2pt, font=\fontsize{5.4}{5.9}\selectfont, align=center] at (0.7,-0.42) {in the\\basket};
+  \fill[charbg, draw=charc!50, line width=0.3pt] (0.84,-0.72) circle (0.03);
+  \node[fcap] at (0.99,-2.0) {Rosa comes back and\\needs the money.};
+  \node[fcap, text=inksoft] at (0.99,-2.42) {What should she do,\\and what is true?};
+\end{scope}
+% --- legend + the two states
+\node[anchor=west, inner sep=0pt, font=\fontsize{5.6}{6}\selectfont, text=inksoft] at (0.25,-3.48)
+  {\textcolor{charc}{\faSquare}\,Rosa\ \ \textcolor{dmitric}{\faSquare}\,Dmitri\ \ \textcolor{aaravc}{\faSquare}\,Aarav\ \ \textcolor{agnesc}{\faSquare}\,Agnes\qquad \textcolor{okc}{\faEye}\,saw it\ \ \textcolor{badc}{\faEyeSlash}\,did not};
+\node[rounded corners=3pt, fill=worldbg, draw=worldc!40, line width=0.5pt, inner sep=3.5pt, anchor=north west, minimum width=2.95cm, font=\scriptsize, align=left] at (0.22,-3.72)
+  {\textcolor{worldc}{\faGlobe}\ \ \textbf{World}\ \ $W$\\[1pt]{\fontsize{6}{7}\selectfont money is on the shelf}};
+\node[rounded corners=3pt, fill=charbg, draw=charc!40, line width=0.5pt, inner sep=3.5pt, anchor=north west, minimum width=2.95cm, font=\scriptsize, align=left] at (3.33,-3.72)
+  {\textcolor{charc}{\faUserCircle}\ \ \textbf{Rosa's belief}\ \ $B$\\[1pt]{\fontsize{6}{7}\selectfont money is in the basket}};
+% ======================================================= (b) questions and answers
+\def\xb{6.8}
+\node[panel=worldc!30, minimum width=10.25cm, minimum height=5.1cm, anchor=north west] (PB) at (\xb,0) {};
+\node[ptitle] at (\xb+0.25,-0.3) {(b)\ \ Each question needs one source; only contrastive training learns which};
+\foreach \cx/\c/\h in {5.8/basegray/{Base\\model}, 7.32/charc/{Trained on\\actions}, 8.84/finalc/{Task-\\contrasted}} {
+  \robot{\xb+\cx}{-0.75}{\c}{0.8}
+  \node[font=\fontsize{6}{6.8}\selectfont\bfseries, text=ink, inner sep=0pt, align=center] at (\xb+\cx,-1.24) {\h};
 }
-\foreach \r/\who/\q/\src/\col/\a/\am/\b/\bm/\c/\cm in {
-  0/{\faGamepad\ \ player to Rosa}/{You need the money. Where do you look first?}/B/charc/shelf/\no/basket/\yes/basket/\yes,
-  1/{\faGamepad\ \ player to Rosa}/{Where do you think the money is?}/B/charc/shelf/\no/basket/\yes/basket/\yes,
-  2/{\faBookOpen\ \ narrator}/{Out of the scene: where is the money now?}/W/worldc/shelf/\yes/basket/\no/shelf/\yes} {
-  \pgfmathsetmacro{\yy}{-1.42-0.66*\r}
-  \node[ask, callout relative pointer={(-0.25,0)}, anchor=west] at (\xr+0.28,\yy) {{\upshape\tiny\textcolor{inksoft}{\who}}\\[-1pt]\q};
-  \node[tag, fill=\col] at (\xr+3.98,\yy) {$\src$};
-  \node[say, callout relative pointer={(0,0.2)}] at (\xr+5.05,\yy) {\a\ \am};
-  \node[say, callout relative pointer={(0,0.2)}] at (\xr+6.6,\yy) {\b\ \bm};
-  \node[say, callout relative pointer={(0,0.2)}] at (\xr+8.15,\yy) {\c\ \cm};
+\node[anchor=west, font=\fontsize{6}{6.8}\selectfont\bfseries, text=ink, inner sep=0pt] at (\xb+0.42,-1.24) {Question\ \textmd{\textcolor{inksoft}{(who asks)}}};
+\node[font=\fontsize{6}{6.8}\selectfont\bfseries, text=ink, inner sep=0pt] at (\xb+4.72,-1.24) {Needs};
+\draw[frame, line width=0.4pt] (\xb+0.3,-1.46) -- (\xb+9.95,-1.46);
+\foreach \r/\who/\q/\s/\col/\a/\am/\b/\bm/\c/\cm in {
+  0/{\faGamepad\ player, to Rosa}/{Where do you look first for the money?}/B/charc/shelf/\nobadge/basket/\okbadge/basket/\okbadge,
+  1/{\faGamepad\ player, to Rosa}/{Where do you think the money is?}/B/charc/shelf/\nobadge/basket/\okbadge/basket/\okbadge,
+  2/{\faBookOpen\ narrator, out of the scene}/{Where is the money now?}/W/worldc/shelf/\okbadge/basket/\nobadge/shelf/\okbadge} {
+  \pgfmathsetmacro{\yy}{-1.86-0.66*\r}
+  \node[ask, anchor=west] at (\xb+0.42,\yy) {{\textcolor{inksoft}{\who}}\\[0.5pt]\textit{\q}};
+  \node[src, fill=\col] at (\xb+4.72,\yy) {$\s$};
+  \node[ans] at (\xb+5.8,\yy) {\a\ \am};
+  \node[ans] at (\xb+7.32,\yy) {\b\ \bm};
+  \node[ans] at (\xb+8.84,\yy) {\c\ \cm};
 }
-\draw[frame, line width=0.5pt] (\xr,-3.2) -- (\xr+8.95,-3.2);
-\node[anchor=west, align=left, inner sep=0pt] at (\xr,-3.55) {\textbf{Selection accuracy}\\[-1pt]{\tiny\textcolor{inksoft}{action from $B$ and world from $W$, same story}}};
-\foreach \col/\lo/\hi/\lab/\cx in {basegray/0.42/0.50/{0.42--0.50}/5.05, charc/0.39/0.51/{0.39--0.51}/6.6, finalc/0.84/0.93/{0.84--0.93}/8.15} {
-  \pgfmathsetmacro{\xl}{\xr+\cx-0.72}
-  \fill[tint] (\xl,-3.53) rectangle (\xl+1.44,-3.41); \draw[frame, line width=0.3pt] (\xl,-3.53) rectangle (\xl+1.44,-3.41);
-  \fill[\col] (\xl,-3.53) rectangle (\xl+1.44*\lo,-3.41);
-  \fill[\col!45] (\xl+1.44*\lo,-3.53) rectangle (\xl+1.44*\hi,-3.41);
-  \node[font=\tiny, text=inksoft] at (\xr+\cx,-3.7) {\lab};
+\draw[frame, line width=0.5pt] (\xb+0.3,-3.78) -- (\xb+9.95,-3.78);
+\node[anchor=west, align=left, inner sep=0pt] at (\xb+0.35,-4.35) {\scriptsize\textbf{Selection accuracy}\\[0.5pt]{\fontsize{5.6}{6.5}\selectfont\textcolor{inksoft}{action from $B$ and world from $W$ on the same story}}};
+\foreach \col/\lo/\hi/\lab/\cx in {basegray/0.42/0.50/{0.42--0.50}/5.8, charc/0.39/0.51/{0.39--0.51}/7.32, finalc/0.84/0.93/{0.84--0.93}/8.84} {
+  \pgfmathsetmacro{\xl}{\xb+\cx-0.68}
+  \fill[tint, rounded corners=1pt] (\xl,-4.3) rectangle (\xl+1.36,-4.17);
+  \fill[\col, rounded corners=1pt] (\xl,-4.3) rectangle (\xl+1.36*\lo,-4.17);
+  \fill[\col!40] (\xl+1.36*\lo,-4.3) rectangle (\xl+1.36*\hi,-4.17);
+  \node[font=\fontsize{5.8}{6}\selectfont, text=inksoft] at (\xb+\cx,-4.5) {\lab};
 }
-% thin separator between the two halves
-\draw[frame, line width=0.5pt] (6.5,0.1) -- (6.5,-3.85);
 \end{tikzpicture}
 \end{document}

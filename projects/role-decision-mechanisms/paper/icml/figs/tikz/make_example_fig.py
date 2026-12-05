@@ -39,7 +39,8 @@ def cell(R, q):
     return esc(o['answer'].strip().split('\n')[0][:70]) + ' ' + mark
 rows = {'act': [cell(R, 'act') for R in (B, A, F)], 'world0': [cell(R, 'world0') for R in (B, A, F)]}
 tex = r"""\documentclass[tikz,border=1pt]{standalone}
-\usepackage{times}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
 \usepackage[T1]{fontenc}
 \usepackage{fontawesome5}
 \usetikzlibrary{positioning,calc,shapes.callouts}

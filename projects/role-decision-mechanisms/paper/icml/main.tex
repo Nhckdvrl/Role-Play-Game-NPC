@@ -74,7 +74,7 @@ A language model that plays this story sees both facts, and which one it should 
 Game characters, interactive fiction and social simulations \citep{park2023generative} put the same model in both positions, often within one session.
 
 Models are known to struggle with the first kind of question.
-They state correctly what a character knows and still act on information the character could not have \citep{han2026charm,zhang2026curse,gu2026simpletom}.
+They can state what a character knows and still act on information the character could not have \citep{han2026charm,zhang2026curse,gu2026simpletom}.
 Prior work asks a single question: does information the character lacks stay out of its answers?
 Evaluations measure this, repairs delete or filter the unseen content before the model reads it \citep{jung2024perceptions,wilf2024think,tang2026staying}, and training studies teach models to track beliefs and test whether the gains carry to new stories \citep{sclar2024explore}.
 A model that always answered from the character's view would pass all of these tests and would still tell the player that the money is in the basket.
@@ -97,7 +97,7 @@ Training that contrasts action, belief and world questions within the same forma
 Our contributions are:
 \begin{itemize}
 \setlength{\itemsep}{1pt}
-\item perspective selection as a problem for role-playing models, with two measurements: access twins, which vary what the character saw while the text stays fixed, and selection accuracy, which tests the choice in both directions;
+\item perspective selection as a problem for role-playing models, with two measurements: access twins, which vary what the character saw in a fixed text, and selection accuracy, which tests the choice in both directions;
 \item evidence from six models and three constructions that base models decide from the world state and that the unseen event acts through attention from the question;
 \item evidence from two model families that training on character behavior moves the default perspective instead of teaching the choice, with failures in both directions that follow the framing of the prompt;
 \item a training mixture that contrasts questions within shared formats and nearly doubles selection accuracy on held-out formats (\cref{tab:main}).
@@ -220,12 +220,14 @@ The mask can also be built without annotations, from the model's own judgement o
 
 \Cref{sec:partA} suggests that the failure is not missing knowledge: the models act on the earlier belief once the unseen event is out of reach, and a belief note repairs the decision.
 The direct repair is to train the decision, and we test what such training teaches.
+We fine-tune Qwen3-8B and Gemma-3-12B on the same stories with different mixtures of questions and read each model's choices on prompt formats and stories it never saw.
 
 \paragraph{Training.}
 All arms fine-tune with LoRA \citep{hu2022lora} on 6,000 questions for 750 steps, with targets from the event engine (\cref{fig:pipeline}b, \cref{app:train}).
 The target of an action or belief question is the place the character believes, the target of a world question is the place where the object is, and when the character never observed the object, the two options are equally likely.
 \emph{Action only} and \emph{belief only} train on action or on belief questions in two fixed prompt formats.
 The remaining arms use ten formats in first and third person: \emph{action, varied formats} trains on actions, \emph{action + natural} adds MV stories with gold labels, and \emph{task-contrasted} mixes action, belief and world questions with MV stories in the same formats.
+The claims about these arms were fixed in writing before the held-out formats were evaluated, and each was tested once (\cref{app:prereg}).
 
 \subsection{Supervising actions transfers further than supervising beliefs}
 \label{sec:m1}
@@ -367,8 +369,8 @@ This needs no new annotation: any story in which a character holds a false belie
 \paragraph{What to train on.}
 The repair is a change of data mixture: the same questions, in the same formats, with the perspective they require varied.
 This parallels findings on factual knowledge, where models learn to extract stored facts only when the training data mix the statements with questions about them \citep{allenzhu2024physics}, and on narrow fine-tuning, where what a model generalizes depends on the context the training data provide \citep{betley2025emergent}.
-For deployed systems, the remaining cue suggests naming the character before the story, or varying where it is named during training, which we have not tested.
-More generally, the contrastive questions should be posed in the formats an agent will meet, since those formats carry the framing cues that the model otherwise learns to follow.
+For deployed systems, the remaining cue suggests naming the character before the story, or varying where it is named during training.
+More generally, the contrastive questions should be posed in the formats an agent will meet, since those formats carry the framing cues the model would otherwise follow.
 
 % =====================================================================================================================
 \section{Related work}
@@ -382,6 +384,7 @@ Access twins keep the text fixed and vary only access, and selection accuracy al
 
 \paragraph{Role-playing systems.}
 Role-play models are trained on literary dialogue and with reinforcement learning, and are evaluated mostly by LLM judges on character fidelity \citep{wang2025coser,her2026}.
+Fidelity rewards staying in role, so a model that answers every question in role scores well on it, whereas the narrator questions of selection accuracy test the opposite direction.
 Memory architectures attach a visibility set to each fact and filter at retrieval \citep{tang2026staying}.
 They need the visibility annotation that our masking also needs, and they leave open what the model does when the fact is in its context, which is the case we study.
 
@@ -394,7 +397,7 @@ Perspective selection asks the model to choose between two behaviors, so failure
 
 \paragraph{Belief tracking inside the model.}
 Language models bind entities to attributes with binding vectors \citep{feng2024bind} and track beliefs through lookbacks that retrieve bound information at the query \citep{prakash2026lookbacks}.
-Our masking result is behavioral and consistent with retrieval at the query.
+Our masking and activation-copying results place such a retrieval at the question positions, in middle layers.
 
 \paragraph{Human perspective taking.}
 Adults who know what another person cannot see still reach for objects only they can see \citep{keysar2003limits} and adjust insufficiently from their own perspective \citep{epley2004perspective,birch2007curse}.
