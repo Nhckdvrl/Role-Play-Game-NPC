@@ -234,7 +234,7 @@ The claims about these arms were fixed in writing before the held-out formats we
 
 \begin{table}[t]
 \centering
-\caption{\textbf{Action supervision transfers to tasks absent from training; belief supervision barely does.} Selectivity on the controlled stories, which no trained model saw: dependence on the event the character saw minus dependence on the event it missed. Qwen3-8B: mean over three seeds (each seed in \cref{app:freeze2}).}
+\caption{\textbf{Action supervision transfers to tasks absent from training; belief supervision transfers much less.} Selectivity on the controlled stories, which no trained model saw: dependence on the event the character saw minus dependence on the event it missed. Qwen3-8B: mean over three seeds (each seed in \cref{app:freeze2}).}
 \label{tab:m1}
 \small
 \setlength{\tabcolsep}{4pt}
@@ -247,9 +247,11 @@ The claims about these arms were fixed in writing before the held-out formats we
 \end{tabular}
 \end{table}
 
-On the controlled stories of \cref{sec:partA}, which no trained model saw, training on actions makes decisions depend on the seen event more than on the unseen one, while training on beliefs leaves the two nearly equal, in both families and all three constructions (\cref{tab:m1}).
+On the controlled stories of \cref{sec:partA}, which no trained model saw, training on actions makes decisions depend on the seen event far more than on the unseen one, and training on beliefs does so much less, in both families and all three constructions (\cref{tab:m1}).
+The semantic-rule stories, whose options share no words with the event, show that the gain is not a match on wording.
 Belief training reproduces the gap it was meant to close: the belief-trained model says correctly whether the character knows where an object is, yet its decisions depend on the seen and the unseen event alike (\cref{app:dev}).
 Action training even teaches the belief questions better: on the held-out formats, action-trained models answer them more accurately than belief-trained ones (\cref{tab:main}).
+Learning to act thus teaches the model to use what the character saw, and the next question is whether it also learns when to use it.
 
 \subsection{Training moves the default instead of teaching the choice}
 \label{sec:m2a}
