@@ -187,4 +187,4 @@
   - "the place of the first placement" → "the place the character last saw" (consistent with the Fig 3 terminology).
   - "A statement about someone's mind thus enters the decision…" → "The model treats a statement about someone's mind the way it treats the unseen event…".
   - In §4, "decision" (the character's action) was overloaded with the perspective choice, so the opening now uses "this choice" for the latter.
-- **Waiting on the user:** whether to change the title.
+- **Title:** kept as "Learning to Act Is Not Learning When: Perspective Selection in Role-Playing Language Models" (recommended option; four alternatives offered to the user). §5–§6 read sentence by sentence: "point to the same place" → "point the same way"; the long sentence in "Why acting transfers further" split in two; the related-work wording on reality questions fixed.

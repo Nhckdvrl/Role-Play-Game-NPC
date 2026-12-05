@@ -346,7 +346,7 @@ The follow-up was designed after the held-out test (\cref{app:json}).
 \label{sec:discussion}
 
 \paragraph{Where the choice is made.}
-Four observations from different parts of this study point to the same place.
+Four observations from different parts of this study point the same way.
 Base models use the unseen event through attention from the question rather than through the story (\cref{sec:c4}).
 In trained Qwen3-8B, the trigger for the character's view is a role-play instruction combined with a second-person question (\cref{sec:m2a}).
 Copying activations at the question positions of middle layers moves a trained model from one behavior to the other, while a vector added at the last position does not (\cref{app:dev}).
@@ -357,7 +357,7 @@ Testing this account at the level of circuits is a natural next step.
 
 \paragraph{Why acting transfers further than reporting.}
 A belief can be reported without being used, but an action that depends on the belief cannot be produced without it.
-Training on reports therefore teaches a readout that the decision does not have to consult, which is the gap that belief training reproduced (\cref{sec:m1}), while training on actions forces the belief into the decision, and the belief questions improve along with it.
+Training on reports therefore teaches a readout that the decision does not have to consult, the gap that belief training reproduced (\cref{sec:m1}). Training on actions forces the belief into the decision, and the belief questions improve along with it.
 Role-play benchmarks find the same asymmetry in untrained models, which can say what a character knows and still act on what it does not \citep{han2026charm,zhang2026curse}.
 
 \paragraph{What to measure.}
@@ -379,7 +379,7 @@ More generally, contrastive questions belong in the formats an agent will meet, 
 \paragraph{Knowledge boundaries and theory of mind.}
 Role-play benchmarks find that models recognize what a character should not know and still use it \citep{han2026charm,zhang2026curse}, and theory-of-mind work reports the same gap between explicit inference and applied behavior \citep{gu2026simpletom,saxena2026diagnosing} on top of belief-tracking benchmarks \citep{le2019revisiting,kim2023fantom,gandhi2023bigtom}.
 Perception labels barely help while deleting unperceived content does \citep{jung2024perceptions,wilf2024think}, and training on generated stories improves belief tracking on other benchmarks \citep{sclar2024explore}.
-These studies ask whether information the character lacks stays out of its answers, and reality questions are asked from outside the story.
+These studies ask whether information the character lacks stays out of its answers, and they ask about reality only from outside the story.
 Access twins keep the text fixed and vary only access, and selection accuracy also asks whether a model in role keeps the world's view when needed.
 
 \paragraph{Role-playing systems.}
