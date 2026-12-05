@@ -309,7 +309,7 @@ Varying the formats in training moved this switch to other framings instead of h
 \label{sec:m2b}
 
 In the task-contrasted data, the same story and framing lead to different answers depending only on whether the question asks about the character or the world, so the question is the only cue that separates the targets.
-It reaches the highest selection accuracy in both families and in every seed (\cref{fig:selection}c), while training on beliefs recovers only part of the choice, most clearly in Gemma-3-12B.
+The task-contrasted arm reaches the highest selection accuracy in both families and in every seed (\cref{fig:selection}c), while training on beliefs recovers only part of the choice, most clearly in Gemma-3-12B.
 It passes all pre-registered criteria, including world answers that hold under both world phrasings and answers near chance for objects the character never saw (\cref{app:freeze2}).
 On true-belief cases, where the character's view and the world agree, all three question types stay above 0.9, so the models have not learned to avoid the place where an object ended up.
 
@@ -318,7 +318,7 @@ The gain does not come from the training budget: at an equal number of items and
 It comes from contrasting the questions inside the same formats.
 The same mixture largely keeps its effect when each question type is drawn from different stories, but loses much of it when each type has its own formats: selection accuracy then falls in both families, mostly in first-person prompts, where the format alone tells the model which source to use (\cref{tab:main}).
 Both kinds of contrasting question matter as well: with world questions alone, Qwen3-8B learned a lexical shortcut and its belief answers drifted toward the true location (\cref{app:dev}).
-Without the natural stories, the contrast reaches even higher selection accuracy on these formats, and the natural stories are what carry the gains to natural text (\cref{sec:m3m4}).
+Without the natural stories, the contrast reaches even higher selection accuracy on these formats, and the natural stories are what lower leakage in natural text (\cref{sec:m3m4}).
 
 \paragraph{Written answers and reasoning.}
 The training objective and the two-option test read the same answer position, so we also removed the options and asked the models to name the place in a sentence, scoring each answer by the place it names (\cref{app:freeform}).
@@ -335,7 +335,7 @@ Synthetic training teaches selection in templated narratives but not in natural 
 With MV gold data in the mixture, leakage on KNP-test, which was never used to develop the methods, falls by at least 40\% for Qwen3-8B and 62\% for Gemma-3-12B relative to the base models, and the use of facts the character did see rises, so the drop does not come from general caution.
 On MV, the trained models even exceed what the base models reach with the unseen content removed (\cref{app:freeze2}).
 Leakage, however, measures one direction.
-Asked MV's paired questions, every model answers both correctly in under a fifth of the cases, trained or not, and training moves the default toward the character there as well (\cref{app:r3}).
+Asked MV's paired questions, every model answers both correctly in at most about a fifth of the cases, trained or not, and training moves the default toward the character there as well (\cref{app:r3}).
 The contrast learned on templated stories does not yet carry to new questions in natural prose.
 
 One held-out format stays below the base models on world questions: a JSON interface that names the character in a field after the story, next to the question.

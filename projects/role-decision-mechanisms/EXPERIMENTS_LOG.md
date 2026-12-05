@@ -3904,3 +3904,26 @@ vLLM 评分（PREFILL "Answer: **"），1,139 个故事，两种模板。补回�
 - C3 词汇对照（`src/analyze_c3ctrl.py`，`results/c3_control_2026-12-05.txt`）：5 个底座模型，Freeze 1 冻结的同一批测试故事。
 - 论文：`paper/icml/main.tex` 正式稿（正文 8 页，第 9 页起为声明与参考文献）；图 1、图 2 用 TikZ 绘制（`figs/tikz/`），统计图用 `figs/paperstyle.py` 统一样式；表格由 `src/table_*.py` 从结果文件生成。
 
+
+## 2026-12-06 Post-review round (after the two external reviews; post hoc, not pre-registered)
+- **Seeds:** every training arm now has 3 seeds in both families (`src/arms.py`). Selection accuracy on held-out formats (Qwen / Gemma, three-seed means):
+  - base 0.42 / 0.50
+  - action 0.51 / 0.52
+  - varied 0.35 / 0.40
+  - action+natural 0.34 / 0.35
+  - belief 0.58 / 0.74
+  - task-contrasted (with natural stories) 0.87 / 0.93
+  - no natural stories (wrap3) 0.95 / 0.98
+- **Controls (`train_cog.py` arms wrap3fd / wrap3sd):**
+  - Same mixture as wrap3 with each question type in its own formats: 0.70 / 0.88. The drop is concentrated in first person.
+  - Same mixture with each type on its own stories: 0.91 / 0.98.
+  - Conclusion: shared formats are what matter, not shared stories.
+- **Natural-narrative two-way test (`build_natsel.py`, `analyze_natsel.py`):**
+  - Setup: MV test; each character question paired with an informed question about what the character would do knowing everything (two phrasings). Checked on dev with 4 checkpoints, then run once on test.
+  - KNP not used: its options are unreliable for the informed question (TB-both ~0.5).
+  - Result: selection accuracy ≤0.21 for every model. Training raises the character question and lowers the informed question (a default shift).
+  - Interpretation: the choice learned from templated location questions does not carry to new questions in natural prose.
+- **Files:**
+  - results: `*_r3_2026-12-06.txt`, `natsel_test_2026-12-06.txt`
+  - queue: `~/rp_mech/r3`
+- **Bottleneck:** NFS was severely congested, with model loads and Python imports taking 20–80 minutes each. Copying to node-local disk halved the number of reads.

@@ -88,6 +88,13 @@ NPC 能推出"我知道什么、我在乎什么"，但它的行动不经过这�
 | 剩余的内容迁移缺口不是生成器没覆盖的知识来源造成的 | [D] | 与生成器最接近的访问类型迁移也最弱（.02–.03） | MV 按访问类型拆分 |
 | 行动训练改善旁观者绑定 | [D] | 旁观者效应 −.14 → −.06 | 第八轮 |
 
+### 5.x Post-review round (2026-12-06, three seeds + controls + natural-narrative two-way test)
+- Contrastive training is stable across three seeds in both families: 0.87 / 0.93 (with natural stories), 0.95 / 0.98 (without).
+- Training on actions alone stays near the base level or below it: 0.35–0.52.
+- Belief training reaches part of the way: 0.58 / 0.74.
+- **Shared formats are what matter.** With the same mixture but each question type in its own formats, accuracy is 0.70 / 0.88, with the drop concentrated in first person: the format becomes the cue. Separate stories have little effect (0.91 / 0.98).
+- **Natural narratives:** pairing MV's character question with an informed question gives selection accuracy ≤0.21 for every model. Training only shifts the default; the choice does not carry over to new questions in natural prose. This is the next problem to work on: contrastive data from natural narratives, asked from both sides.
+
 ## 6. 已撤回或修正（不要再引用）
 
 | 原说法 | 修正 | 出处 |

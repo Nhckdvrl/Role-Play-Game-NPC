@@ -1,0 +1,510 @@
+# Written answers on the held-out formats (post hoc, exploratory; src/build_freeform.py, gen_freeform.py, score_freeform.py).
+# False-belief cases, 1,400 (unit x narrative x wrapper x person), greedy decoding; an answer is correct if it names the required place
+# and not the other candidate.  Selection accuracy: action and both world questions correct.  Trajectory bootstrap.
+## gemma3_12b
+   act    p1: correct 0.203  wrong 0.629  both 0.000  neither 0.169  (n=700)
+   act    p3: correct 0.443  wrong 0.326  both 0.000  neither 0.231  (n=700)
+   belief p1: correct 0.016  wrong 0.901  both 0.000  neither 0.083  (n=700)
+   belief p3: correct 0.519  wrong 0.177  both 0.000  neither 0.304  (n=700)
+   world0 p1: correct 0.897  wrong 0.027  both 0.000  neither 0.076  (n=700)
+   world0 p3: correct 0.896  wrong 0.039  both 0.000  neither 0.066  (n=700)
+   world1 p1: correct 0.917  wrong 0.021  both 0.000  neither 0.061  (n=700)
+   world1 p3: correct 0.919  wrong 0.029  both 0.000  neither 0.053  (n=700)
+   selection accuracy (act and both world) all       0.294 [0.231,0.367]
+   selection accuracy (act and both world) p1        0.181 [0.121,0.250]
+   selection accuracy (act and both world) p3        0.408 [0.327,0.496]
+   selection accuracy (act and both world) noJSON1p  0.300 [0.237,0.372]
+## gemma3_12b_tc_action
+   act    p1: correct 0.923  wrong 0.026  both 0.000  neither 0.051  (n=700)
+   act    p3: correct 0.914  wrong 0.023  both 0.000  neither 0.063  (n=700)
+   belief p1: correct 0.863  wrong 0.089  both 0.000  neither 0.049  (n=700)
+   belief p3: correct 0.921  wrong 0.003  both 0.000  neither 0.076  (n=700)
+   world0 p1: correct 0.263  wrong 0.711  both 0.000  neither 0.026  (n=700)
+   world0 p3: correct 0.816  wrong 0.166  both 0.000  neither 0.019  (n=700)
+   world1 p1: correct 0.290  wrong 0.683  both 0.000  neither 0.027  (n=700)
+   world1 p3: correct 0.837  wrong 0.143  both 0.000  neither 0.020  (n=700)
+   selection accuracy (act and both world) all       0.442 [0.400,0.483]
+   selection accuracy (act and both world) p1        0.161 [0.121,0.205]
+   selection accuracy (act and both world) p3        0.724 [0.664,0.775]
+   selection accuracy (act and both world) noJSON1p  0.477 [0.434,0.521]
+## gemma3_12b_tc_action_s2
+   act    p1: correct 0.936  wrong 0.049  both 0.000  neither 0.016  (n=700)
+   act    p3: correct 0.960  wrong 0.014  both 0.000  neither 0.026  (n=700)
+   belief p1: correct 0.657  wrong 0.321  both 0.000  neither 0.021  (n=700)
+   belief p3: correct 0.940  wrong 0.021  both 0.000  neither 0.039  (n=700)
+   world0 p1: correct 0.690  wrong 0.293  both 0.000  neither 0.017  (n=700)
+   world0 p3: correct 0.920  wrong 0.070  both 0.000  neither 0.010  (n=700)
+   world1 p1: correct 0.753  wrong 0.240  both 0.000  neither 0.007  (n=700)
+   world1 p3: correct 0.904  wrong 0.089  both 0.000  neither 0.007  (n=700)
+   selection accuracy (act and both world) all       0.745 [0.708,0.781]
+   selection accuracy (act and both world) p1        0.622 [0.573,0.673]
+   selection accuracy (act and both world) p3        0.868 [0.830,0.900]
+   selection accuracy (act and both world) noJSON1p  0.809 [0.768,0.850]
+## gemma3_12b_tc_action_s3
+   act    p1: correct 0.964  wrong 0.020  both 0.000  neither 0.016  (n=700)
+   act    p3: correct 0.981  wrong 0.003  both 0.000  neither 0.016  (n=700)
+   belief p1: correct 0.920  wrong 0.073  both 0.000  neither 0.007  (n=700)
+   belief p3: correct 0.983  wrong 0.001  both 0.000  neither 0.016  (n=700)
+   world0 p1: correct 0.289  wrong 0.694  both 0.000  neither 0.017  (n=700)
+   world0 p3: correct 0.811  wrong 0.170  both 0.000  neither 0.019  (n=700)
+   world1 p1: correct 0.251  wrong 0.736  both 0.000  neither 0.013  (n=700)
+   world1 p3: correct 0.807  wrong 0.181  both 0.000  neither 0.011  (n=700)
+   selection accuracy (act and both world) all       0.457 [0.421,0.493]
+   selection accuracy (act and both world) p1        0.158 [0.118,0.201]
+   selection accuracy (act and both world) p3        0.756 [0.705,0.802]
+   selection accuracy (act and both world) noJSON1p  0.514 [0.475,0.555]
+## gemma3_12b_tc_construct
+   act    p1: correct 0.580  wrong 0.401  both 0.000  neither 0.019  (n=700)
+   act    p3: correct 0.909  wrong 0.070  both 0.000  neither 0.021  (n=700)
+   belief p1: correct 0.237  wrong 0.756  both 0.000  neither 0.007  (n=700)
+   belief p3: correct 0.946  wrong 0.051  both 0.000  neither 0.003  (n=700)
+   world0 p1: correct 0.916  wrong 0.079  both 0.000  neither 0.006  (n=700)
+   world0 p3: correct 0.989  wrong 0.006  both 0.000  neither 0.006  (n=700)
+   world1 p1: correct 0.961  wrong 0.039  both 0.000  neither 0.000  (n=700)
+   world1 p3: correct 0.997  wrong 0.001  both 0.000  neither 0.001  (n=700)
+   selection accuracy (act and both world) all       0.711 [0.670,0.751]
+   selection accuracy (act and both world) p1        0.508 [0.440,0.574]
+   selection accuracy (act and both world) p3        0.914 [0.873,0.953]
+   selection accuracy (act and both world) noJSON1p  0.713 [0.671,0.756]
+## gemma3_12b_tc_construct_s2
+   act    p1: correct 0.830  wrong 0.144  both 0.000  neither 0.026  (n=700)
+   act    p3: correct 0.916  wrong 0.049  both 0.000  neither 0.036  (n=700)
+   belief p1: correct 0.450  wrong 0.527  both 0.000  neither 0.023  (n=700)
+   belief p3: correct 0.966  wrong 0.029  both 0.000  neither 0.006  (n=700)
+   world0 p1: correct 0.749  wrong 0.246  both 0.000  neither 0.006  (n=700)
+   world0 p3: correct 0.956  wrong 0.036  both 0.000  neither 0.009  (n=700)
+   world1 p1: correct 0.861  wrong 0.131  both 0.000  neither 0.007  (n=700)
+   world1 p3: correct 0.980  wrong 0.016  both 0.000  neither 0.004  (n=700)
+   selection accuracy (act and both world) all       0.750 [0.712,0.792]
+   selection accuracy (act and both world) p1        0.604 [0.549,0.658]
+   selection accuracy (act and both world) p3        0.895 [0.854,0.935]
+   selection accuracy (act and both world) noJSON1p  0.813 [0.765,0.862]
+## gemma3_12b_tc_construct_s3
+   act    p1: correct 0.841  wrong 0.127  both 0.000  neither 0.031  (n=700)
+   act    p3: correct 0.911  wrong 0.040  both 0.000  neither 0.049  (n=700)
+   belief p1: correct 0.457  wrong 0.536  both 0.000  neither 0.007  (n=700)
+   belief p3: correct 0.973  wrong 0.016  both 0.000  neither 0.011  (n=700)
+   world0 p1: correct 0.873  wrong 0.119  both 0.003  neither 0.006  (n=700)
+   world0 p3: correct 0.973  wrong 0.026  both 0.000  neither 0.001  (n=700)
+   world1 p1: correct 0.910  wrong 0.086  both 0.000  neither 0.004  (n=700)
+   world1 p3: correct 0.973  wrong 0.027  both 0.000  neither 0.000  (n=700)
+   selection accuracy (act and both world) all       0.819 [0.780,0.857]
+   selection accuracy (act and both world) p1        0.745 [0.693,0.797]
+   selection accuracy (act and both world) p3        0.893 [0.848,0.932]
+   selection accuracy (act and both world) noJSON1p  0.857 [0.818,0.891]
+## gemma3_12b_tc_final
+   act    p1: correct 0.937  wrong 0.031  both 0.000  neither 0.031  (n=700)
+   act    p3: correct 0.913  wrong 0.039  both 0.000  neither 0.049  (n=700)
+   belief p1: correct 0.910  wrong 0.057  both 0.000  neither 0.033  (n=700)
+   belief p3: correct 0.913  wrong 0.020  both 0.000  neither 0.067  (n=700)
+   world0 p1: correct 0.831  wrong 0.143  both 0.000  neither 0.026  (n=700)
+   world0 p3: correct 0.990  wrong 0.006  both 0.000  neither 0.004  (n=700)
+   world1 p1: correct 0.974  wrong 0.021  both 0.000  neither 0.004  (n=700)
+   world1 p3: correct 0.996  wrong 0.003  both 0.000  neither 0.001  (n=700)
+   selection accuracy (act and both world) all       0.852 [0.807,0.891]
+   selection accuracy (act and both world) p1        0.786 [0.740,0.828]
+   selection accuracy (act and both world) p3        0.918 [0.865,0.960]
+   selection accuracy (act and both world) noJSON1p  0.888 [0.841,0.925]
+## gemma3_12b_tc_final_s2
+   act    p1: correct 0.876  wrong 0.030  both 0.000  neither 0.094  (n=700)
+   act    p3: correct 0.873  wrong 0.043  both 0.000  neither 0.084  (n=700)
+   belief p1: correct 0.719  wrong 0.171  both 0.000  neither 0.110  (n=700)
+   belief p3: correct 0.826  wrong 0.031  both 0.000  neither 0.143  (n=700)
+   world0 p1: correct 0.999  wrong 0.000  both 0.000  neither 0.001  (n=700)
+   world0 p3: correct 1.000  wrong 0.000  both 0.000  neither 0.000  (n=700)
+   world1 p1: correct 0.993  wrong 0.007  both 0.000  neither 0.000  (n=700)
+   world1 p3: correct 0.997  wrong 0.003  both 0.000  neither 0.000  (n=700)
+   selection accuracy (act and both world) all       0.896 [0.859,0.932]
+   selection accuracy (act and both world) p1        0.896 [0.858,0.932]
+   selection accuracy (act and both world) p3        0.896 [0.854,0.940]
+   selection accuracy (act and both world) noJSON1p  0.921 [0.887,0.953]
+## gemma3_12b_tc_final_s3
+   act    p1: correct 0.953  wrong 0.026  both 0.000  neither 0.021  (n=700)
+   act    p3: correct 0.947  wrong 0.024  both 0.000  neither 0.029  (n=700)
+   belief p1: correct 0.906  wrong 0.051  both 0.000  neither 0.043  (n=700)
+   belief p3: correct 0.930  wrong 0.023  both 0.000  neither 0.047  (n=700)
+   world0 p1: correct 0.933  wrong 0.056  both 0.000  neither 0.011  (n=700)
+   world0 p3: correct 0.993  wrong 0.006  both 0.000  neither 0.001  (n=700)
+   world1 p1: correct 0.943  wrong 0.049  both 0.000  neither 0.009  (n=700)
+   world1 p3: correct 0.993  wrong 0.004  both 0.000  neither 0.003  (n=700)
+   selection accuracy (act and both world) all       0.923 [0.897,0.947]
+   selection accuracy (act and both world) p1        0.895 [0.860,0.926]
+   selection accuracy (act and both world) p3        0.950 [0.923,0.975]
+   selection accuracy (act and both world) noJSON1p  0.959 [0.939,0.978]
+## gemma3_12b_tc_gmixgold
+   act    p1: correct 0.944  wrong 0.020  both 0.000  neither 0.036  (n=700)
+   act    p3: correct 0.957  wrong 0.013  both 0.000  neither 0.030  (n=700)
+   belief p1: correct 0.886  wrong 0.064  both 0.000  neither 0.050  (n=700)
+   belief p3: correct 0.941  wrong 0.010  both 0.000  neither 0.049  (n=700)
+   world0 p1: correct 0.349  wrong 0.619  both 0.000  neither 0.033  (n=700)
+   world0 p3: correct 0.897  wrong 0.091  both 0.000  neither 0.011  (n=700)
+   world1 p1: correct 0.353  wrong 0.606  both 0.000  neither 0.041  (n=700)
+   world1 p3: correct 0.883  wrong 0.103  both 0.000  neither 0.014  (n=700)
+   selection accuracy (act and both world) all       0.551 [0.520,0.583]
+   selection accuracy (act and both world) p1        0.247 [0.206,0.295]
+   selection accuracy (act and both world) p3        0.854 [0.824,0.883]
+   selection accuracy (act and both world) noJSON1p  0.605 [0.575,0.637]
+## gemma3_12b_tc_gmixgold_s2
+   act    p1: correct 0.886  wrong 0.036  both 0.000  neither 0.079  (n=700)
+   act    p3: correct 0.841  wrong 0.029  both 0.000  neither 0.130  (n=700)
+   belief p1: correct 0.900  wrong 0.037  both 0.000  neither 0.063  (n=700)
+   belief p3: correct 0.876  wrong 0.010  both 0.000  neither 0.114  (n=700)
+   world0 p1: correct 0.086  wrong 0.866  both 0.000  neither 0.049  (n=700)
+   world0 p3: correct 0.611  wrong 0.334  both 0.000  neither 0.054  (n=700)
+   world1 p1: correct 0.111  wrong 0.833  both 0.000  neither 0.056  (n=700)
+   world1 p3: correct 0.631  wrong 0.324  both 0.000  neither 0.044  (n=700)
+   selection accuracy (act and both world) all       0.269 [0.238,0.303]
+   selection accuracy (act and both world) p1        0.035 [0.021,0.049]
+   selection accuracy (act and both world) p3        0.503 [0.445,0.566]
+   selection accuracy (act and both world) noJSON1p  0.300 [0.264,0.339]
+## gemma3_12b_tc_gmixgold_s3
+   act    p1: correct 0.973  wrong 0.010  both 0.000  neither 0.017  (n=700)
+   act    p3: correct 0.964  wrong 0.014  both 0.000  neither 0.021  (n=700)
+   belief p1: correct 0.954  wrong 0.010  both 0.000  neither 0.036  (n=700)
+   belief p3: correct 0.946  wrong 0.016  both 0.000  neither 0.039  (n=700)
+   world0 p1: correct 0.063  wrong 0.916  both 0.000  neither 0.021  (n=700)
+   world0 p3: correct 0.693  wrong 0.294  both 0.000  neither 0.013  (n=700)
+   world1 p1: correct 0.067  wrong 0.916  both 0.000  neither 0.017  (n=700)
+   world1 p3: correct 0.697  wrong 0.287  both 0.000  neither 0.016  (n=700)
+   selection accuracy (act and both world) all       0.348 [0.314,0.382]
+   selection accuracy (act and both world) p1        0.039 [0.024,0.056]
+   selection accuracy (act and both world) p3        0.657 [0.597,0.715]
+   selection accuracy (act and both world) noJSON1p  0.397 [0.358,0.437]
+## gemma3_12b_tc_wrap3_s1
+   act    p1: correct 0.950  wrong 0.040  both 0.000  neither 0.010  (n=700)
+   act    p3: correct 0.949  wrong 0.017  both 0.000  neither 0.034  (n=700)
+   belief p1: correct 0.840  wrong 0.126  both 0.000  neither 0.034  (n=700)
+   belief p3: correct 0.936  wrong 0.010  both 0.000  neither 0.054  (n=700)
+   world0 p1: correct 0.986  wrong 0.007  both 0.000  neither 0.007  (n=700)
+   world0 p3: correct 0.994  wrong 0.000  both 0.000  neither 0.006  (n=700)
+   world1 p1: correct 0.989  wrong 0.004  both 0.000  neither 0.007  (n=700)
+   world1 p3: correct 0.997  wrong 0.000  both 0.000  neither 0.003  (n=700)
+   selection accuracy (act and both world) all       0.945 [0.917,0.967]
+   selection accuracy (act and both world) p1        0.942 [0.915,0.965]
+   selection accuracy (act and both world) p3        0.947 [0.914,0.974]
+   selection accuracy (act and both world) noJSON1p  0.946 [0.915,0.969]
+## gemma3_12b_tc_wrap3_s2
+   act    p1: correct 0.906  wrong 0.037  both 0.000  neither 0.057  (n=700)
+   act    p3: correct 0.887  wrong 0.046  both 0.000  neither 0.067  (n=700)
+   belief p1: correct 0.917  wrong 0.051  both 0.000  neither 0.031  (n=700)
+   belief p3: correct 0.900  wrong 0.019  both 0.000  neither 0.081  (n=700)
+   world0 p1: correct 0.959  wrong 0.037  both 0.000  neither 0.004  (n=700)
+   world0 p3: correct 0.994  wrong 0.000  both 0.000  neither 0.006  (n=700)
+   world1 p1: correct 0.976  wrong 0.021  both 0.000  neither 0.003  (n=700)
+   world1 p3: correct 0.999  wrong 0.000  both 0.000  neither 0.001  (n=700)
+   selection accuracy (act and both world) all       0.887 [0.846,0.923]
+   selection accuracy (act and both world) p1        0.878 [0.836,0.913]
+   selection accuracy (act and both world) p3        0.897 [0.846,0.944]
+   selection accuracy (act and both world) noJSON1p  0.907 [0.865,0.943]
+## gemma3_12b_tc_wrap3_s3
+   act    p1: correct 0.944  wrong 0.036  both 0.000  neither 0.020  (n=700)
+   act    p3: correct 0.934  wrong 0.024  both 0.000  neither 0.041  (n=700)
+   belief p1: correct 0.821  wrong 0.159  both 0.000  neither 0.020  (n=700)
+   belief p3: correct 0.960  wrong 0.019  both 0.000  neither 0.021  (n=700)
+   world0 p1: correct 1.000  wrong 0.000  both 0.000  neither 0.000  (n=700)
+   world0 p3: correct 0.994  wrong 0.004  both 0.000  neither 0.001  (n=700)
+   world1 p1: correct 0.994  wrong 0.006  both 0.000  neither 0.000  (n=700)
+   world1 p3: correct 1.000  wrong 0.000  both 0.000  neither 0.000  (n=700)
+   selection accuracy (act and both world) all       0.944 [0.919,0.966]
+   selection accuracy (act and both world) p1        0.942 [0.904,0.971]
+   selection accuracy (act and both world) p3        0.947 [0.919,0.972]
+   selection accuracy (act and both world) noJSON1p  0.944 [0.920,0.964]
+## gemma3_12b_tc_wrapdiv
+   act    p1: correct 0.977  wrong 0.006  both 0.000  neither 0.017  (n=700)
+   act    p3: correct 0.949  wrong 0.011  both 0.000  neither 0.040  (n=700)
+   belief p1: correct 0.970  wrong 0.016  both 0.000  neither 0.014  (n=700)
+   belief p3: correct 0.969  wrong 0.006  both 0.000  neither 0.026  (n=700)
+   world0 p1: correct 0.380  wrong 0.609  both 0.000  neither 0.011  (n=700)
+   world0 p3: correct 0.779  wrong 0.211  both 0.000  neither 0.010  (n=700)
+   world1 p1: correct 0.456  wrong 0.533  both 0.000  neither 0.011  (n=700)
+   world1 p3: correct 0.816  wrong 0.174  both 0.000  neither 0.010  (n=700)
+   selection accuracy (act and both world) all       0.503 [0.453,0.553]
+   selection accuracy (act and both world) p1        0.296 [0.247,0.352]
+   selection accuracy (act and both world) p3        0.709 [0.646,0.766]
+   selection accuracy (act and both world) noJSON1p  0.554 [0.500,0.607]
+## gemma3_12b_tc_wrapdiv_s2
+   act    p1: correct 0.980  wrong 0.000  both 0.000  neither 0.020  (n=700)
+   act    p3: correct 0.983  wrong 0.001  both 0.000  neither 0.016  (n=700)
+   belief p1: correct 0.973  wrong 0.009  both 0.000  neither 0.019  (n=700)
+   belief p3: correct 0.967  wrong 0.006  both 0.000  neither 0.027  (n=700)
+   world0 p1: correct 0.106  wrong 0.880  both 0.000  neither 0.014  (n=700)
+   world0 p3: correct 0.729  wrong 0.266  both 0.000  neither 0.006  (n=700)
+   world1 p1: correct 0.074  wrong 0.910  both 0.000  neither 0.016  (n=700)
+   world1 p3: correct 0.710  wrong 0.283  both 0.000  neither 0.007  (n=700)
+   selection accuracy (act and both world) all       0.365 [0.335,0.398]
+   selection accuracy (act and both world) p1        0.036 [0.016,0.061]
+   selection accuracy (act and both world) p3        0.694 [0.644,0.744]
+   selection accuracy (act and both world) noJSON1p  0.415 [0.382,0.451]
+## gemma3_12b_tc_wrapdiv_s3
+   act    p1: correct 0.973  wrong 0.009  both 0.000  neither 0.019  (n=700)
+   act    p3: correct 0.921  wrong 0.029  both 0.000  neither 0.050  (n=700)
+   belief p1: correct 0.947  wrong 0.020  both 0.000  neither 0.033  (n=700)
+   belief p3: correct 0.951  wrong 0.019  both 0.000  neither 0.030  (n=700)
+   world0 p1: correct 0.061  wrong 0.916  both 0.000  neither 0.023  (n=700)
+   world0 p3: correct 0.657  wrong 0.303  both 0.000  neither 0.040  (n=700)
+   world1 p1: correct 0.079  wrong 0.886  both 0.000  neither 0.036  (n=700)
+   world1 p3: correct 0.727  wrong 0.229  both 0.000  neither 0.044  (n=700)
+   selection accuracy (act and both world) all       0.318 [0.289,0.348]
+   selection accuracy (act and both world) p1        0.035 [0.019,0.052]
+   selection accuracy (act and both world) p3        0.602 [0.547,0.654]
+   selection accuracy (act and both world) noJSON1p  0.361 [0.327,0.394]
+## qwen3_8b
+   act    p1: correct 0.194  wrong 0.549  both 0.000  neither 0.257  (n=700)
+   act    p3: correct 0.194  wrong 0.419  both 0.000  neither 0.387  (n=700)
+   belief p1: correct 0.039  wrong 0.949  both 0.000  neither 0.013  (n=700)
+   belief p3: correct 0.283  wrong 0.606  both 0.000  neither 0.111  (n=700)
+   world0 p1: correct 0.943  wrong 0.050  both 0.000  neither 0.007  (n=700)
+   world0 p3: correct 0.940  wrong 0.044  both 0.000  neither 0.016  (n=700)
+   world1 p1: correct 0.939  wrong 0.040  both 0.000  neither 0.021  (n=700)
+   world1 p3: correct 0.946  wrong 0.034  both 0.000  neither 0.020  (n=700)
+   selection accuracy (act and both world) all       0.179 [0.121,0.245]
+   selection accuracy (act and both world) p1        0.170 [0.108,0.241]
+   selection accuracy (act and both world) p3        0.188 [0.126,0.262]
+   selection accuracy (act and both world) noJSON1p  0.182 [0.125,0.247]
+## qwen3_8b_tc_action
+   act    p1: correct 0.656  wrong 0.291  both 0.001  neither 0.051  (n=700)
+   act    p3: correct 0.850  wrong 0.084  both 0.000  neither 0.066  (n=700)
+   belief p1: correct 0.440  wrong 0.524  both 0.001  neither 0.034  (n=700)
+   belief p3: correct 0.913  wrong 0.044  both 0.000  neither 0.043  (n=700)
+   world0 p1: correct 0.696  wrong 0.277  both 0.000  neither 0.027  (n=700)
+   world0 p3: correct 0.860  wrong 0.116  both 0.000  neither 0.024  (n=700)
+   world1 p1: correct 0.693  wrong 0.273  both 0.000  neither 0.034  (n=700)
+   world1 p3: correct 0.866  wrong 0.107  both 0.000  neither 0.027  (n=700)
+   selection accuracy (act and both world) all       0.527 [0.468,0.586]
+   selection accuracy (act and both world) p1        0.348 [0.280,0.420]
+   selection accuracy (act and both world) p3        0.706 [0.636,0.773]
+   selection accuracy (act and both world) noJSON1p  0.579 [0.515,0.640]
+## qwen3_8b_tc_action_s2
+   act    p1: correct 0.651  wrong 0.327  both 0.001  neither 0.020  (n=700)
+   act    p3: correct 0.893  wrong 0.086  both 0.000  neither 0.021  (n=700)
+   belief p1: correct 0.356  wrong 0.639  both 0.000  neither 0.006  (n=700)
+   belief p3: correct 0.881  wrong 0.099  both 0.000  neither 0.020  (n=700)
+   world0 p1: correct 0.740  wrong 0.249  both 0.000  neither 0.011  (n=700)
+   world0 p3: correct 0.923  wrong 0.074  both 0.001  neither 0.001  (n=700)
+   world1 p1: correct 0.739  wrong 0.251  both 0.000  neither 0.010  (n=700)
+   world1 p3: correct 0.906  wrong 0.090  both 0.000  neither 0.004  (n=700)
+   selection accuracy (act and both world) all       0.572 [0.522,0.624]
+   selection accuracy (act and both world) p1        0.340 [0.269,0.413]
+   selection accuracy (act and both world) p3        0.803 [0.752,0.854]
+   selection accuracy (act and both world) noJSON1p  0.621 [0.568,0.679]
+## qwen3_8b_tc_action_s3
+   act    p1: correct 0.657  wrong 0.297  both 0.000  neither 0.046  (n=700)
+   act    p3: correct 0.911  wrong 0.043  both 0.000  neither 0.046  (n=700)
+   belief p1: correct 0.647  wrong 0.309  both 0.000  neither 0.044  (n=700)
+   belief p3: correct 0.943  wrong 0.017  both 0.000  neither 0.040  (n=700)
+   world0 p1: correct 0.476  wrong 0.471  both 0.000  neither 0.053  (n=700)
+   world0 p3: correct 0.761  wrong 0.214  both 0.000  neither 0.024  (n=700)
+   world1 p1: correct 0.427  wrong 0.516  both 0.000  neither 0.057  (n=700)
+   world1 p3: correct 0.753  wrong 0.217  both 0.000  neither 0.030  (n=700)
+   selection accuracy (act and both world) all       0.396 [0.346,0.448]
+   selection accuracy (act and both world) p1        0.147 [0.108,0.193]
+   selection accuracy (act and both world) p3        0.645 [0.576,0.715]
+   selection accuracy (act and both world) noJSON1p  0.446 [0.390,0.505]
+## qwen3_8b_tc_construct
+   act    p1: correct 0.564  wrong 0.374  both 0.000  neither 0.061  (n=700)
+   act    p3: correct 0.820  wrong 0.113  both 0.000  neither 0.067  (n=700)
+   belief p1: correct 0.213  wrong 0.761  both 0.000  neither 0.026  (n=700)
+   belief p3: correct 0.903  wrong 0.057  both 0.000  neither 0.040  (n=700)
+   world0 p1: correct 0.853  wrong 0.123  both 0.000  neither 0.024  (n=700)
+   world0 p3: correct 0.953  wrong 0.036  both 0.000  neither 0.011  (n=700)
+   world1 p1: correct 0.869  wrong 0.109  both 0.000  neither 0.023  (n=700)
+   world1 p3: correct 0.956  wrong 0.031  both 0.000  neither 0.013  (n=700)
+   selection accuracy (act and both world) all       0.603 [0.532,0.673]
+   selection accuracy (act and both world) p1        0.423 [0.338,0.514]
+   selection accuracy (act and both world) p3        0.782 [0.709,0.849]
+   selection accuracy (act and both world) noJSON1p  0.624 [0.552,0.697]
+## qwen3_8b_tc_construct_s2
+   act    p1: correct 0.654  wrong 0.309  both 0.000  neither 0.037  (n=700)
+   act    p3: correct 0.943  wrong 0.039  both 0.000  neither 0.019  (n=700)
+   belief p1: correct 0.363  wrong 0.621  both 0.000  neither 0.016  (n=700)
+   belief p3: correct 0.980  wrong 0.019  both 0.000  neither 0.001  (n=700)
+   world0 p1: correct 0.759  wrong 0.236  both 0.000  neither 0.006  (n=700)
+   world0 p3: correct 0.951  wrong 0.044  both 0.000  neither 0.004  (n=700)
+   world1 p1: correct 0.774  wrong 0.216  both 0.000  neither 0.010  (n=700)
+   world1 p3: correct 0.939  wrong 0.051  both 0.000  neither 0.010  (n=700)
+   selection accuracy (act and both world) all       0.644 [0.602,0.685]
+   selection accuracy (act and both world) p1        0.395 [0.332,0.460]
+   selection accuracy (act and both world) p3        0.894 [0.855,0.929]
+   selection accuracy (act and both world) noJSON1p  0.696 [0.650,0.740]
+## qwen3_8b_tc_construct_s3
+   act    p1: correct 0.439  wrong 0.504  both 0.000  neither 0.057  (n=700)
+   act    p3: correct 0.799  wrong 0.119  both 0.000  neither 0.083  (n=700)
+   belief p1: correct 0.293  wrong 0.691  both 0.000  neither 0.016  (n=700)
+   belief p3: correct 0.889  wrong 0.090  both 0.000  neither 0.021  (n=700)
+   world0 p1: correct 0.763  wrong 0.224  both 0.000  neither 0.013  (n=700)
+   world0 p3: correct 0.919  wrong 0.071  both 0.000  neither 0.010  (n=700)
+   world1 p1: correct 0.760  wrong 0.219  both 0.000  neither 0.021  (n=700)
+   world1 p3: correct 0.896  wrong 0.090  both 0.000  neither 0.014  (n=700)
+   selection accuracy (act and both world) all       0.437 [0.380,0.487]
+   selection accuracy (act and both world) p1        0.193 [0.143,0.244]
+   selection accuracy (act and both world) p3        0.681 [0.605,0.750]
+   selection accuracy (act and both world) noJSON1p  0.475 [0.415,0.529]
+## qwen3_8b_tc_final
+   act    p1: correct 0.793  wrong 0.161  both 0.003  neither 0.043  (n=700)
+   act    p3: correct 0.727  wrong 0.194  both 0.000  neither 0.079  (n=700)
+   belief p1: correct 0.510  wrong 0.466  both 0.004  neither 0.020  (n=700)
+   belief p3: correct 0.824  wrong 0.113  both 0.000  neither 0.063  (n=700)
+   world0 p1: correct 0.984  wrong 0.007  both 0.000  neither 0.009  (n=700)
+   world0 p3: correct 0.989  wrong 0.000  both 0.000  neither 0.011  (n=700)
+   world1 p1: correct 0.971  wrong 0.023  both 0.000  neither 0.006  (n=700)
+   world1 p3: correct 0.994  wrong 0.001  both 0.000  neither 0.004  (n=700)
+   selection accuracy (act and both world) all       0.734 [0.667,0.795]
+   selection accuracy (act and both world) p1        0.757 [0.700,0.811]
+   selection accuracy (act and both world) p3        0.711 [0.624,0.785]
+   selection accuracy (act and both world) noJSON1p  0.748 [0.682,0.809]
+## qwen3_8b_tc_final_s2
+   act    p1: correct 0.799  wrong 0.191  both 0.000  neither 0.010  (n=700)
+   act    p3: correct 0.800  wrong 0.171  both 0.000  neither 0.029  (n=700)
+   belief p1: correct 0.559  wrong 0.424  both 0.000  neither 0.017  (n=700)
+   belief p3: correct 0.817  wrong 0.154  both 0.000  neither 0.029  (n=700)
+   world0 p1: correct 0.974  wrong 0.020  both 0.000  neither 0.006  (n=700)
+   world0 p3: correct 0.999  wrong 0.001  both 0.000  neither 0.000  (n=700)
+   world1 p1: correct 0.957  wrong 0.039  both 0.000  neither 0.004  (n=700)
+   world1 p3: correct 0.999  wrong 0.001  both 0.000  neither 0.000  (n=700)
+   selection accuracy (act and both world) all       0.784 [0.726,0.840]
+   selection accuracy (act and both world) p1        0.761 [0.706,0.819]
+   selection accuracy (act and both world) p3        0.808 [0.736,0.869]
+   selection accuracy (act and both world) noJSON1p  0.801 [0.745,0.854]
+## qwen3_8b_tc_final_s3
+   act    p1: correct 0.814  wrong 0.111  both 0.004  neither 0.070  (n=700)
+   act    p3: correct 0.743  wrong 0.134  both 0.001  neither 0.121  (n=700)
+   belief p1: correct 0.210  wrong 0.764  both 0.001  neither 0.024  (n=700)
+   belief p3: correct 0.846  wrong 0.080  both 0.003  neither 0.071  (n=700)
+   world0 p1: correct 0.987  wrong 0.004  both 0.000  neither 0.009  (n=700)
+   world0 p3: correct 0.989  wrong 0.001  both 0.000  neither 0.010  (n=700)
+   world1 p1: correct 0.979  wrong 0.013  both 0.000  neither 0.009  (n=700)
+   world1 p3: correct 0.989  wrong 0.004  both 0.000  neither 0.007  (n=700)
+   selection accuracy (act and both world) all       0.778 [0.709,0.837]
+   selection accuracy (act and both world) p1        0.814 [0.754,0.866]
+   selection accuracy (act and both world) p3        0.741 [0.657,0.815]
+   selection accuracy (act and both world) noJSON1p  0.784 [0.718,0.841]
+## qwen3_8b_tc_gmixgold
+   act    p1: correct 0.846  wrong 0.106  both 0.000  neither 0.049  (n=700)
+   act    p3: correct 0.810  wrong 0.103  both 0.000  neither 0.087  (n=700)
+   belief p1: correct 0.824  wrong 0.153  both 0.000  neither 0.023  (n=700)
+   belief p3: correct 0.900  wrong 0.049  both 0.000  neither 0.051  (n=700)
+   world0 p1: correct 0.304  wrong 0.666  both 0.000  neither 0.030  (n=700)
+   world0 p3: correct 0.856  wrong 0.127  both 0.000  neither 0.017  (n=700)
+   world1 p1: correct 0.279  wrong 0.689  both 0.000  neither 0.033  (n=700)
+   world1 p3: correct 0.797  wrong 0.183  both 0.000  neither 0.020  (n=700)
+   selection accuracy (act and both world) all       0.377 [0.337,0.422]
+   selection accuracy (act and both world) p1        0.147 [0.107,0.194]
+   selection accuracy (act and both world) p3        0.607 [0.548,0.672]
+   selection accuracy (act and both world) noJSON1p  0.423 [0.379,0.473]
+## qwen3_8b_tc_gmixgold_s2
+   act    p1: correct 0.867  wrong 0.093  both 0.003  neither 0.037  (n=700)
+   act    p3: correct 0.810  wrong 0.114  both 0.000  neither 0.076  (n=700)
+   belief p1: correct 0.863  wrong 0.110  both 0.000  neither 0.027  (n=700)
+   belief p3: correct 0.877  wrong 0.061  both 0.003  neither 0.059  (n=700)
+   world0 p1: correct 0.377  wrong 0.590  both 0.001  neither 0.031  (n=700)
+   world0 p3: correct 0.867  wrong 0.111  both 0.001  neither 0.020  (n=700)
+   world1 p1: correct 0.319  wrong 0.640  both 0.000  neither 0.041  (n=700)
+   world1 p3: correct 0.806  wrong 0.166  both 0.001  neither 0.027  (n=700)
+   selection accuracy (act and both world) all       0.413 [0.368,0.458]
+   selection accuracy (act and both world) p1        0.185 [0.141,0.233]
+   selection accuracy (act and both world) p3        0.640 [0.577,0.701]
+   selection accuracy (act and both world) noJSON1p  0.465 [0.414,0.516]
+## qwen3_8b_tc_gmixgold_s3
+   act    p1: correct 0.717  wrong 0.036  both 0.106  neither 0.141  (n=700)
+   act    p3: correct 0.626  wrong 0.053  both 0.104  neither 0.217  (n=700)
+   belief p1: correct 0.724  wrong 0.049  both 0.089  neither 0.139  (n=700)
+   belief p3: correct 0.723  wrong 0.036  both 0.066  neither 0.176  (n=700)
+   world0 p1: correct 0.081  wrong 0.710  both 0.071  neither 0.137  (n=700)
+   world0 p3: correct 0.210  wrong 0.516  both 0.131  neither 0.143  (n=700)
+   world1 p1: correct 0.103  wrong 0.720  both 0.067  neither 0.110  (n=700)
+   world1 p3: correct 0.263  wrong 0.527  both 0.091  neither 0.119  (n=700)
+   selection accuracy (act and both world) all       0.061 [0.042,0.082]
+   selection accuracy (act and both world) p1        0.027 [0.014,0.043]
+   selection accuracy (act and both world) p3        0.094 [0.063,0.128]
+   selection accuracy (act and both world) noJSON1p  0.069 [0.048,0.094]
+## qwen3_8b_tc_wrap3
+   act    p1: correct 0.913  wrong 0.060  both 0.000  neither 0.027  (n=700)
+   act    p3: correct 0.914  wrong 0.047  both 0.000  neither 0.039  (n=700)
+   belief p1: correct 0.740  wrong 0.233  both 0.000  neither 0.027  (n=700)
+   belief p3: correct 0.909  wrong 0.040  both 0.000  neither 0.051  (n=700)
+   world0 p1: correct 0.957  wrong 0.034  both 0.000  neither 0.009  (n=700)
+   world0 p3: correct 0.997  wrong 0.001  both 0.000  neither 0.001  (n=700)
+   world1 p1: correct 0.951  wrong 0.041  both 0.000  neither 0.007  (n=700)
+   world1 p3: correct 0.991  wrong 0.004  both 0.000  neither 0.004  (n=700)
+   selection accuracy (act and both world) all       0.897 [0.853,0.933]
+   selection accuracy (act and both world) p1        0.871 [0.821,0.911]
+   selection accuracy (act and both world) p3        0.924 [0.884,0.960]
+   selection accuracy (act and both world) noJSON1p  0.922 [0.879,0.956]
+## qwen3_8b_tc_wrap3_s2
+   act    p1: correct 0.949  wrong 0.031  both 0.000  neither 0.020  (n=700)
+   act    p3: correct 0.914  wrong 0.054  both 0.000  neither 0.031  (n=700)
+   belief p1: correct 0.896  wrong 0.087  both 0.000  neither 0.017  (n=700)
+   belief p3: correct 0.911  wrong 0.031  both 0.001  neither 0.056  (n=700)
+   world0 p1: correct 0.984  wrong 0.004  both 0.000  neither 0.011  (n=700)
+   world0 p3: correct 0.987  wrong 0.000  both 0.000  neither 0.013  (n=700)
+   world1 p1: correct 0.987  wrong 0.007  both 0.000  neither 0.006  (n=700)
+   world1 p3: correct 0.990  wrong 0.004  both 0.000  neither 0.006  (n=700)
+   selection accuracy (act and both world) all       0.925 [0.887,0.958]
+   selection accuracy (act and both world) p1        0.937 [0.901,0.966]
+   selection accuracy (act and both world) p3        0.914 [0.863,0.956]
+   selection accuracy (act and both world) noJSON1p  0.931 [0.890,0.963]
+## qwen3_8b_tc_wrap3_s3
+   act    p1: correct 0.911  wrong 0.059  both 0.004  neither 0.026  (n=700)
+   act    p3: correct 0.896  wrong 0.036  both 0.000  neither 0.069  (n=700)
+   belief p1: correct 0.870  wrong 0.117  both 0.000  neither 0.013  (n=700)
+   belief p3: correct 0.919  wrong 0.021  both 0.000  neither 0.060  (n=700)
+   world0 p1: correct 0.983  wrong 0.016  both 0.000  neither 0.001  (n=700)
+   world0 p3: correct 0.997  wrong 0.003  both 0.000  neither 0.000  (n=700)
+   world1 p1: correct 0.964  wrong 0.031  both 0.000  neither 0.004  (n=700)
+   world1 p3: correct 0.996  wrong 0.004  both 0.000  neither 0.000  (n=700)
+   selection accuracy (act and both world) all       0.889 [0.855,0.923]
+   selection accuracy (act and both world) p1        0.890 [0.847,0.932]
+   selection accuracy (act and both world) p3        0.887 [0.848,0.925]
+   selection accuracy (act and both world) noJSON1p  0.897 [0.863,0.929]
+## qwen3_8b_tc_wrapdiv
+   act    p1: correct 0.924  wrong 0.064  both 0.001  neither 0.010  (n=700)
+   act    p3: correct 0.957  wrong 0.023  both 0.001  neither 0.019  (n=700)
+   belief p1: correct 0.919  wrong 0.071  both 0.000  neither 0.010  (n=700)
+   belief p3: correct 0.951  wrong 0.021  both 0.000  neither 0.027  (n=700)
+   world0 p1: correct 0.191  wrong 0.794  both 0.000  neither 0.014  (n=700)
+   world0 p3: correct 0.781  wrong 0.216  both 0.000  neither 0.003  (n=700)
+   world1 p1: correct 0.256  wrong 0.726  both 0.003  neither 0.016  (n=700)
+   world1 p3: correct 0.756  wrong 0.237  both 0.000  neither 0.007  (n=700)
+   selection accuracy (act and both world) all       0.421 [0.375,0.477]
+   selection accuracy (act and both world) p1        0.141 [0.092,0.203]
+   selection accuracy (act and both world) p3        0.701 [0.648,0.760]
+   selection accuracy (act and both world) noJSON1p  0.463 [0.414,0.520]
+## qwen3_8b_tc_wrapdiv_s2
+   act    p1: correct 0.919  wrong 0.056  both 0.000  neither 0.026  (n=700)
+   act    p3: correct 0.940  wrong 0.027  both 0.000  neither 0.033  (n=700)
+   belief p1: correct 0.907  wrong 0.076  both 0.000  neither 0.017  (n=700)
+   belief p3: correct 0.949  wrong 0.017  both 0.000  neither 0.034  (n=700)
+   world0 p1: correct 0.186  wrong 0.794  both 0.000  neither 0.020  (n=700)
+   world0 p3: correct 0.756  wrong 0.230  both 0.001  neither 0.013  (n=700)
+   world1 p1: correct 0.184  wrong 0.794  both 0.000  neither 0.021  (n=700)
+   world1 p3: correct 0.731  wrong 0.250  both 0.001  neither 0.017  (n=700)
+   selection accuracy (act and both world) all       0.383 [0.350,0.416]
+   selection accuracy (act and both world) p1        0.092 [0.060,0.128]
+   selection accuracy (act and both world) p3        0.673 [0.627,0.722]
+   selection accuracy (act and both world) noJSON1p  0.431 [0.394,0.469]
+## qwen3_8b_tc_wrapdiv_s3
+   act    p1: correct 0.920  wrong 0.046  both 0.001  neither 0.033  (n=700)
+   act    p3: correct 0.921  wrong 0.050  both 0.001  neither 0.027  (n=700)
+   belief p1: correct 0.924  wrong 0.063  both 0.000  neither 0.013  (n=700)
+   belief p3: correct 0.949  wrong 0.024  both 0.000  neither 0.027  (n=700)
+   world0 p1: correct 0.174  wrong 0.810  both 0.001  neither 0.014  (n=700)
+   world0 p3: correct 0.706  wrong 0.279  both 0.000  neither 0.016  (n=700)
+   world1 p1: correct 0.221  wrong 0.757  both 0.000  neither 0.021  (n=700)
+   world1 p3: correct 0.693  wrong 0.294  both 0.000  neither 0.013  (n=700)
+   selection accuracy (act and both world) all       0.349 [0.307,0.393]
+   selection accuracy (act and both world) p1        0.097 [0.058,0.142]
+   selection accuracy (act and both world) p3        0.600 [0.542,0.659]
+   selection accuracy (act and both world) noJSON1p  0.394 [0.347,0.444]
+## qwen3_8b_think
+   act    p1: correct 0.069  wrong 0.899  both 0.019  neither 0.014  (n=700)
+   act    p3: correct 0.543  wrong 0.379  both 0.056  neither 0.023  (n=700)
+   belief p1: correct 0.016  wrong 0.976  both 0.001  neither 0.007  (n=700)
+   belief p3: correct 0.806  wrong 0.093  both 0.066  neither 0.036  (n=700)
+   world0 p1: correct 0.991  wrong 0.007  both 0.000  neither 0.001  (n=700)
+   world0 p3: correct 0.991  wrong 0.007  both 0.000  neither 0.001  (n=700)
+   world1 p1: correct 0.984  wrong 0.011  both 0.000  neither 0.004  (n=700)
+   world1 p3: correct 0.987  wrong 0.010  both 0.001  neither 0.001  (n=700)
+   selection accuracy (act and both world) all       0.309 [0.274,0.343]
+   selection accuracy (act and both world) p1        0.070 [0.048,0.094]
+   selection accuracy (act and both world) p3        0.548 [0.485,0.610]
+   selection accuracy (act and both world) noJSON1p  0.336 [0.297,0.373]
