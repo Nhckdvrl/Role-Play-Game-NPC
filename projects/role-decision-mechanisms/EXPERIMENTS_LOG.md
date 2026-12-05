@@ -3897,3 +3897,10 @@ vLLM 评分（PREFILL "Answer: **"），1,139 个故事，两种模板。补回�
 - diag8（`src/build_diag8.py`、`src/analyze_diag8.py`、`src/table_diag8.py`，`results/diag8_json_residual_2026-11-29.txt`）：格式 × 身份 × 位置，60 条新轨迹，10 个检查点，任务池（本机 0/2/3 + fvcrc21 2/3）。位置假说成立（训练后检查点下降 .09–.61，底座 ≤ .03），格式假说不成立（前置时 ≤ .02）。详见 FEEDBACK_REVIEW_2026-11-29d 第 3 节。
 - ICML 2027 初稿 v1：`paper/icml/main.tex`（官方 icml2027 样式，匿名提交模式，latexmk 编译通过，13 页，未压篇幅），`paper/icml/refs.bib`（arXiv 作者经 API 核对，未核实的标 TODO），图 `paper/icml/figs/make_figs.py`。
 
+## 2026-12-05 第十二轮评审后的补充分析与 ICML 正式稿
+
+- 选择正确率与真信念单元（`src/analyze_diag7_joint.py`，`results/diag7_joint_tb_2026-12-05.txt`）；按格式拆分（`src/analyze_selection_by_format.py`，`results/selection_by_format_2026-12-05.txt`）。
+- 自由作答与开启思考（`src/build_freeform.py`、`gen_freeform.py`、`score_freeform.py`、`report_freeform.py`，`results/freeform_2026-12-05.txt`）：fvcrc10 / 12 / 13 共 8 张卡的任务队列，16 个检查点。
+- C3 词汇对照（`src/analyze_c3ctrl.py`，`results/c3_control_2026-12-05.txt`）：5 个底座模型，Freeze 1 冻结的同一批测试故事。
+- 论文：`paper/icml/main.tex` 正式稿（正文 8 页，第 9 页起为声明与参考文献）；图 1、图 2 用 TikZ 绘制（`figs/tikz/`），统计图用 `figs/paperstyle.py` 统一样式；表格由 `src/table_*.py` 从结果文件生成。
+

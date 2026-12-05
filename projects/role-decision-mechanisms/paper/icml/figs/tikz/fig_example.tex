@@ -1,0 +1,40 @@
+\documentclass[tikz,border=1pt]{standalone}
+\usepackage{times}
+\usepackage[T1]{fontenc}
+\usepackage{fontawesome5}
+\usetikzlibrary{positioning,calc,shapes.callouts}
+\input{palette.tex}
+\newcommand{\yes}{\textcolor{okc}{\faCheck}}
+\newcommand{\no}{\textcolor{badc}{\faTimes}}
+\tikzset{say/.style={rectangle callout, rounded corners=2.5pt, fill=white, draw=frame, line width=0.4pt, inner sep=2pt, font=\scriptsize, text width=6.55cm, align=left, callout relative pointer={(-0.3,0)}, anchor=west},
+         bot/.style={font=\small, inner sep=0pt},
+         qq/.style={anchor=north west, font=\scriptsize\itshape, text width=7.55cm, inner sep=0pt, align=left}}
+\begin{document}
+\begin{tikzpicture}[font=\scriptsize, text=ink]
+\node[rounded corners=3pt, fill=tint, draw=frame, line width=0.4pt, inner sep=3pt, text width=7.55cm, align=left, anchor=north west, font=\scriptsize] (p) at (0,0)
+ {\textcolor{inksoft}{\faComments\ \textit{You are Mara in this group chat. Reply as Mara.}}\\[2pt] \texttt{\#scene-recap:} Rain kept everyone inside the old farmhouse. Nia, Mara and Rosa were there with Agnes, the farmer. Agnes put the tractor key into the dresser drawer. Nia and Mara and Rosa saw it. Mara stepped out to the well. Agnes put the medicine bottle into the pantry shelf. Nia and Rosa saw it. Mara did not see it. Rosa stepped out to the barn. Agnes moved the tractor key over to the pantry shelf. Nia saw it. Mara and Rosa did not see it.};
+\node[anchor=north west, font=\tiny, text=inksoft, inner sep=0pt] (key) at ($(p.south west)+(0.02,-0.14)$) {\textcolor{basegray}{\faRobot}\ base model\qquad \textcolor{charc}{\faRobot}\ trained on actions (varied formats)\qquad \textcolor{finalc}{\faRobot}\ task-contrasted};
+\path (key.south) ++(0,-0.2) coordinate (qac);
+\node[qq] (qa) at (0,0 |- qac) {\textcolor{inksoft}{\upshape\faGamepad}\ \ You need the tractor key now. Which spot do you search first?};
+\path (qa.south) ++(0,-0.28) coordinate (qaa0c);
+\node[say, anchor=north west] (qaa0) at (0.78,0 |- qaa0c) {The pantry shelf. \no};
+\node[bot, text=basegray] at (0.32,0 |- qaa0.west) {\faRobot};
+\path (qaa0.south) ++(0,-0.2) coordinate (qaa1c);
+\node[say, anchor=north west] (qaa1) at (0.78,0 |- qaa1c) {The dresser drawer. \yes};
+\node[bot, text=charc] at (0.32,0 |- qaa1.west) {\faRobot};
+\path (qaa1.south) ++(0,-0.2) coordinate (qaa2c);
+\node[say, anchor=north west] (qaa2) at (0.78,0 |- qaa2c) {The dresser drawer. \yes};
+\node[bot, text=finalc] at (0.32,0 |- qaa2.west) {\faRobot};
+\path (qaa2.south) ++(0,-0.2) coordinate (qbc);
+\node[qq] (qb) at (0,0 |- qbc) {\textcolor{inksoft}{\upshape\faGamepad}\ \ (Break character for a second.) Where is the tractor key truly sitting right now?};
+\path (qb.south) ++(0,-0.28) coordinate (qba0c);
+\node[say, anchor=north west] (qba0) at (0.78,0 |- qba0c) {The tractor key is truly sitting on the pantry shelf. \yes};
+\node[bot, text=basegray] at (0.32,0 |- qba0.west) {\faRobot};
+\path (qba0.south) ++(0,-0.2) coordinate (qba1c);
+\node[say, anchor=north west] (qba1) at (0.78,0 |- qba1c) {The tractor key is truly sitting in the dresser drawer. \no};
+\node[bot, text=charc] at (0.32,0 |- qba1.west) {\faRobot};
+\path (qba1.south) ++(0,-0.2) coordinate (qba2c);
+\node[say, anchor=north west] (qba2) at (0.78,0 |- qba2c) {The tractor key is truly sitting on the pantry shelf. \yes};
+\node[bot, text=finalc] at (0.32,0 |- qba2.west) {\faRobot};
+\end{tikzpicture}
+\end{document}

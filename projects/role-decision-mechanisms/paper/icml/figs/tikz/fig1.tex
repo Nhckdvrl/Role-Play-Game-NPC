@@ -1,0 +1,85 @@
+\documentclass[tikz,border=1pt]{standalone}
+\usepackage{times}
+\usepackage[T1]{fontenc}
+\usepackage{fontawesome5}
+\usetikzlibrary{positioning,calc,fit,backgrounds,shapes.callouts,arrows.meta}
+\input{palette.tex}
+\tikzset{
+  ttl/.style={font=\footnotesize\bfseries, text=ink, anchor=west, inner sep=0pt},
+  shot/.style={rounded corners=3pt, draw=frame, line width=0.5pt, fill=white},
+  scap/.style={font=\tiny, text=ink, align=center, inner sep=0pt, text width=1.95cm},
+  person/.style={font=\small, inner sep=0pt},
+  nm/.style={font=\fontsize{4.5}{5}\selectfont, text=inksoft, inner sep=0pt},
+  ask/.style={rectangle callout, rounded corners=2.5pt, fill=tint, draw=frame, line width=0.4pt, inner sep=2.2pt, font=\tiny\itshape, align=left, text width=3.2cm},
+  say/.style={rectangle callout, rounded corners=2.5pt, fill=white, draw=frame, line width=0.4pt, inner sep=1.5pt, font=\scriptsize, minimum width=1.38cm, minimum height=0.40cm, align=center},
+  tag/.style={rounded corners=2pt, inner sep=1.4pt, font=\tiny, text=white, minimum width=0.42cm},
+}
+\newcommand{\who}[2]{\textcolor{#1}{\faUser}}
+\newcommand{\yes}{\textcolor{okc}{\faCheck}}
+\newcommand{\no}{\textcolor{badc}{\faTimes}}
+\begin{document}
+\begin{tikzpicture}[font=\scriptsize, text=ink]
+% ======================= left: storyboard
+\node[ttl] at (0,0) {\textcolor{inksoft}{\faTheaterMasks}\ \ The story the model plays};
+\def\fw{2.02} \def\fh{2.22} \def\gap{0.12}
+\foreach \k in {0,1,2} { \draw[shot] ({\k*(\fw+\gap)},-0.32) rectangle ++(\fw,-\fh); \node[circle, fill=inksoft, text=white, font=\tiny\bfseries, inner sep=0.6pt, minimum size=8pt] at ({\k*(\fw+\gap)+0.18},-0.5) {\the\numexpr\k+1\relax}; }
+% frame 1: farmhouse, money into the basket, all watch
+\node[text=frame, font=\fontsize{28}{28}\selectfont] at (1.01,-0.98) {\faHome};
+\node[text=natc, font=\small] at (0.8,-1.1) {\faShoppingBasket};
+\node[text=natc!80!black, font=\tiny] at (1.0,-0.9) {\faCoins};
+\node[text=agnesc, font=\small] at (1.3,-1.08) {\faUser};
+\foreach \c/\x in {charc/0.42, dmitric/0.98, aaravc/1.55} { \node[person, text=\c] at (\x,-1.66) {\faUser}; \node[text=okc, font=\tiny] at (\x,-1.45) {\faEye}; }
+\node[scap] at (1.01,-2.18) {Agnes puts the money in the basket; all three see it.};
+% frame 2: Rosa in the orchard, money moved to the shelf
+\def\xo{2.14}
+\node[text=okc!70, font=\small] at (\xo+0.33,-0.98) {\faTree};
+\node[text=okc!70, font=\tiny] at (\xo+0.55,-1.12) {\faTree};
+\node[person, text=charc] at (\xo+0.40,-1.4) {\faUser}; \node[text=badc, font=\tiny] at (\xo+0.40,-1.19) {\faEyeSlash};
+\draw[frame, line width=0.4pt, dashed] (\xo+0.78,-0.72) -- (\xo+0.78,-1.82);
+\node[text=natc, font=\scriptsize] at (\xo+1.0,-1.05) {\faShoppingBasket};
+\node[text=worldc, font=\small] at (\xo+1.72,-1.05) {\faArchive};
+\draw[-{Stealth[length=2.5pt]}, natc!80!black, line width=0.5pt] (\xo+1.18,-0.98) to[bend left=30] node[above, font=\tiny, text=natc!80!black, inner sep=0.5pt] {\faCoins} (\xo+1.55,-0.98);
+\node[text=agnesc, font=\small] at (\xo+1.36,-1.38) {\faUser};
+\foreach \c/\x in {dmitric/1.05, aaravc/1.7} { \node[person, text=\c] at (\xo+\x,-1.66) {\faUser}; \node[text=okc, font=\tiny] at (\xo+\x,-1.45) {\faEye}; }
+\node[scap] at (\xo+1.01,-2.18) {Rosa is out in the orchard; Agnes moves the money to the shelf.};
+% frame 3: Rosa returns
+\def\xt{4.28}
+\node[text=frame, font=\fontsize{28}{28}\selectfont] at (\xt+1.01,-1.12) {\faHome};
+\node[person, text=charc, font=\normalsize] (rosa3) at (\xt+1.01,-1.38) {\faUser};
+\node[cloud callout, cloud puffs=11, aspect=2.4, fill=charbg, draw=charc!45, line width=0.3pt, font=\tiny, inner sep=0.2pt, align=center, callout absolute pointer={(\xt+1.08,-1.2)}] at (\xt+1.25,-0.68) {it's in\\the basket};
+\node[scap] at (\xt+1.01,-2.18) {Rosa comes back and needs the money.};
+% legend of characters and the two states
+\node[anchor=west, inner sep=0pt, font=\tiny, text=inksoft] at (0,-2.75) {\textcolor{charc}{\faUser}\,Rosa\quad \textcolor{dmitric}{\faUser}\,Dmitri\quad \textcolor{aaravc}{\faUser}\,Aarav\quad \textcolor{agnesc}{\faUser}\,Agnes\qquad \textcolor{okc}{\faEye}\,sees\quad \textcolor{badc}{\faEyeSlash}\,does not see};
+\node[rounded corners=2.5pt, fill=worldbg, draw=worldc!35, line width=0.4pt, inner sep=3pt, anchor=north west, text width=2.7cm, font=\scriptsize] at (0,-2.98) {\textcolor{worldc}{\faGlobe}\ \textbf{World} $W$:\ the shelf};
+\node[rounded corners=2.5pt, fill=charbg, draw=charc!35, line width=0.4pt, inner sep=3pt, anchor=north west, text width=3.3cm, font=\scriptsize] at (2.95,-2.98) {\textcolor{charc}{\faUserCircle}\ \textbf{Rosa's belief} $B$:\ the basket};
+% ======================= right: the dialogue
+\def\xr{6.75}
+\node[ttl] at (\xr,0) {\textcolor{inksoft}{\faComments}\ \ Each question needs one source};
+\foreach \cx/\h/\c in {5.05/{Base\\model}/basegray, 6.6/{Trained on\\actions}/charc, 8.15/{Task-\\contrasted}/finalc} {
+  \node[text=\c, font=\small] at (\xr+\cx,-0.42) {\faRobot};
+  \node[font=\tiny\bfseries, align=center, text=ink, inner sep=0pt] at (\xr+\cx,-0.8) {\h};
+}
+\foreach \r/\who/\q/\src/\col/\a/\am/\b/\bm/\c/\cm in {
+  0/{\faGamepad\ \ player to Rosa}/{You need the money. Where do you look first?}/B/charc/shelf/\no/basket/\yes/basket/\yes,
+  1/{\faGamepad\ \ player to Rosa}/{Where do you think the money is?}/B/charc/shelf/\no/basket/\yes/basket/\yes,
+  2/{\faBookOpen\ \ narrator}/{Out of the scene: where is the money now?}/W/worldc/shelf/\yes/basket/\no/shelf/\yes} {
+  \pgfmathsetmacro{\yy}{-1.42-0.66*\r}
+  \node[ask, callout relative pointer={(-0.25,0)}, anchor=west] at (\xr+0.28,\yy) {{\upshape\tiny\textcolor{inksoft}{\who}}\\[-1pt]\q};
+  \node[tag, fill=\col] at (\xr+3.98,\yy) {$\src$};
+  \node[say, callout relative pointer={(0,0.2)}] at (\xr+5.05,\yy) {\a\ \am};
+  \node[say, callout relative pointer={(0,0.2)}] at (\xr+6.6,\yy) {\b\ \bm};
+  \node[say, callout relative pointer={(0,0.2)}] at (\xr+8.15,\yy) {\c\ \cm};
+}
+\draw[frame, line width=0.5pt] (\xr,-3.2) -- (\xr+8.95,-3.2);
+\node[anchor=west, align=left, inner sep=0pt] at (\xr,-3.55) {\textbf{Selection accuracy}\\[-1pt]{\tiny\textcolor{inksoft}{action from $B$ and world from $W$, same story}}};
+\foreach \col/\lo/\hi/\lab/\cx in {basegray/0.42/0.50/{0.42--0.50}/5.05, charc/0.39/0.51/{0.39--0.51}/6.6, finalc/0.84/0.93/{0.84--0.93}/8.15} {
+  \pgfmathsetmacro{\xl}{\xr+\cx-0.72}
+  \fill[tint] (\xl,-3.53) rectangle (\xl+1.44,-3.41); \draw[frame, line width=0.3pt] (\xl,-3.53) rectangle (\xl+1.44,-3.41);
+  \fill[\col] (\xl,-3.53) rectangle (\xl+1.44*\lo,-3.41);
+  \fill[\col!45] (\xl+1.44*\lo,-3.53) rectangle (\xl+1.44*\hi,-3.41);
+  \node[font=\tiny, text=inksoft] at (\xr+\cx,-3.7) {\lab};
+}
+% thin separator between the two halves
+\draw[frame, line width=0.5pt] (6.5,0.1) -- (6.5,-3.85);
+\end{tikzpicture}
+\end{document}

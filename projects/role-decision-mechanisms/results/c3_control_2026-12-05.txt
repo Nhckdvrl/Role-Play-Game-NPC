@@ -1,0 +1,15 @@
+## qwen3_8b
+  search: share none 0.57 [0.56,0.59]  drop belief note 0.19 [0.17,0.21]  drop mention note -0.00 [-0.02,0.02]  belief - mention 0.19 [0.17,0.21]
+  tell  : share none 0.58 [0.58,0.59]  drop belief note 0.07 [0.05,0.09]  drop mention note -0.04 [-0.05,-0.04]  belief - mention 0.11 [0.09,0.13]
+## gemma3_12b
+  search: share none 0.57 [0.56,0.59]  drop belief note 0.41 [0.38,0.45]  drop mention note 0.06 [0.04,0.07]  belief - mention 0.36 [0.33,0.38]
+  tell  : share none 0.56 [0.54,0.59]  drop belief note 0.21 [0.18,0.25]  drop mention note 0.00 [-0.01,0.01]  belief - mention 0.21 [0.17,0.25]
+## llama31_8b
+  search: share none 0.53 [0.52,0.53]  drop belief note 0.07 [0.06,0.08]  drop mention note 0.04 [0.03,0.05]  belief - mention 0.03 [0.02,0.03]
+  tell  : share none 0.52 [0.52,0.52]  drop belief note 0.00 [-0.00,0.01]  drop mention note 0.01 [0.01,0.01]  belief - mention -0.00 [-0.01,0.00]
+## mistral24b
+  search: share none 0.59 [0.58,0.60]  drop belief note 0.10 [0.09,0.12]  drop mention note 0.00 [-0.00,0.01]  belief - mention 0.10 [0.08,0.11]
+  tell  : share none 0.61 [0.60,0.63]  drop belief note -0.04 [-0.06,-0.03]  drop mention note -0.00 [-0.01,-0.00]  belief - mention -0.04 [-0.05,-0.02]
+## her32b
+  search: share none 0.57 [0.57,0.58]  drop belief note 0.34 [0.32,0.36]  drop mention note 0.03 [0.02,0.04]  belief - mention 0.31 [0.29,0.33]
+  tell  : share none 0.60 [0.59,0.61]  drop belief note 0.14 [0.11,0.16]  drop mention note 0.02 [0.01,0.03]  belief - mention 0.12 [0.10,0.14]

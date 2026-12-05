@@ -42,3 +42,18 @@
 | 附录 C、D 表 | 全部数字 | `src/table_freeze1.py`、`src/table_freeze2.py` 从结果文件生成（`../icml/tables/`） |
 | 附录 E | 训练池 67,200 / 33,600 + 4,200 / 100,800 + 33,600 / 12,744 / 33,600 / 33,600；Qwen 约 45 分钟、Gemma 约 75 分钟 | `~/rp_mech/traincog/train_items*.jsonl` 计数；`run_*/train.log` 第 700 步耗时 2605 s / 4068 s |
 | 附录 F、H | 开发集分析的全部数字 | `appendix_dev_sources.md`（逐项 file:line 出处，Sonnet 子 agent 只读提取，主笔逐条核对后写入） |
+
+## ICML 正式稿（2026-12-05）
+
+正文只保留描述性数字，其余都在由脚本生成的表与图中：
+
+| 位置 | 出处 |
+|---|---|
+| 表 1（注释的作用） | `src/table_notes.py`：Freeze 1 C2、C3 与 `results/c3_control_2026-12-05.txt` |
+| 表 2（行动 vs 信念监督的选择性） | `src/table_m1.py`：Freeze 2 analyze 的 M1 行 |
+| 表 3（留出格式主结果） | `src/table_main.py`：Freeze 2 analyze、`diag7_joint_tb`、`freeform` |
+| 图 1 底部选择正确率范围 | 表 3 中各组均值的范围 |
+| 图 3–6 | `figs/fig_partA.py`、`fig_partB.py`、`fig_format.py`、`fig_transfer.py`，均直接读结果文件 |
+| 正文 40% / 62%（KNP） | Freeze 2 verdict M3 rel |
+| 正文“真信念单元三类问题都高于 0.9” | `results/diag7_joint_tb_2026-12-05.txt` TB 行（训练组 .94–.97） |
+| 附录表 | `src/table_freeze1.py`、`table_freeze2.py`、`table_selection.py`、`table_c3ctrl.py`、`table_freeform.py` |

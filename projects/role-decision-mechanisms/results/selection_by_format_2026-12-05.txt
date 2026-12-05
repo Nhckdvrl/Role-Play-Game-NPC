@@ -1,0 +1,22 @@
+## qwen3_8b
+   script-p1 0.215  script-p3 0.460  json-p1 0.364  json-p3 0.644  groupchat-p1 0.344  groupchat-p3 0.558  questlog-p1 0.185  questlog-p3 0.561
+## qwen3_8b_tc_action
+   script-p1 0.370  script-p3 0.904  json-p1 0.078  json-p3 0.378  groupchat-p1 0.384  groupchat-p3 0.922  questlog-p1 0.432  questlog-p3 0.840
+## qwen3_8b_tc_wrapdiv
+   script-p1 0.097  script-p3 0.927  json-p1 0.054  json-p3 0.344  groupchat-p1 0.104  groupchat-p3 0.958  questlog-p1 0.235  questlog-p3 0.535
+## qwen3_8b_tc_construct
+   script-p1 0.275  script-p3 0.932  json-p1 0.318  json-p3 0.779  groupchat-p1 0.342  groupchat-p3 0.938  questlog-p1 0.231  questlog-p3 0.946
+## qwen3_8b_tc_final
+   script-p1 0.963  script-p3 0.935  json-p1 0.357  json-p3 0.876  groupchat-p1 0.935  groupchat-p3 0.935  questlog-p1 0.948  questlog-p3 0.969
+## qwen3_8b_tc_final_s2
+   script-p1 0.860  script-p3 0.929  json-p1 0.397  json-p3 0.810  groupchat-p1 0.869  groupchat-p3 0.938  questlog-p1 0.863  questlog-p3 0.937
+## gemma3_12b
+   script-p1 0.351  script-p3 0.735  json-p1 0.457  json-p3 0.692  groupchat-p1 0.269  groupchat-p3 0.673  questlog-p1 0.202  questlog-p3 0.604
+## gemma3_12b_tc_action
+   script-p1 0.015  script-p3 0.958  json-p1 0.167  json-p3 0.285  groupchat-p1 0.046  groupchat-p3 0.945  questlog-p1 0.184  questlog-p3 0.845
+## gemma3_12b_tc_wrapdiv
+   script-p1 0.062  script-p3 0.938  json-p1 0.139  json-p3 0.289  groupchat-p1 0.130  groupchat-p3 0.962  questlog-p1 0.502  questlog-p3 0.842
+## gemma3_12b_tc_construct
+   script-p1 0.653  script-p3 0.933  json-p1 0.827  json-p3 0.967  groupchat-p1 0.490  groupchat-p3 0.914  questlog-p1 0.433  questlog-p3 0.926
+## gemma3_12b_tc_final
+   script-p1 0.968  script-p3 0.990  json-p1 0.603  json-p3 0.920  groupchat-p1 0.990  groupchat-p3 0.985  questlog-p1 0.981  questlog-p3 0.981

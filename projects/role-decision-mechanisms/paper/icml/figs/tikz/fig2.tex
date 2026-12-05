@@ -1,0 +1,86 @@
+\documentclass[tikz,border=1pt]{standalone}
+\usepackage{times}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{fontawesome5}
+\usetikzlibrary{positioning,calc,fit,backgrounds,arrows.meta}
+\input{palette.tex}
+\tikzset{
+  panel/.style={rounded corners=5pt, draw=rule, fill=paper, line width=0.5pt},
+  ttl/.style={font=\scriptsize\bfseries, text=ink, anchor=north west, inner sep=0pt},
+  seg/.style={draw=white, line width=0.8pt, minimum height=0.32cm, inner sep=0pt, font=\tiny, text=white, anchor=west},
+  note/.style={font=\tiny, text=inksoft, inner sep=0pt},
+  body/.style={font=\scriptsize, text=ink, inner sep=0pt, align=left, anchor=north west},
+  flow/.style={-{Stealth[length=4pt,width=4pt]}, line width=1pt, draw=inksoft!70},
+}
+\newcommand{\panelbox}[5]{\begin{scope}[on background layer]\fill[white, rounded corners=5pt] (#1,#2) rectangle (#3,#4); \draw[frame, line width=0.6pt, rounded corners=5pt] (#1,#2) rectangle (#3,#4);\end{scope}\coordinate (#5w) at (#1,{(#2+#4)/2}); \coordinate (#5e) at (#3,{(#2+#4)/2});}
+\begin{document}
+\begin{tikzpicture}[font=\scriptsize, text=ink]
+\def\top{0} \def\bot{-3.75}
+% ===================== (a) measuring use: x 0 .. 5.35
+\panelbox{0}{\bot}{5.35}{\top}{A}
+\node[ttl] at (0.18,-0.18) {(a) Does access constrain the decision?};
+\node[note, anchor=south] at (1.83,-0.62) {$x_1$ saw it};
+\node[note, anchor=south] at (3.08,-0.62) {$x_2$ saw it};
+\node[seg, fill=inksoft!55, minimum width=0.95cm] (o) at (0.25,-0.82) {opening};
+\node[seg, fill=charc, minimum width=1.25cm, right=0pt of o] (e1) {event $e$};
+\node[seg, fill=worldc!80, minimum width=1.25cm, right=0pt of e1] (e2) {event $e'$};
+\node[seg, fill=ink, minimum width=1.2cm, right=0pt of e2] (q) {question};
+\node[body] at (0.25,-1.16) {\textcolor{okc}{\faEye}\ ask $x_1$ (saw $e$)\qquad \textcolor{badc}{\faEyeSlash}\ ask $x_2$ (missed $e$)};
+\node[body, font=\tiny, text=inksoft] at (0.25,-1.46) {an \emph{access twin}: the text is identical, only access differs};
+\node[body] at (0.25,-1.78) {\textbf{Dependence:} $d=\lvert P(a\mid e^{0})-P(a\mid e^{1})\rvert$};
+\node[body, font=\tiny, text=inksoft] at (0.25,-2.08) {$e^{0}, e^{1}$: the two contents of the event (basket or shelf)};
+\node[body] at (0.25,-2.45) {\textbf{Masking:} block the question from the unseen event};
+\node[seg, fill=inksoft!55, minimum width=0.95cm] (o2) at (0.25,-3.42) {};
+\node[seg, fill=charc!35, minimum width=1.25cm, right=0pt of o2] (u2) {};
+\node[seg, fill=worldc!80, minimum width=1.25cm, right=0pt of u2] (s2) {};
+\node[seg, fill=ink, minimum width=1.2cm, right=0pt of s2] (q2) {};
+\draw[-{Stealth[length=3pt]}, inksoft, line width=0.5pt] (q2.north) to[bend right=55] (s2.north);
+\draw[-{Stealth[length=3pt]}, badc, line width=0.5pt, densely dashed] (q2.north) to[bend right=45] coordinate[pos=0.5] (mid) (u2.north);
+\node[font=\tiny, text=badc, fill=white, inner sep=0.6pt] at (mid) {\faTimes};
+% ===================== (b) training arms: x 5.75 .. 11.1
+\panelbox{5.75}{\bot}{11.1}{\top}{B}
+\node[ttl] at (5.93,-0.18) {(b) Train on one question type, or contrast three};
+\def\bx{8.05} \def\bw{2.0}
+\foreach \nm/\mix/\fmt [count=\k] in {
+   {action only}/{1/charc}/fixed,
+   {belief only}/{1/beliefc}/fixed,
+   {action, varied formats}/{1/charc}/varied,
+   {action + natural}/{0.5/charc,0.5/natc}/varied,
+   {\textbf{task-contrasted}}/{0.3/charc,0.3/natc,0.2/worldc,0.2/beliefc}/varied} {
+  \pgfmathsetmacro{\yy}{-0.68-0.36*(\k-1)}
+  \node[anchor=east, font=\scriptsize, inner sep=0pt] at (\bx-0.1,\yy) {\nm};
+  \xdef\cx{\bx}
+  \foreach \w/\c in \mix {
+    \fill[\c] (\cx,\yy-0.1) rectangle ++(\w*\bw,0.2);
+    \draw[white, line width=0.8pt] (\cx,\yy-0.1) -- ++(0,0.2);
+    \pgfmathsetmacro{\nx}{\cx+\w*\bw}\xdef\cx{\nx}
+  }
+  \node[note, anchor=west] at (\bx+\bw+0.08,\yy) {\fmt};
+}
+\foreach \c/\l [count=\k] in {charc/action, beliefc/belief, worldc/world, natc/natural gold} {
+  \pgfmathsetmacro{\lx}{6.0+(\k-1)*1.2}
+  \fill[\c] (\lx,-2.62) rectangle ++(0.2,0.13);
+  \node[note, anchor=west] at (\lx+0.25,-2.555) {\l};
+}
+\node[body, text width=4.95cm, font=\tiny, text=inksoft] at (5.93,-2.85) {Every arm uses the same budget (6,000 questions, 750 steps, LoRA). Targets come from an event engine that tracks what each character saw; varied formats are ten wrappers in first and third person.};
+% ===================== (c) testing selection: x 11.5 .. 16.85
+\panelbox{11.5}{\bot}{16.85}{\top}{C}
+\node[ttl] at (11.68,-0.18) {(c) Test the choice on unseen formats};
+\foreach \ic/\nm [count=\k] in {\faTheaterMasks/script, \faCode/JSON API, \faComments/group chat, \faScroll/quest log} {
+  \pgfmathsetmacro{\lx}{12.15+(\k-1)*1.28}
+  \node[circle, fill=white, draw=rule, minimum size=0.6cm, inner sep=0pt, font=\footnotesize, text=ink] at (\lx,-0.88) {\ic};
+  \node[note] at (\lx,-1.32) {\nm};
+}
+\node[note, anchor=west] at (11.7,-1.58) {each in first person (\emph{you are Rosa}) and in third person};
+\foreach \src/\col/\q [count=\k] in {B/charc/{action: where will Rosa look first?}, B/charc/{belief: where does Rosa think it is?}, W/worldc/{world: where is the money really?}} {
+  \pgfmathsetmacro{\ly}{-1.92-(\k-1)*0.32}
+  \node[rounded corners=1.5pt, fill=\col, text=white, font=\tiny, inner sep=1.2pt, minimum width=0.4cm] at (11.92,\ly) {$\src$};
+  \node[anchor=west, font=\scriptsize, inner sep=0pt] at (12.22,\ly) {\q};
+}
+\node[body] at (11.7,-2.92) {\textbf{Selection accuracy:} action from $B$, world from $W$};
+\node[body, font=\tiny, text=inksoft] at (11.7,-3.22) {both right on the same story; external tests on KNP and MV};
+\draw[flow] (Ae) -- (Bw);
+\draw[flow] (Be) -- (Cw);
+\end{tikzpicture}
+\end{document}
