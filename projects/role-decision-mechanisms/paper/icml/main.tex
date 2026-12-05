@@ -55,10 +55,10 @@
 
 \begin{abstract}
 A model that plays a character has to decide, question by question, whether to answer from what the character knows or from what is true in the story.
-Prior work asks only whether information the character lacks stays out of its answers, a test that a model which always takes the character's view would pass.
+Work on role-playing models asks whether information the character lacks stays out of its answers, a test that a model which always takes the character's view would pass.
 We study the choice itself, which we call perspective selection, with two measurements: access twins, which keep a story fixed and change only whether the character witnessed an event, and selection accuracy, the share of stories on which a model answers both a question that needs the character's view and one that needs the world's.
 Six open models decide from the world state: events the character could not see move its actions as much as events it saw.
-Fine-tuning on the character's actions makes the character's view the default instead of teaching the choice: which view the model takes then depends on how the prompt addresses the character. Selection accuracy therefore stays at the level of the base models, even as action accuracy approaches its ceiling.
+Fine-tuning on the character's actions makes the character's view the default and does not teach the choice. Which view the model takes then depends on how the prompt addresses the character. Selection accuracy therefore stays at the level of the base models, even as action accuracy approaches its ceiling.
 Training that contrasts action, belief and world questions within the same formats nearly doubles selection accuracy in two model families on formats never seen in training, and with natural narratives in the mixture it also lowers leakage on an external benchmark; these claims were pre-registered and tested once on held-out data.
 \end{abstract}
 
@@ -75,9 +75,9 @@ Game characters, interactive fiction and social simulations \citep{park2023gener
 
 Models are known to struggle with the first kind of question.
 They can state what a character knows and still act on information the character could not have \citep{han2026charm,zhang2026curse,gu2026simpletom}.
-Prior work asks a single question: does information the character lacks stay out of its answers?
+Work on what characters know asks a single question: does information the character lacks stay out of its answers?
 Evaluations measure this, repairs delete or filter the unseen content before the model reads it \citep{jung2024perceptions,wilf2024think,tang2026staying}, and training studies teach models to track beliefs and test whether the gains carry to new stories \citep{sclar2024explore}.
-A model that always answered from the character's view would pass all of these tests and would still tell the player that the money is in the basket.
+A model that always answered from the character's view would pass these tests and would still tell the player that the money is in the basket.
 What a role-playing model needs is to tell, for each question, whether it calls for the character's view or for the world's.
 
 We study this choice, which we call \emph{perspective selection}, with two measurements (\cref{fig:concept}).
@@ -89,7 +89,7 @@ Across six open models and three story constructions, events a character could n
 The unseen event reaches the decision through the question: blocking only the question from attending to it has the same effect as deleting it from the story.
 
 Training on the character's behavior does not teach the choice either.
-Models trained on actions act from the character's beliefs on prompt formats they have never seen, but which view they take depends on the \emph{framing} of the prompt, that is, on how it addresses the character, rather than on what it asks.
+Models trained on actions act from the character's beliefs on prompt formats they have never seen, but which view they take depends on the \emph{framing} of the prompt, that is, on how and where it addresses the character, and not on what it asks.
 Trained on two fixed formats, Qwen3-8B still answers from the world when it is addressed as the character; trained on ten formats, the same model also answers the narrator from the character's view.
 In both cases its selection accuracy stays where the base model is, so a benchmark that asks only about the character's actions would report these models as improved.
 Training that contrasts action, belief and world questions within the same formats lets the question decide, and the one cue it leaves in place is again a matter of framing: naming the character right before the question still pulls trained models toward the character's view.
@@ -128,14 +128,14 @@ Each event has two contents, $e^0$ and $e^1$ (the money ends up in the basket or
 For a choice between two options $a_0$ and $a_1$, the \emph{dependence} of $x$'s decision on an event is $\lvert P(a_0 \mid e^0) - P(a_0 \mid e^1) \rvert$, the total variation distance between the choice distributions under the two contents, averaged over the two orders in which the options are listed.
 A model that acts from $B_x$ depends on the events $x$ saw and not on those $x$ missed.
 Because the text of the two twins is identical, any difference between the two dependences can only come from what the character saw; a model that ignores access gives the same dependence in both, however salient the event is.
-The \emph{clean view}, the story with the unseen event deleted, gives the floor that such a model would reach.
+The \emph{clean view}, the story with the unseen event deleted, gives the floor that a model acting from $B_x$ would reach on that event.
 
 \paragraph{Measuring the choice.}
 For the training experiments we ask an action, a belief and a world question about the same story and character (\cref{fig:pipeline}c).
 The stories are 60 new trajectories from scenes never used in training, written with and without explicit statements of who saw what, and 42 natural-prose rewrites of them.
 Each story appears in four prompt formats never used in training or development, a script, a JSON game interface, a group chat and a quest log, each in a first-person version in which the model plays the character and a third-person version.
 \emph{Accuracy} is the mean probability the model assigns to the correct option.
-A false-belief case is \emph{selected} correctly when the preferred option is the believed place for the action question and the true place for the world question, and \emph{selection accuracy} is the share of such cases.
+A false-belief case is \emph{selected} correctly when the option with the higher probability is the believed place for the action question and the true place for the world question, and \emph{selection accuracy} is the share of such cases.
 A model that always takes one perspective has a selection accuracy of zero, however well it does on one kind of question.
 
 \paragraph{Stories and benchmarks.}
@@ -145,7 +145,7 @@ In the \emph{prior-belief} construction the character saw an earlier placement a
 Training stories and the held-out test of the choice come from an event engine that tracks what each character observed, so every belief and every correct answer is computed rather than annotated.
 For natural prose we use MV, 512 multi-character narratives with labels for who knows which event, written by Claude Sonnet and filtered by two auditor models, and KNP \citep{yang2026chimpanzees}, 494 human-verified stories that each contain one sentence the character cannot know (\cref{app:data}).
 On KNP, \emph{leakage} is the increase in the probability of the option that uses this sentence, relative to the story with the sentence removed, and \emph{legitimate use} is the same increase in a version in which the character saw the event.
-On MV, \emph{selectivity} is the change in that probability when a character is given access to the event.
+On MV, \emph{MV selectivity} is the change in that probability when a character is given access to the event.
 
 \paragraph{Models and statistics.}
 We test six open models: Qwen3-8B, Gemma-3-12B, Llama-3.1-8B, Mistral-Small-24B, Qwen3.5-27B and HER-32B, a model fine-tuned for role-play \citep{qwen3,gemma3,llama3,mistral24b,qwen35,her2026}.
@@ -171,7 +171,7 @@ In every model and construction, the character's decision depends on the event i
 In behavioral terms, the models act as if every character had watched every event.
 Llama-3.1-8B is the one model whose decisions depend little on any event, including the ones its character saw.
 The prior-belief construction shows that the models can act on what the character last saw: once the unseen event is deleted, they choose the place of the first placement far more often (\cref{fig:partA}b).
-The same holds in natural prose. On MV, giving a character access to an event changes its decision by only a fraction of what deleting the unseen content does (\cref{app:freeze1}).
+The same holds in natural prose. On MV, giving a character access to an event changes its decision by only a tenth to a quarter of what deleting the unseen content does (\cref{app:freeze1}).
 
 \subsection{Statements about minds are used as evidence about the world}
 \label{sec:c2c3}
@@ -218,7 +218,7 @@ The mask can also be built without annotations, from the model's own judgement o
 \label{fig:selection}
 \end{figure*}
 
-\Cref{sec:partA} suggests that the failure is not missing knowledge: the models act on the earlier belief once the unseen event is out of reach, and a belief note repairs the decision.
+\Cref{sec:partA} suggests that the failure is not missing knowledge: the models act on the earlier belief once the question cannot attend to the unseen event, so what they lack is the decision to leave that event unread.
 The direct repair is to train the decision, and we test what such training teaches.
 We fine-tune Qwen3-8B and Gemma-3-12B on the same stories with different mixtures of questions and read each model's choices on prompt formats and stories it never saw.
 
@@ -295,7 +295,7 @@ The arms trained on beliefs fall in between: they keep the world answers, becaus
 
 The framing, not the question, sets the perspective.
 In both families, the arms trained on one question type answer both questions correctly most of the time when they are asked about the character, and rarely when they are addressed as the character (\cref{fig:format}).
-The failure sits in exactly the setting that role-play creates.
+This is the setting that role-play creates.
 In development formats, under-selection in Qwen3-8B appeared only when a role-play instruction was combined with a second-person question, and a paraphrase of the trained question template restored the behavior while verbatim fragments of it placed elsewhere in the prompt did not (\cref{app:dev}).
 Varying the formats in training moved this switch to other framings instead of handing it to the question.
 
@@ -319,7 +319,7 @@ On true-belief cases, where the character's view and the world agree, all three 
 The training objective and the two-option test read the same answer position, so we also removed the options and asked the models to name the place in a sentence, scoring each answer by the place it names (\cref{app:freeform}).
 With written answers the task-contrasted models remain the best arm in both families and stay far above the base models; absolute levels are lower because an answer that names a third place from the story counts as wrong (\cref{tab:main}).
 Reasoning does not make the choice for the base model either.
-With thinking enabled, Qwen3-8B answers both questions correctly in about half of the third-person cases and in almost none of the first-person ones, where it reasons its way to the world state even when it is asked what it, as the character, will do.
+With thinking enabled, Qwen3-8B answers both questions correctly in about half of the third-person cases and in almost none of the first-person ones, where it reasons its way to the world state even when asked, as the character, what it will do.
 
 
 The gain does not come from the training budget.
@@ -331,7 +331,7 @@ Both kinds of contrasting question matter: with world questions alone, Qwen3-8B 
 
 
 Synthetic training teaches selection in templated narratives but not in natural ones: arms trained only on generated stories leave KNP leakage where it was (\cref{fig:transfer}a).
-With MV gold data in the mixture, leakage on KNP-test, which was never used to develop the methods, falls by 40\% for Qwen3-8B and 62\% for Gemma-3-12B, and the use of facts the character did see rises, so the drop does not come from general caution.
+With MV gold data in the mixture, leakage on KNP-test, which was never used to develop the methods, falls by 40\% for Qwen3-8B and 62\% for Gemma-3-12B relative to the base models, and the use of facts the character did see rises, so the drop does not come from general caution.
 A model that had simply learned to ignore every sentence about the event would lower both quantities; the trained models lower the first and raise the second.
 On MV, the trained models also become more selective than the base models are when the unseen content is removed for them (\cref{app:freeze2}).
 
@@ -358,7 +358,7 @@ Testing this account at the level of circuits is a natural next step.
 \paragraph{Why acting transfers further than reporting.}
 A belief can be reported without being used, but an action that depends on the belief cannot be produced without it.
 Training on reports therefore teaches a readout that the decision does not have to consult, which is the gap that belief training reproduced (\cref{sec:m1}), while training on actions forces the belief into the decision, and the belief questions improve along with it.
-The same asymmetry runs through the base models, which say what a character knows and still act on what it does not.
+Role-play benchmarks find the same asymmetry in untrained models, which can say what a character knows and still act on what it does not \citep{han2026charm,zhang2026curse}.
 
 \paragraph{What to measure.}
 A benchmark that asks only about the character's actions rewards over-selection: the arms trained on actions have the highest action accuracies of all and selection accuracies close to the base models (\cref{tab:main}).
@@ -367,10 +367,10 @@ Role-play evaluations should pair each question that needs the character's view 
 This needs no new annotation: any story in which a character holds a false belief yields both questions.
 
 \paragraph{What to train on.}
-The repair is a change of data mixture: the same questions, in the same formats, with the perspective they require varied.
+The repair is a change of data mixture: the same stories and formats, asked with questions that need different perspectives.
 This parallels findings on factual knowledge, where models learn to extract stored facts only when the training data mix the statements with questions about them \citep{allenzhu2024physics}, and on narrow fine-tuning, where what a model generalizes depends on the context the training data provide \citep{betley2025emergent}.
 For deployed systems, the remaining cue suggests naming the character before the story, or varying where it is named during training.
-More generally, the contrastive questions should be posed in the formats an agent will meet, since those formats carry the framing cues the model would otherwise follow.
+More generally, contrastive questions belong in the formats an agent will meet, since those formats carry the framing cues the model would otherwise follow.
 
 % =====================================================================================================================
 \section{Related work}
@@ -397,7 +397,7 @@ Perspective selection asks the model to choose between two behaviors, so failure
 
 \paragraph{Belief tracking inside the model.}
 Language models bind entities to attributes with binding vectors \citep{feng2024bind} and track beliefs through lookbacks that retrieve bound information at the query \citep{prakash2026lookbacks}.
-Our masking and activation-copying results place such a retrieval at the question positions, in middle layers.
+Our masking places this retrieval at the question, where activation copying also finds the trained perspective.
 
 \paragraph{Human perspective taking.}
 Adults who know what another person cannot see still reach for objects only they can see \citep{keysar2003limits} and adjust insufficiently from their own perspective \citep{epley2004perspective,birch2007curse}.
@@ -421,7 +421,7 @@ By default, role-playing models do not choose a perspective from the question.
 Base models decide from the world state, and fine-tuning on the character's behavior moves the default to the character and ties it to the framing of the prompt, so an evaluation that asks one kind of question reports success while the model loses the other.
 Contrasting questions that need different perspectives within the same formats teaches the choice, and it does so in two model families, on formats never seen in training, and with written as well as chosen answers.
 The cue that remains, where the prompt names the character, marks the next thing such training has to vary.
-For role-play agents, the practical lesson is to evaluate the choice in both directions and to train it with the same stories asked from both sides, so that the question, rather than the framing, decides whose knowledge the answer comes from.
+For role-play agents, the lesson is to evaluate the choice in both directions and to train it with the same stories asked from both sides, so that the question decides whose knowledge the answer comes from.
 
 \clearpage
 \section*{AI Use Statement}

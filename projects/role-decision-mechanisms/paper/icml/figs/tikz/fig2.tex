@@ -32,7 +32,7 @@
 \node[body, font=\tiny, text=inksoft] at (0.25,-1.46) {an \emph{access twin}: the text is identical, only access differs};
 \node[body] at (0.25,-1.78) {\textbf{Dependence:} $d=\lvert P(a\mid e^{0})-P(a\mid e^{1})\rvert$};
 \node[body, font=\tiny, text=inksoft] at (0.25,-2.08) {$e^{0}, e^{1}$: the two contents of the event (basket or shelf)};
-\node[body] at (0.25,-2.45) {\textbf{Masking:} block the question from the unseen event};
+\node[body] at (0.25,-2.45) {\textbf{Masking:} the question no longer sees $e$};
 \node[seg, fill=inksoft!55, minimum width=0.95cm] (o2) at (0.25,-3.42) {};
 \node[seg, fill=charc!35, minimum width=1.25cm, right=0pt of o2] (u2) {};
 \node[seg, fill=worldc!80, minimum width=1.25cm, right=0pt of u2] (s2) {};
@@ -80,8 +80,8 @@
   \node[rounded corners=1.5pt, fill=\col, text=white, font=\tiny, inner sep=1.2pt, minimum width=0.4cm] at (11.92,\ly) {$\src$};
   \node[anchor=west, font=\scriptsize, inner sep=0pt] at (12.22,\ly) {\q};
 }
-\node[body] at (11.7,-2.92) {\textbf{Selection accuracy:} action from $B$, world from $W$};
-\node[body, font=\tiny, text=inksoft] at (11.7,-3.22) {both right on the same story; external tests on KNP and MV};
+\node[body] at (11.7,-2.92) {\textbf{Selection accuracy:} both answers right};
+\node[body, font=\tiny, text=inksoft] at (11.7,-3.22) {action from $B$ and world from $W$ on the same story;\\ external tests on KNP and MV};
 \draw[flow] (Ae) -- (Bw);
 \draw[flow] (Be) -- (Cw);
 \end{tikzpicture}
