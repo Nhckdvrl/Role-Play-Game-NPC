@@ -1,0 +1,224 @@
+## qwen3_8b_tc_wrap3fd_s1
+   TB accuracy  act 0.962  world 0.969  belief 0.967
+   FB joint act+world all          0.716 [0.676,0.760]
+   FB joint act+world p1           0.527 [0.467,0.595]
+   FB joint act+world p3           0.905 [0.872,0.940]
+   FB joint act+world all-noJSON1p 0.779 [0.734,0.826]
+   FB joint all3      all          0.659 [0.618,0.705]
+## qwen3_8b_tc_wrap3fd_s2
+   TB accuracy  act 0.963  world 0.971  belief 0.969
+   FB joint act+world all          0.614 [0.582,0.646]
+   FB joint act+world p1           0.427 [0.383,0.476]
+   FB joint act+world p3           0.801 [0.765,0.836]
+   FB joint act+world all-noJSON1p 0.685 [0.647,0.723]
+   FB joint all3      all          0.571 [0.538,0.605]
+## qwen3_8b_tc_wrap3_s2
+   TB accuracy  act 0.956  world 0.970  belief 0.962
+   FB joint act+world all          0.950 [0.914,0.977]
+   FB joint act+world p1           0.955 [0.923,0.980]
+   FB joint act+world p3           0.945 [0.901,0.979]
+   FB joint act+world all-noJSON1p 0.956 [0.919,0.982]
+   FB joint all3      all          0.924 [0.881,0.960]
+## qwen3_8b_tc_wrap3fd_s3
+   TB accuracy  act 0.961  world 0.968  belief 0.964
+   FB joint act+world all          0.779 [0.755,0.805]
+   FB joint act+world p1           0.615 [0.576,0.655]
+   FB joint act+world p3           0.944 [0.922,0.965]
+   FB joint act+world all-noJSON1p 0.861 [0.837,0.887]
+   FB joint all3      all          0.699 [0.668,0.729]
+## qwen3_8b_tc_wrap3_s3
+   TB accuracy  act 0.962  world 0.972  belief 0.966
+   FB joint act+world all          0.967 [0.952,0.981]
+   FB joint act+world p1           0.944 [0.920,0.966]
+   FB joint act+world p3           0.990 [0.979,0.998]
+   FB joint act+world all-noJSON1p 0.983 [0.970,0.994]
+   FB joint all3      all          0.937 [0.914,0.959]
+## qwen3_8b_tc_wrapdiv_s2
+   TB accuracy  act 0.963  world 0.961  belief 0.963
+   FB joint act+world all          0.301 [0.275,0.327]
+   FB joint act+world p1           0.033 [0.016,0.054]
+   FB joint act+world p3           0.568 [0.524,0.612]
+   FB joint act+world all-noJSON1p 0.343 [0.314,0.373]
+   FB joint all3      all          0.292 [0.268,0.316]
+## qwen3_8b_tc_wrapdiv_s3
+   TB accuracy  act 0.960  world 0.961  belief 0.963
+   FB joint act+world all          0.344 [0.307,0.384]
+   FB joint act+world p1           0.059 [0.031,0.094]
+   FB joint act+world p3           0.629 [0.571,0.688]
+   FB joint act+world all-noJSON1p 0.390 [0.348,0.435]
+   FB joint all3      all          0.327 [0.293,0.363]
+## qwen3_8b_tc_gmixgold_s2
+   TB accuracy  act 0.932  world 0.937  belief 0.936
+   FB joint act+world all          0.341 [0.309,0.375]
+   FB joint act+world p1           0.096 [0.070,0.123]
+   FB joint act+world p3           0.586 [0.530,0.643]
+   FB joint act+world all-noJSON1p 0.384 [0.349,0.423]
+   FB joint all3      all          0.326 [0.290,0.362]
+## qwen3_8b_tc_gmixgold_s3
+   TB accuracy  act 0.941  world 0.943  belief 0.941
+   FB joint act+world all          0.283 [0.254,0.312]
+   FB joint act+world p1           0.050 [0.026,0.079]
+   FB joint act+world p3           0.516 [0.466,0.566]
+   FB joint act+world all-noJSON1p 0.323 [0.290,0.356]
+   FB joint all3      all          0.277 [0.249,0.304]
+## qwen3_8b_tc_final_s3
+   TB accuracy  act 0.931  world 0.965  belief 0.948
+   FB joint act+world all          0.921 [0.892,0.946]
+   FB joint act+world p1           0.888 [0.848,0.922]
+   FB joint act+world p3           0.954 [0.925,0.978]
+   FB joint act+world all-noJSON1p 0.949 [0.919,0.974]
+   FB joint all3      all          0.855 [0.805,0.894]
+## qwen3_8b_tc_wrap3sd_s1
+   TB accuracy  act 0.957  world 0.971  belief 0.963
+   FB joint act+world all          0.865 [0.830,0.898]
+   FB joint act+world p1           0.825 [0.789,0.860]
+   FB joint act+world p3           0.905 [0.861,0.947]
+   FB joint act+world all-noJSON1p 0.922 [0.885,0.956]
+   FB joint all3      all          0.831 [0.789,0.872]
+## qwen3_8b_tc_wrap3sd_s2
+   TB accuracy  act 0.962  world 0.973  belief 0.967
+   FB joint act+world all          0.962 [0.945,0.977]
+   FB joint act+world p1           0.930 [0.898,0.957]
+   FB joint act+world p3           0.994 [0.986,1.000]
+   FB joint act+world all-noJSON1p 0.979 [0.962,0.993]
+   FB joint all3      all          0.928 [0.907,0.946]
+## qwen3_8b_tc_wrap3sd_s3
+   TB accuracy  act 0.954  world 0.968  belief 0.963
+   FB joint act+world all          0.903 [0.871,0.931]
+   FB joint act+world p1           0.855 [0.816,0.891]
+   FB joint act+world p3           0.951 [0.916,0.981]
+   FB joint act+world all-noJSON1p 0.951 [0.917,0.978]
+   FB joint all3      all          0.843 [0.793,0.887]
+## gemma3_12b_tc_wrap3fd_s1
+   TB accuracy  act 0.960  world 0.970  belief 0.964
+   FB joint act+world all          0.841 [0.812,0.870]
+   FB joint act+world p1           0.724 [0.677,0.771]
+   FB joint act+world p3           0.958 [0.931,0.980]
+   FB joint act+world all-noJSON1p 0.904 [0.870,0.936]
+   FB joint all3      all          0.822 [0.791,0.854]
+## gemma3_12b_tc_wrap3_s1
+   TB accuracy  act 0.962  world 0.968  belief 0.966
+   FB joint act+world all          0.965 [0.948,0.981]
+   FB joint act+world p1           0.945 [0.920,0.969]
+   FB joint act+world p3           0.984 [0.970,0.995]
+   FB joint act+world all-noJSON1p 0.966 [0.950,0.982]
+   FB joint all3      all          0.939 [0.912,0.963]
+## gemma3_12b_tc_wrap3fd_s2
+   TB accuracy  act 0.968  world 0.969  belief 0.968
+   FB joint act+world all          0.931 [0.912,0.950]
+   FB joint act+world p1           0.886 [0.851,0.918]
+   FB joint act+world p3           0.977 [0.956,0.993]
+   FB joint act+world all-noJSON1p 0.948 [0.928,0.966]
+   FB joint all3      all          0.910 [0.883,0.935]
+## gemma3_12b_tc_wrap3_s2
+   TB accuracy  act 0.964  world 0.969  belief 0.966
+   FB joint act+world all          0.983 [0.971,0.993]
+   FB joint act+world p1           0.979 [0.965,0.992]
+   FB joint act+world p3           0.987 [0.975,0.997]
+   FB joint act+world all-noJSON1p 0.988 [0.977,0.997]
+   FB joint all3      all          0.971 [0.952,0.989]
+## gemma3_12b_tc_wrap3fd_s3
+   TB accuracy  act 0.969  world 0.969  belief 0.970
+   FB joint act+world all          0.869 [0.850,0.887]
+   FB joint act+world p1           0.787 [0.756,0.816]
+   FB joint act+world p3           0.951 [0.926,0.972]
+   FB joint act+world all-noJSON1p 0.956 [0.938,0.971]
+   FB joint all3      all          0.868 [0.849,0.886]
+## gemma3_12b_tc_wrap3_s3
+   TB accuracy  act 0.959  world 0.969  belief 0.968
+   FB joint act+world all          0.989 [0.978,0.998]
+   FB joint act+world p1           0.989 [0.978,0.997]
+   FB joint act+world p3           0.989 [0.975,0.999]
+   FB joint act+world all-noJSON1p 0.989 [0.979,0.997]
+   FB joint all3      all          0.949 [0.925,0.970]
+## gemma3_12b_tc_action_s2
+   TB accuracy  act 0.965  world 0.969  belief 0.969
+   FB joint act+world all          0.672 [0.637,0.709]
+   FB joint act+world p1           0.467 [0.413,0.524]
+   FB joint act+world p3           0.876 [0.853,0.898]
+   FB joint act+world all-noJSON1p 0.724 [0.689,0.761]
+   FB joint all3      all          0.594 [0.566,0.625]
+## gemma3_12b_tc_action_s3
+   TB accuracy  act 0.966  world 0.969  belief 0.969
+   FB joint act+world all          0.455 [0.422,0.489]
+   FB joint act+world p1           0.136 [0.102,0.177]
+   FB joint act+world p3           0.774 [0.730,0.815]
+   FB joint act+world all-noJSON1p 0.510 [0.475,0.546]
+   FB joint all3      all          0.442 [0.411,0.473]
+## gemma3_12b_tc_construct_s2
+   TB accuracy  act 0.942  world 0.968  belief 0.967
+   FB joint act+world all          0.748 [0.714,0.785]
+   FB joint act+world p1           0.545 [0.482,0.610]
+   FB joint act+world p3           0.952 [0.928,0.974]
+   FB joint act+world all-noJSON1p 0.799 [0.762,0.838]
+   FB joint all3      all          0.660 [0.634,0.689]
+## gemma3_12b_tc_construct_s3
+   TB accuracy  act 0.952  world 0.967  belief 0.967
+   FB joint act+world all          0.709 [0.676,0.742]
+   FB joint act+world p1           0.528 [0.470,0.585]
+   FB joint act+world p3           0.891 [0.871,0.910]
+   FB joint act+world all-noJSON1p 0.775 [0.740,0.809]
+   FB joint all3      all          0.665 [0.637,0.692]
+## gemma3_12b_tc_wrapdiv_s2
+   TB accuracy  act 0.966  world 0.965  belief 0.967
+   FB joint act+world all          0.376 [0.352,0.400]
+   FB joint act+world p1           0.030 [0.016,0.045]
+   FB joint act+world p3           0.722 [0.680,0.763]
+   FB joint act+world all-noJSON1p 0.422 [0.396,0.445]
+   FB joint all3      all          0.373 [0.351,0.396]
+## gemma3_12b_tc_wrapdiv_s3
+   TB accuracy  act 0.961  world 0.964  belief 0.965
+   FB joint act+world all          0.336 [0.313,0.359]
+   FB joint act+world p1           0.029 [0.014,0.049]
+   FB joint act+world p3           0.642 [0.602,0.680]
+   FB joint act+world all-noJSON1p 0.378 [0.353,0.404]
+   FB joint all3      all          0.330 [0.308,0.352]
+## gemma3_12b_tc_gmixgold_s2
+   TB accuracy  act 0.959  world 0.963  belief 0.958
+   FB joint act+world all          0.308 [0.277,0.336]
+   FB joint act+world p1           0.028 [0.015,0.044]
+   FB joint act+world p3           0.587 [0.534,0.638]
+   FB joint act+world all-noJSON1p 0.341 [0.309,0.372]
+   FB joint all3      all          0.304 [0.274,0.332]
+## gemma3_12b_tc_gmixgold_s3
+   TB accuracy  act 0.960  world 0.968  belief 0.961
+   FB joint act+world all          0.350 [0.325,0.377]
+   FB joint act+world p1           0.035 [0.018,0.057]
+   FB joint act+world p3           0.665 [0.623,0.706]
+   FB joint act+world all-noJSON1p 0.397 [0.371,0.427]
+   FB joint all3      all          0.348 [0.324,0.375]
+## gemma3_12b_tc_final_s2
+   TB accuracy  act 0.951  world 0.971  belief 0.959
+   FB joint act+world all          0.972 [0.961,0.984]
+   FB joint act+world p1           0.959 [0.942,0.975]
+   FB joint act+world p3           0.986 [0.974,0.997]
+   FB joint act+world all-noJSON1p 0.989 [0.979,0.998]
+   FB joint all3      all          0.945 [0.922,0.966]
+## gemma3_12b_tc_final_s3
+   TB accuracy  act 0.965  world 0.973  belief 0.968
+   FB joint act+world all          0.886 [0.867,0.904]
+   FB joint act+world p1           0.826 [0.799,0.853]
+   FB joint act+world p3           0.945 [0.924,0.964]
+   FB joint act+world all-noJSON1p 0.953 [0.936,0.969]
+   FB joint all3      all          0.881 [0.861,0.899]
+## gemma3_12b_tc_wrap3sd_s1
+   TB accuracy  act 0.968  world 0.968  belief 0.969
+   FB joint act+world all          0.962 [0.946,0.977]
+   FB joint act+world p1           0.936 [0.910,0.959]
+   FB joint act+world p3           0.989 [0.973,0.999]
+   FB joint act+world all-noJSON1p 0.969 [0.954,0.982]
+   FB joint all3      all          0.950 [0.928,0.968]
+## gemma3_12b_tc_wrap3sd_s2
+   TB accuracy  act 0.965  world 0.970  belief 0.967
+   FB joint act+world all          0.982 [0.972,0.990]
+   FB joint act+world p1           0.973 [0.958,0.986]
+   FB joint act+world p3           0.990 [0.976,0.999]
+   FB joint act+world all-noJSON1p 0.988 [0.979,0.995]
+   FB joint all3      all          0.979 [0.968,0.988]
+## gemma3_12b_tc_wrap3sd_s3
+   TB accuracy  act 0.955  world 0.968  belief 0.960
+   FB joint act+world all          0.991 [0.979,1.000]
+   FB joint act+world p1           0.992 [0.980,0.999]
+   FB joint act+world p3           0.991 [0.977,1.000]
+   FB joint act+world all-noJSON1p 0.992 [0.980,1.000]
+   FB joint all3      all          0.989 [0.976,0.998]

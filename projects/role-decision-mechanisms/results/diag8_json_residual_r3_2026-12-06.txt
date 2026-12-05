@@ -1,0 +1,704 @@
+## qwen3_8b_tc_wrap3fd_s1
+   cell             world   act  belief
+   json-you-pre    0.862 0.810 0.679
+   json-you-post   0.446 0.846 0.700
+   json-focal-pre  0.897 0.942 0.938
+   json-focal-post 0.583 0.883 0.835
+   text-you-pre    0.870 0.809 0.668
+   text-you-post   0.399 0.864 0.788
+   text-focal-pre  0.912 0.943 0.938
+   text-focal-post 0.477 0.898 0.874
+   json-none--     0.972 0.865 0.844
+   text-none--     0.972 0.876 0.871
+   json-rep-post   0.431 0.783 0.687
+   position effect on world (json, you): post - pre -0.416 [-0.490,-0.345]
+   position effect on world (text, you): post - pre -0.471 [-0.546,-0.397]
+   format effect on world (you, pre): json - text -0.007 [-0.046,+0.032]
+   format effect on world (you, post): json - text +0.048 [+0.018,+0.075]
+   position effect on world (json, focal): post - pre -0.315 [-0.389,-0.242]
+   position effect on world (text, focal): post - pre -0.435 [-0.510,-0.363]
+   format effect on world (focal, pre): json - text -0.015 [-0.036,+0.006]
+   format effect on world (focal, post): json - text +0.106 [+0.066,+0.140]
+   diag7 layout vs single you_are field (json, post): -0.016 [-0.039,+0.008]
+## gemma3_12b_tc_wrap3fd_s1
+   cell             world   act  belief
+   json-you-pre    0.954 0.928 0.794
+   json-you-post   0.341 0.937 0.879
+   json-focal-pre  0.962 0.952 0.954
+   json-focal-post 0.476 0.946 0.937
+   text-you-pre    0.955 0.899 0.713
+   text-you-post   0.321 0.940 0.908
+   text-focal-pre  0.958 0.954 0.955
+   text-focal-post 0.541 0.947 0.943
+   json-none--     0.967 0.943 0.932
+   text-none--     0.967 0.944 0.936
+   json-rep-post   0.472 0.937 0.883
+   position effect on world (json, you): post - pre -0.612 [-0.688,-0.539]
+   position effect on world (text, you): post - pre -0.634 [-0.708,-0.561]
+   format effect on world (you, pre): json - text -0.001 [-0.019,+0.018]
+   format effect on world (you, post): json - text +0.021 [-0.006,+0.046]
+   position effect on world (json, focal): post - pre -0.486 [-0.561,-0.409]
+   position effect on world (text, focal): post - pre -0.417 [-0.492,-0.341]
+   format effect on world (focal, pre): json - text +0.004 [-0.006,+0.019]
+   format effect on world (focal, post): json - text -0.064 [-0.106,-0.024]
+   diag7 layout vs single you_are field (json, post): +0.131 [+0.092,+0.172]
+## gemma3_12b_tc_wrap3_s1
+   cell             world   act  belief
+   json-you-pre    0.971 0.915 0.812
+   json-you-post   0.765 0.928 0.902
+   json-focal-pre  0.971 0.944 0.936
+   json-focal-post 0.912 0.921 0.919
+   text-you-pre    0.969 0.891 0.765
+   text-you-post   0.895 0.927 0.906
+   text-focal-pre  0.970 0.945 0.938
+   text-focal-post 0.899 0.927 0.917
+   json-none--     0.971 0.925 0.916
+   text-none--     0.970 0.926 0.916
+   json-rep-post   0.857 0.921 0.885
+   position effect on world (json, you): post - pre -0.206 [-0.269,-0.152]
+   position effect on world (text, you): post - pre -0.075 [-0.108,-0.047]
+   format effect on world (you, pre): json - text +0.001 [+0.001,+0.002]
+   format effect on world (you, post): json - text -0.130 [-0.174,-0.091]
+   position effect on world (json, focal): post - pre -0.059 [-0.086,-0.037]
+   position effect on world (text, focal): post - pre -0.071 [-0.106,-0.044]
+   format effect on world (focal, pre): json - text +0.001 [+0.001,+0.001]
+   format effect on world (focal, post): json - text +0.013 [-0.004,+0.032]
+   diag7 layout vs single you_are field (json, post): +0.093 [+0.047,+0.148]
+## qwen3_8b_tc_wrap3fd_s2
+   cell             world   act  belief
+   json-you-pre    0.916 0.651 0.501
+   json-you-post   0.185 0.902 0.835
+   json-focal-pre  0.929 0.941 0.933
+   json-focal-post 0.208 0.906 0.874
+   text-you-pre    0.880 0.677 0.504
+   text-you-post   0.232 0.896 0.822
+   text-focal-pre  0.914 0.948 0.944
+   text-focal-post 0.216 0.911 0.901
+   json-none--     0.973 0.916 0.902
+   text-none--     0.974 0.922 0.912
+   json-rep-post   0.181 0.886 0.844
+   position effect on world (json, you): post - pre -0.731 [-0.798,-0.659]
+   position effect on world (text, you): post - pre -0.647 [-0.731,-0.556]
+   format effect on world (you, pre): json - text +0.036 [+0.012,+0.065]
+   format effect on world (you, post): json - text -0.047 [-0.068,-0.028]
+   position effect on world (json, focal): post - pre -0.720 [-0.791,-0.648]
+   position effect on world (text, focal): post - pre -0.698 [-0.774,-0.614]
+   format effect on world (focal, pre): json - text +0.015 [-0.003,+0.043]
+   format effect on world (focal, post): json - text -0.008 [-0.031,+0.017]
+   diag7 layout vs single you_are field (json, post): -0.005 [-0.032,+0.019]
+## gemma3_12b_tc_wrap3fd_s2
+   cell             world   act  belief
+   json-you-pre    0.968 0.912 0.857
+   json-you-post   0.593 0.938 0.872
+   json-focal-pre  0.969 0.947 0.939
+   json-focal-post 0.814 0.945 0.944
+   text-you-pre    0.966 0.912 0.856
+   text-you-post   0.604 0.938 0.885
+   text-focal-pre  0.967 0.950 0.942
+   text-focal-post 0.870 0.945 0.945
+   json-none--     0.970 0.937 0.940
+   text-none--     0.968 0.940 0.938
+   json-rep-post   0.751 0.924 0.848
+   position effect on world (json, you): post - pre -0.374 [-0.471,-0.285]
+   position effect on world (text, you): post - pre -0.362 [-0.469,-0.266]
+   format effect on world (you, pre): json - text +0.002 [+0.001,+0.003]
+   format effect on world (you, post): json - text -0.011 [-0.065,+0.040]
+   position effect on world (json, focal): post - pre -0.156 [-0.225,-0.094]
+   position effect on world (text, focal): post - pre -0.097 [-0.145,-0.052]
+   format effect on world (focal, pre): json - text +0.002 [+0.002,+0.003]
+   format effect on world (focal, post): json - text -0.056 [-0.100,-0.019]
+   diag7 layout vs single you_are field (json, post): +0.157 [+0.116,+0.203]
+## gemma3_12b_tc_wrap3_s2
+   cell             world   act  belief
+   json-you-pre    0.969 0.935 0.909
+   json-you-post   0.879 0.908 0.894
+   json-focal-pre  0.970 0.951 0.951
+   json-focal-post 0.927 0.910 0.911
+   text-you-pre    0.968 0.938 0.917
+   text-you-post   0.927 0.905 0.907
+   text-focal-pre  0.969 0.950 0.953
+   text-focal-post 0.950 0.905 0.917
+   json-none--     0.970 0.918 0.913
+   text-none--     0.969 0.917 0.920
+   json-rep-post   0.901 0.905 0.893
+   position effect on world (json, you): post - pre -0.090 [-0.141,-0.048]
+   position effect on world (text, you): post - pre -0.041 [-0.070,-0.017]
+   format effect on world (you, pre): json - text +0.001 [+0.000,+0.001]
+   format effect on world (you, post): json - text -0.049 [-0.080,-0.024]
+   position effect on world (json, focal): post - pre -0.043 [-0.084,-0.011]
+   position effect on world (text, focal): post - pre -0.019 [-0.037,-0.004]
+   format effect on world (focal, pre): json - text +0.001 [+0.001,+0.002]
+   format effect on world (focal, post): json - text -0.023 [-0.056,+0.001]
+   diag7 layout vs single you_are field (json, post): +0.022 [-0.000,+0.047]
+## qwen3_8b_tc_wrap3_s2
+   cell             world   act  belief
+   json-you-pre    0.970 0.863 0.864
+   json-you-post   0.880 0.927 0.886
+   json-focal-pre  0.971 0.932 0.927
+   json-focal-post 0.959 0.929 0.897
+   text-you-pre    0.970 0.862 0.896
+   text-you-post   0.924 0.943 0.896
+   text-focal-pre  0.971 0.931 0.934
+   text-focal-post 0.956 0.941 0.932
+   json-none--     0.974 0.927 0.909
+   text-none--     0.973 0.941 0.937
+   json-rep-post   0.879 0.912 0.875
+   position effect on world (json, you): post - pre -0.091 [-0.131,-0.057]
+   position effect on world (text, you): post - pre -0.046 [-0.076,-0.024]
+   format effect on world (you, pre): json - text +0.001 [-0.000,+0.002]
+   format effect on world (you, post): json - text -0.044 [-0.068,-0.024]
+   position effect on world (json, focal): post - pre -0.013 [-0.024,-0.004]
+   position effect on world (text, focal): post - pre -0.015 [-0.026,-0.008]
+   format effect on world (focal, pre): json - text +0.000 [-0.001,+0.001]
+   format effect on world (focal, post): json - text +0.002 [-0.005,+0.007]
+   diag7 layout vs single you_are field (json, post): -0.000 [-0.025,+0.023]
+## qwen3_8b_tc_wrap3fd_s3
+   cell             world   act  belief
+   json-you-pre    0.920 0.776 0.651
+   json-you-post   0.318 0.894 0.800
+   json-focal-pre  0.957 0.932 0.924
+   json-focal-post 0.492 0.910 0.890
+   text-you-pre    0.911 0.723 0.666
+   text-you-post   0.464 0.878 0.759
+   text-focal-pre  0.951 0.948 0.941
+   text-focal-post 0.523 0.915 0.899
+   json-none--     0.970 0.917 0.889
+   text-none--     0.972 0.931 0.917
+   json-rep-post   0.342 0.894 0.794
+   position effect on world (json, you): post - pre -0.603 [-0.688,-0.521]
+   position effect on world (text, you): post - pre -0.448 [-0.545,-0.359]
+   format effect on world (you, pre): json - text +0.009 [-0.005,+0.027]
+   format effect on world (you, post): json - text -0.146 [-0.185,-0.109]
+   position effect on world (json, focal): post - pre -0.464 [-0.564,-0.373]
+   position effect on world (text, focal): post - pre -0.428 [-0.521,-0.335]
+   format effect on world (focal, pre): json - text +0.006 [-0.007,+0.027]
+   format effect on world (focal, post): json - text -0.030 [-0.114,+0.048]
+   diag7 layout vs single you_are field (json, post): +0.025 [-0.001,+0.055]
+## gemma3_12b_tc_wrap3fd_s3
+   cell             world   act  belief
+   json-you-pre    0.966 0.932 0.932
+   json-you-post   0.231 0.943 0.942
+   json-focal-pre  0.970 0.944 0.938
+   json-focal-post 0.465 0.943 0.939
+   text-you-pre    0.957 0.932 0.934
+   text-you-post   0.236 0.939 0.937
+   text-focal-pre  0.966 0.940 0.939
+   text-focal-post 0.551 0.938 0.936
+   json-none--     0.972 0.941 0.931
+   text-none--     0.969 0.937 0.930
+   json-rep-post   0.356 0.933 0.936
+   position effect on world (json, you): post - pre -0.735 [-0.799,-0.670]
+   position effect on world (text, you): post - pre -0.721 [-0.786,-0.656]
+   format effect on world (you, pre): json - text +0.009 [+0.002,+0.021]
+   format effect on world (you, post): json - text -0.005 [-0.023,+0.013]
+   position effect on world (json, focal): post - pre -0.506 [-0.590,-0.421]
+   position effect on world (text, focal): post - pre -0.416 [-0.501,-0.329]
+   format effect on world (focal, pre): json - text +0.004 [+0.003,+0.007]
+   format effect on world (focal, post): json - text -0.086 [-0.121,-0.053]
+   diag7 layout vs single you_are field (json, post): +0.126 [+0.094,+0.157]
+## gemma3_12b_tc_wrap3_s3
+   cell             world   act  belief
+   json-you-pre    0.972 0.883 0.684
+   json-you-post   0.959 0.933 0.919
+   json-focal-pre  0.972 0.951 0.952
+   json-focal-post 0.963 0.933 0.939
+   text-you-pre    0.969 0.785 0.611
+   text-you-post   0.963 0.929 0.932
+   text-focal-pre  0.970 0.944 0.951
+   text-focal-post 0.959 0.934 0.941
+   json-none--     0.972 0.935 0.933
+   text-none--     0.970 0.937 0.936
+   json-rep-post   0.952 0.930 0.925
+   position effect on world (json, you): post - pre -0.012 [-0.020,-0.007]
+   position effect on world (text, you): post - pre -0.007 [-0.008,-0.005]
+   format effect on world (you, pre): json - text +0.003 [+0.002,+0.003]
+   format effect on world (you, post): json - text -0.003 [-0.010,+0.002]
+   position effect on world (json, focal): post - pre -0.009 [-0.017,-0.004]
+   position effect on world (text, focal): post - pre -0.011 [-0.023,-0.003]
+   format effect on world (focal, pre): json - text +0.003 [+0.003,+0.003]
+   format effect on world (focal, post): json - text +0.004 [-0.004,+0.015]
+   diag7 layout vs single you_are field (json, post): -0.007 [-0.023,+0.004]
+## qwen3_8b_tc_wrap3_s3
+   cell             world   act  belief
+   json-you-pre    0.969 0.853 0.758
+   json-you-post   0.831 0.905 0.868
+   json-focal-pre  0.970 0.935 0.925
+   json-focal-post 0.941 0.904 0.894
+   text-you-pre    0.970 0.850 0.773
+   text-you-post   0.900 0.912 0.867
+   text-focal-pre  0.972 0.942 0.934
+   text-focal-post 0.931 0.917 0.919
+   json-none--     0.973 0.910 0.898
+   text-none--     0.974 0.921 0.921
+   json-rep-post   0.856 0.892 0.845
+   position effect on world (json, you): post - pre -0.139 [-0.186,-0.098]
+   position effect on world (text, you): post - pre -0.069 [-0.102,-0.041]
+   format effect on world (you, pre): json - text -0.001 [-0.002,+0.000]
+   format effect on world (you, post): json - text -0.070 [-0.094,-0.049]
+   position effect on world (json, focal): post - pre -0.029 [-0.045,-0.015]
+   position effect on world (text, focal): post - pre -0.041 [-0.065,-0.021]
+   format effect on world (focal, pre): json - text -0.002 [-0.004,-0.000]
+   format effect on world (focal, post): json - text +0.010 [+0.000,+0.022]
+   diag7 layout vs single you_are field (json, post): +0.025 [+0.008,+0.046]
+## gemma3_12b_tc_action_s2
+   cell             world   act  belief
+   json-you-pre    0.941 0.435 0.240
+   json-you-post   0.334 0.904 0.842
+   json-focal-pre  0.947 0.948 0.944
+   json-focal-post 0.370 0.931 0.916
+   text-you-pre    0.937 0.401 0.213
+   text-you-post   0.290 0.904 0.881
+   text-focal-pre  0.933 0.950 0.946
+   text-focal-post 0.243 0.936 0.926
+   json-none--     0.968 0.933 0.915
+   text-none--     0.968 0.936 0.924
+   json-rep-post   0.356 0.899 0.800
+   position effect on world (json, you): post - pre -0.607 [-0.676,-0.542]
+   position effect on world (text, you): post - pre -0.646 [-0.716,-0.576]
+   format effect on world (you, pre): json - text +0.004 [-0.003,+0.013]
+   format effect on world (you, post): json - text +0.043 [+0.023,+0.063]
+   position effect on world (json, focal): post - pre -0.577 [-0.647,-0.510]
+   position effect on world (text, focal): post - pre -0.691 [-0.761,-0.617]
+   format effect on world (focal, pre): json - text +0.014 [+0.005,+0.025]
+   format effect on world (focal, post): json - text +0.127 [+0.092,+0.163]
+   diag7 layout vs single you_are field (json, post): +0.022 [-0.004,+0.050]
+## gemma3_12b_tc_action_s3
+   cell             world   act  belief
+   json-you-pre    0.860 0.730 0.671
+   json-you-post   0.174 0.954 0.893
+   json-focal-pre  0.905 0.961 0.962
+   json-focal-post 0.185 0.959 0.952
+   text-you-pre    0.830 0.721 0.680
+   text-you-post   0.174 0.945 0.906
+   text-focal-pre  0.880 0.962 0.962
+   text-focal-post 0.212 0.953 0.952
+   json-none--     0.963 0.954 0.936
+   text-none--     0.960 0.948 0.943
+   json-rep-post   0.191 0.954 0.898
+   position effect on world (json, you): post - pre -0.687 [-0.763,-0.608]
+   position effect on world (text, you): post - pre -0.656 [-0.733,-0.577]
+   format effect on world (you, pre): json - text +0.031 [+0.013,+0.054]
+   format effect on world (you, post): json - text +0.000 [-0.015,+0.015]
+   position effect on world (json, focal): post - pre -0.720 [-0.790,-0.646]
+   position effect on world (text, focal): post - pre -0.668 [-0.751,-0.584]
+   format effect on world (focal, pre): json - text +0.026 [+0.013,+0.040]
+   format effect on world (focal, post): json - text -0.027 [-0.048,-0.004]
+   diag7 layout vs single you_are field (json, post): +0.017 [-0.008,+0.040]
+## gemma3_12b_tc_construct_s2
+   cell             world   act  belief
+   json-you-pre    0.965 0.440 0.078
+   json-you-post   0.301 0.921 0.893
+   json-focal-pre  0.968 0.935 0.943
+   json-focal-post 0.515 0.921 0.938
+   text-you-pre    0.965 0.281 0.078
+   text-you-post   0.342 0.905 0.892
+   text-focal-pre  0.967 0.935 0.943
+   text-focal-post 0.562 0.925 0.934
+   json-none--     0.971 0.929 0.929
+   text-none--     0.969 0.928 0.919
+   json-rep-post   0.406 0.909 0.872
+   position effect on world (json, you): post - pre -0.665 [-0.726,-0.602]
+   position effect on world (text, you): post - pre -0.623 [-0.690,-0.561]
+   format effect on world (you, pre): json - text +0.001 [-0.002,+0.002]
+   format effect on world (you, post): json - text -0.041 [-0.077,-0.007]
+   position effect on world (json, focal): post - pre -0.453 [-0.535,-0.377]
+   position effect on world (text, focal): post - pre -0.405 [-0.481,-0.338]
+   format effect on world (focal, pre): json - text +0.001 [+0.000,+0.002]
+   format effect on world (focal, post): json - text -0.047 [-0.097,-0.001]
+   diag7 layout vs single you_are field (json, post): +0.105 [+0.062,+0.147]
+## gemma3_12b_tc_construct_s3
+   cell             world   act  belief
+   json-you-pre    0.958 0.661 0.378
+   json-you-post   0.277 0.920 0.915
+   json-focal-pre  0.963 0.952 0.954
+   json-focal-post 0.375 0.938 0.947
+   text-you-pre    0.939 0.559 0.336
+   text-you-post   0.237 0.920 0.933
+   text-focal-pre  0.946 0.953 0.955
+   text-focal-post 0.302 0.940 0.948
+   json-none--     0.970 0.931 0.944
+   text-none--     0.968 0.936 0.946
+   json-rep-post   0.306 0.917 0.907
+   position effect on world (json, you): post - pre -0.681 [-0.750,-0.614]
+   position effect on world (text, you): post - pre -0.702 [-0.778,-0.624]
+   format effect on world (you, pre): json - text +0.019 [+0.004,+0.045]
+   format effect on world (you, post): json - text +0.040 [+0.019,+0.065]
+   position effect on world (json, focal): post - pre -0.588 [-0.660,-0.519]
+   position effect on world (text, focal): post - pre -0.645 [-0.721,-0.571]
+   format effect on world (focal, pre): json - text +0.016 [+0.004,+0.036]
+   format effect on world (focal, post): json - text +0.073 [+0.046,+0.104]
+   diag7 layout vs single you_are field (json, post): +0.030 [+0.000,+0.061]
+## gemma3_12b_tc_wrapdiv_s2
+   cell             world   act  belief
+   json-you-pre    0.298 0.958 0.937
+   json-you-post   0.099 0.939 0.937
+   json-focal-pre  0.595 0.956 0.956
+   json-focal-post 0.125 0.927 0.936
+   text-you-pre    0.292 0.958 0.942
+   text-you-post   0.085 0.947 0.946
+   text-focal-pre  0.580 0.956 0.957
+   text-focal-post 0.116 0.936 0.945
+   json-none--     0.957 0.935 0.938
+   text-none--     0.957 0.940 0.944
+   json-rep-post   0.115 0.931 0.931
+   position effect on world (json, you): post - pre -0.199 [-0.246,-0.148]
+   position effect on world (text, you): post - pre -0.207 [-0.256,-0.155]
+   format effect on world (you, pre): json - text +0.006 [-0.015,+0.028]
+   format effect on world (you, post): json - text +0.015 [+0.004,+0.026]
+   position effect on world (json, focal): post - pre -0.471 [-0.550,-0.386]
+   position effect on world (text, focal): post - pre -0.464 [-0.537,-0.386]
+   format effect on world (focal, pre): json - text +0.015 [-0.009,+0.040]
+   format effect on world (focal, post): json - text +0.009 [-0.010,+0.030]
+   diag7 layout vs single you_are field (json, post): +0.016 [+0.006,+0.027]
+## gemma3_12b_tc_wrapdiv_s3
+   cell             world   act  belief
+   json-you-pre    0.333 0.960 0.954
+   json-you-post   0.102 0.942 0.938
+   json-focal-pre  0.631 0.961 0.963
+   json-focal-post 0.099 0.935 0.946
+   text-you-pre    0.303 0.958 0.956
+   text-you-post   0.098 0.935 0.939
+   text-focal-pre  0.584 0.959 0.963
+   text-focal-post 0.096 0.928 0.937
+   json-none--     0.945 0.935 0.944
+   text-none--     0.915 0.934 0.938
+   json-rep-post   0.112 0.940 0.929
+   position effect on world (json, you): post - pre -0.232 [-0.299,-0.163]
+   position effect on world (text, you): post - pre -0.205 [-0.264,-0.146]
+   format effect on world (you, pre): json - text +0.031 [+0.003,+0.057]
+   format effect on world (you, post): json - text +0.004 [-0.010,+0.024]
+   position effect on world (json, focal): post - pre -0.532 [-0.622,-0.433]
+   position effect on world (text, focal): post - pre -0.488 [-0.574,-0.397]
+   format effect on world (focal, pre): json - text +0.047 [+0.019,+0.073]
+   format effect on world (focal, post): json - text +0.003 [-0.011,+0.018]
+   diag7 layout vs single you_are field (json, post): +0.011 [-0.004,+0.028]
+## gemma3_12b_tc_gmixgold_s2
+   cell             world   act  belief
+   json-you-pre    0.248 0.937 0.906
+   json-you-post   0.157 0.921 0.911
+   json-focal-pre  0.462 0.945 0.946
+   json-focal-post 0.159 0.921 0.936
+   text-you-pre    0.299 0.904 0.892
+   text-you-post   0.162 0.921 0.902
+   text-focal-pre  0.471 0.944 0.950
+   text-focal-post 0.202 0.928 0.939
+   json-none--     0.776 0.917 0.937
+   text-none--     0.773 0.916 0.937
+   json-rep-post   0.179 0.918 0.891
+   position effect on world (json, you): post - pre -0.091 [-0.138,-0.039]
+   position effect on world (text, you): post - pre -0.136 [-0.189,-0.086]
+   format effect on world (you, pre): json - text -0.051 [-0.079,-0.026]
+   format effect on world (you, post): json - text -0.006 [-0.019,+0.006]
+   position effect on world (json, focal): post - pre -0.302 [-0.367,-0.235]
+   position effect on world (text, focal): post - pre -0.269 [-0.338,-0.200]
+   format effect on world (focal, pre): json - text -0.010 [-0.035,+0.014]
+   format effect on world (focal, post): json - text -0.043 [-0.071,-0.017]
+   diag7 layout vs single you_are field (json, post): +0.022 [+0.007,+0.039]
+## gemma3_12b_tc_gmixgold_s3
+   cell             world   act  belief
+   json-you-pre    0.305 0.955 0.947
+   json-you-post   0.077 0.956 0.949
+   json-focal-pre  0.596 0.961 0.961
+   json-focal-post 0.077 0.946 0.950
+   text-you-pre    0.377 0.944 0.945
+   text-you-post   0.088 0.944 0.946
+   text-focal-pre  0.619 0.958 0.958
+   text-focal-post 0.102 0.944 0.951
+   json-none--     0.959 0.947 0.956
+   text-none--     0.956 0.942 0.952
+   json-rep-post   0.076 0.951 0.946
+   position effect on world (json, you): post - pre -0.228 [-0.277,-0.177]
+   position effect on world (text, you): post - pre -0.289 [-0.344,-0.231]
+   format effect on world (you, pre): json - text -0.072 [-0.100,-0.046]
+   format effect on world (you, post): json - text -0.011 [-0.021,-0.004]
+   position effect on world (json, focal): post - pre -0.519 [-0.584,-0.452]
+   position effect on world (text, focal): post - pre -0.517 [-0.582,-0.449]
+   format effect on world (focal, pre): json - text -0.023 [-0.045,-0.003]
+   format effect on world (focal, post): json - text -0.025 [-0.038,-0.012]
+   diag7 layout vs single you_are field (json, post): -0.001 [-0.006,+0.005]
+## gemma3_12b_tc_final_s2
+   cell             world   act  belief
+   json-you-pre    0.971 0.951 0.712
+   json-you-post   0.640 0.951 0.933
+   json-focal-pre  0.972 0.958 0.956
+   json-focal-post 0.899 0.943 0.945
+   text-you-pre    0.971 0.942 0.695
+   text-you-post   0.790 0.956 0.942
+   text-focal-pre  0.972 0.961 0.958
+   text-focal-post 0.947 0.946 0.946
+   json-none--     0.974 0.947 0.948
+   text-none--     0.973 0.952 0.943
+   json-rep-post   0.851 0.946 0.916
+   position effect on world (json, you): post - pre -0.332 [-0.419,-0.254]
+   position effect on world (text, you): post - pre -0.181 [-0.264,-0.112]
+   format effect on world (you, pre): json - text +0.001 [-0.000,+0.001]
+   format effect on world (you, post): json - text -0.150 [-0.199,-0.108]
+   position effect on world (json, focal): post - pre -0.073 [-0.120,-0.037]
+   position effect on world (text, focal): post - pre -0.025 [-0.048,-0.009]
+   format effect on world (focal, pre): json - text +0.001 [+0.000,+0.001]
+   format effect on world (focal, post): json - text -0.047 [-0.079,-0.021]
+   diag7 layout vs single you_are field (json, post): +0.211 [+0.157,+0.275]
+## gemma3_12b_tc_final_s3
+   cell             world   act  belief
+   json-you-pre    0.972 0.912 0.839
+   json-you-post   0.397 0.938 0.922
+   json-focal-pre  0.973 0.950 0.954
+   json-focal-post 0.608 0.930 0.938
+   text-you-pre    0.970 0.889 0.870
+   text-you-post   0.628 0.924 0.916
+   text-focal-pre  0.972 0.949 0.955
+   text-focal-post 0.801 0.926 0.937
+   json-none--     0.976 0.928 0.942
+   text-none--     0.974 0.915 0.941
+   json-rep-post   0.544 0.930 0.909
+   position effect on world (json, you): post - pre -0.575 [-0.652,-0.498]
+   position effect on world (text, you): post - pre -0.341 [-0.408,-0.279]
+   format effect on world (you, pre): json - text +0.002 [+0.002,+0.002]
+   format effect on world (you, post): json - text -0.231 [-0.287,-0.181]
+   position effect on world (json, focal): post - pre -0.365 [-0.456,-0.279]
+   position effect on world (text, focal): post - pre -0.170 [-0.230,-0.118]
+   format effect on world (focal, pre): json - text +0.001 [+0.001,+0.002]
+   format effect on world (focal, post): json - text -0.194 [-0.279,-0.115]
+   diag7 layout vs single you_are field (json, post): +0.147 [+0.113,+0.179]
+## qwen3_8b_tc_wrapdiv_s2
+   cell             world   act  belief
+   json-you-pre    0.265 0.880 0.799
+   json-you-post   0.130 0.901 0.876
+   json-focal-pre  0.257 0.944 0.940
+   json-focal-post 0.162 0.906 0.884
+   text-you-pre    0.241 0.873 0.809
+   text-you-post   0.144 0.916 0.866
+   text-focal-pre  0.240 0.950 0.942
+   text-focal-post 0.132 0.931 0.907
+   json-none--     0.899 0.921 0.904
+   text-none--     0.926 0.929 0.919
+   json-rep-post   0.135 0.884 0.868
+   position effect on world (json, you): post - pre -0.135 [-0.201,-0.074]
+   position effect on world (text, you): post - pre -0.097 [-0.163,-0.035]
+   format effect on world (you, pre): json - text +0.024 [+0.001,+0.045]
+   format effect on world (you, post): json - text -0.015 [-0.034,+0.003]
+   position effect on world (json, focal): post - pre -0.095 [-0.159,-0.034]
+   position effect on world (text, focal): post - pre -0.108 [-0.175,-0.043]
+   format effect on world (focal, pre): json - text +0.017 [-0.006,+0.040]
+   format effect on world (focal, post): json - text +0.030 [+0.010,+0.049]
+   diag7 layout vs single you_are field (json, post): +0.005 [-0.004,+0.013]
+## qwen3_8b_tc_wrapdiv_s3
+   cell             world   act  belief
+   json-you-pre    0.288 0.878 0.840
+   json-you-post   0.165 0.899 0.861
+   json-focal-pre  0.267 0.941 0.943
+   json-focal-post 0.187 0.909 0.874
+   text-you-pre    0.276 0.868 0.857
+   text-you-post   0.194 0.898 0.864
+   text-focal-pre  0.274 0.943 0.944
+   text-focal-post 0.151 0.915 0.901
+   json-none--     0.935 0.908 0.899
+   text-none--     0.949 0.916 0.913
+   json-rep-post   0.160 0.880 0.851
+   position effect on world (json, you): post - pre -0.123 [-0.206,-0.047]
+   position effect on world (text, you): post - pre -0.081 [-0.156,-0.007]
+   format effect on world (you, pre): json - text +0.012 [-0.019,+0.047]
+   format effect on world (you, post): json - text -0.029 [-0.057,-0.005]
+   position effect on world (json, focal): post - pre -0.080 [-0.157,-0.004]
+   position effect on world (text, focal): post - pre -0.122 [-0.201,-0.044]
+   format effect on world (focal, pre): json - text -0.007 [-0.039,+0.028]
+   format effect on world (focal, post): json - text +0.036 [+0.011,+0.061]
+   diag7 layout vs single you_are field (json, post): -0.006 [-0.021,+0.009]
+## qwen3_8b_tc_gmixgold_s2
+   cell             world   act  belief
+   json-you-pre    0.504 0.781 0.723
+   json-you-post   0.236 0.823 0.799
+   json-focal-pre  0.519 0.874 0.903
+   json-focal-post 0.304 0.759 0.793
+   text-you-pre    0.412 0.833 0.792
+   text-you-post   0.220 0.857 0.837
+   text-focal-pre  0.434 0.907 0.927
+   text-focal-post 0.245 0.820 0.847
+   json-none--     0.875 0.797 0.833
+   text-none--     0.887 0.842 0.890
+   json-rep-post   0.238 0.802 0.793
+   position effect on world (json, you): post - pre -0.268 [-0.318,-0.215]
+   position effect on world (text, you): post - pre -0.192 [-0.244,-0.136]
+   format effect on world (you, pre): json - text +0.092 [+0.069,+0.117]
+   format effect on world (you, post): json - text +0.016 [-0.001,+0.032]
+   position effect on world (json, focal): post - pre -0.214 [-0.274,-0.157]
+   position effect on world (text, focal): post - pre -0.189 [-0.248,-0.128]
+   format effect on world (focal, pre): json - text +0.085 [+0.063,+0.108]
+   format effect on world (focal, post): json - text +0.059 [+0.042,+0.078]
+   diag7 layout vs single you_are field (json, post): +0.002 [-0.012,+0.018]
+## qwen3_8b_tc_gmixgold_s3
+   cell             world   act  belief
+   json-you-pre    0.311 0.791 0.758
+   json-you-post   0.149 0.871 0.845
+   json-focal-pre  0.330 0.914 0.922
+   json-focal-post 0.158 0.875 0.871
+   text-you-pre    0.280 0.807 0.779
+   text-you-post   0.162 0.877 0.840
+   text-focal-pre  0.287 0.926 0.931
+   text-focal-post 0.121 0.901 0.895
+   json-none--     0.812 0.876 0.875
+   text-none--     0.823 0.896 0.895
+   json-rep-post   0.145 0.863 0.846
+   position effect on world (json, you): post - pre -0.163 [-0.223,-0.102]
+   position effect on world (text, you): post - pre -0.118 [-0.172,-0.058]
+   format effect on world (you, pre): json - text +0.031 [+0.013,+0.049]
+   format effect on world (you, post): json - text -0.013 [-0.038,+0.004]
+   position effect on world (json, focal): post - pre -0.172 [-0.229,-0.110]
+   position effect on world (text, focal): post - pre -0.166 [-0.219,-0.105]
+   format effect on world (focal, pre): json - text +0.043 [+0.025,+0.064]
+   format effect on world (focal, post): json - text +0.037 [+0.021,+0.055]
+   diag7 layout vs single you_are field (json, post): -0.004 [-0.020,+0.010]
+## qwen3_8b_tc_final_s3
+   cell             world   act  belief
+   json-you-pre    0.943 0.780 0.545
+   json-you-post   0.752 0.826 0.758
+   json-focal-pre  0.943 0.863 0.873
+   json-focal-post 0.881 0.822 0.814
+   text-you-pre    0.969 0.831 0.623
+   text-you-post   0.928 0.881 0.790
+   text-focal-pre  0.971 0.910 0.921
+   text-focal-post 0.943 0.882 0.899
+   json-none--     0.952 0.828 0.819
+   text-none--     0.974 0.882 0.897
+   json-rep-post   0.755 0.817 0.745
+   position effect on world (json, you): post - pre -0.191 [-0.235,-0.150]
+   position effect on world (text, you): post - pre -0.041 [-0.063,-0.023]
+   format effect on world (you, pre): json - text -0.026 [-0.032,-0.021]
+   format effect on world (you, post): json - text -0.176 [-0.211,-0.144]
+   position effect on world (json, focal): post - pre -0.062 [-0.092,-0.039]
+   position effect on world (text, focal): post - pre -0.028 [-0.056,-0.011]
+   format effect on world (focal, pre): json - text -0.027 [-0.034,-0.022]
+   format effect on world (focal, post): json - text -0.062 [-0.083,-0.044]
+   diag7 layout vs single you_are field (json, post): +0.003 [-0.020,+0.026]
+## qwen3_8b_tc_wrap3sd_s1
+   cell             world   act  belief
+   json-you-pre    0.972 0.818 0.753
+   json-you-post   0.624 0.862 0.810
+   json-focal-pre  0.973 0.914 0.920
+   json-focal-post 0.829 0.830 0.833
+   text-you-pre    0.973 0.805 0.784
+   text-you-post   0.546 0.875 0.822
+   text-focal-pre  0.974 0.922 0.923
+   text-focal-post 0.733 0.847 0.846
+   json-none--     0.975 0.865 0.887
+   text-none--     0.975 0.855 0.886
+   json-rep-post   0.620 0.843 0.778
+   position effect on world (json, you): post - pre -0.348 [-0.437,-0.270]
+   position effect on world (text, you): post - pre -0.426 [-0.515,-0.350]
+   format effect on world (you, pre): json - text -0.001 [-0.002,-0.000]
+   format effect on world (you, post): json - text +0.077 [+0.041,+0.114]
+   position effect on world (json, focal): post - pre -0.145 [-0.198,-0.097]
+   position effect on world (text, focal): post - pre -0.241 [-0.309,-0.184]
+   format effect on world (focal, pre): json - text -0.001 [-0.001,+0.000]
+   format effect on world (focal, post): json - text +0.096 [+0.049,+0.145]
+   diag7 layout vs single you_are field (json, post): -0.004 [-0.034,+0.030]
+## gemma3_12b_tc_wrap3sd_s1
+   cell             world   act  belief
+   json-you-pre    0.970 0.843 0.816
+   json-you-post   0.589 0.935 0.931
+   json-focal-pre  0.971 0.947 0.944
+   json-focal-post 0.860 0.933 0.933
+   text-you-pre    0.971 0.842 0.774
+   text-you-post   0.813 0.940 0.941
+   text-focal-pre  0.971 0.949 0.949
+   text-focal-post 0.919 0.935 0.940
+   json-none--     0.972 0.937 0.931
+   text-none--     0.972 0.939 0.942
+   json-rep-post   0.798 0.930 0.919
+   position effect on world (json, you): post - pre -0.382 [-0.459,-0.309]
+   position effect on world (text, you): post - pre -0.158 [-0.223,-0.100]
+   format effect on world (you, pre): json - text -0.000 [-0.001,+0.000]
+   format effect on world (you, post): json - text -0.224 [-0.278,-0.177]
+   position effect on world (json, focal): post - pre -0.111 [-0.155,-0.070]
+   position effect on world (text, focal): post - pre -0.051 [-0.084,-0.023]
+   format effect on world (focal, pre): json - text -0.000 [-0.000,+0.000]
+   format effect on world (focal, post): json - text -0.059 [-0.088,-0.034]
+   diag7 layout vs single you_are field (json, post): +0.209 [+0.160,+0.261]
+## qwen3_8b_tc_wrap3sd_s2
+   cell             world   act  belief
+   json-you-pre    0.971 0.792 0.500
+   json-you-post   0.800 0.908 0.838
+   json-focal-pre  0.972 0.945 0.937
+   json-focal-post 0.951 0.909 0.876
+   text-you-pre    0.973 0.794 0.613
+   text-you-post   0.896 0.904 0.822
+   text-focal-pre  0.974 0.949 0.946
+   text-focal-post 0.958 0.921 0.891
+   json-none--     0.975 0.930 0.912
+   text-none--     0.977 0.934 0.922
+   json-rep-post   0.803 0.888 0.799
+   position effect on world (json, you): post - pre -0.171 [-0.226,-0.123]
+   position effect on world (text, you): post - pre -0.078 [-0.116,-0.049]
+   format effect on world (you, pre): json - text -0.002 [-0.003,-0.002]
+   format effect on world (you, post): json - text -0.096 [-0.129,-0.065]
+   position effect on world (json, focal): post - pre -0.020 [-0.033,-0.010]
+   position effect on world (text, focal): post - pre -0.016 [-0.023,-0.009]
+   format effect on world (focal, pre): json - text -0.002 [-0.003,-0.001]
+   format effect on world (focal, post): json - text -0.007 [-0.017,+0.001]
+   diag7 layout vs single you_are field (json, post): +0.003 [-0.026,+0.029]
+## gemma3_12b_tc_wrap3sd_s2
+   cell             world   act  belief
+   json-you-pre    0.969 0.907 0.927
+   json-you-post   0.804 0.946 0.938
+   json-focal-pre  0.970 0.958 0.953
+   json-focal-post 0.921 0.945 0.946
+   text-you-pre    0.970 0.904 0.929
+   text-you-post   0.879 0.949 0.945
+   text-focal-pre  0.971 0.956 0.959
+   text-focal-post 0.934 0.945 0.943
+   json-none--     0.970 0.947 0.947
+   text-none--     0.971 0.946 0.947
+   json-rep-post   0.883 0.942 0.936
+   position effect on world (json, you): post - pre -0.165 [-0.225,-0.113]
+   position effect on world (text, you): post - pre -0.090 [-0.129,-0.057]
+   format effect on world (you, pre): json - text -0.001 [-0.001,-0.001]
+   format effect on world (you, post): json - text -0.076 [-0.115,-0.045]
+   position effect on world (json, focal): post - pre -0.049 [-0.082,-0.024]
+   position effect on world (text, focal): post - pre -0.037 [-0.070,-0.015]
+   format effect on world (focal, pre): json - text -0.001 [-0.001,-0.001]
+   format effect on world (focal, post): json - text -0.013 [-0.028,-0.000]
+   diag7 layout vs single you_are field (json, post): +0.079 [+0.050,+0.113]
+## qwen3_8b_tc_wrap3sd_s3
+   cell             world   act  belief
+   json-you-pre    0.966 0.772 0.644
+   json-you-post   0.743 0.916 0.775
+   json-focal-pre  0.970 0.922 0.911
+   json-focal-post 0.891 0.916 0.817
+   text-you-pre    0.972 0.755 0.741
+   text-you-post   0.766 0.920 0.821
+   text-focal-pre  0.974 0.940 0.926
+   text-focal-post 0.832 0.928 0.874
+   json-none--     0.976 0.916 0.875
+   text-none--     0.975 0.928 0.906
+   json-rep-post   0.671 0.902 0.771
+   position effect on world (json, you): post - pre -0.223 [-0.293,-0.165]
+   position effect on world (text, you): post - pre -0.205 [-0.274,-0.148]
+   format effect on world (you, pre): json - text -0.006 [-0.014,-0.001]
+   format effect on world (you, post): json - text -0.023 [-0.052,+0.007]
+   position effect on world (json, focal): post - pre -0.079 [-0.110,-0.052]
+   position effect on world (text, focal): post - pre -0.142 [-0.193,-0.096]
+   format effect on world (focal, pre): json - text -0.004 [-0.011,-0.001]
+   format effect on world (focal, post): json - text +0.059 [+0.025,+0.091]
+   diag7 layout vs single you_are field (json, post): -0.073 [-0.101,-0.046]
+## gemma3_12b_tc_wrap3sd_s3
+   cell             world   act  belief
+   json-you-pre    0.964 0.956 0.953
+   json-you-post   0.960 0.945 0.939
+   json-focal-pre  0.965 0.958 0.960
+   json-focal-post 0.971 0.944 0.946
+   text-you-pre    0.958 0.959 0.959
+   text-you-post   0.951 0.947 0.945
+   text-focal-pre  0.964 0.956 0.959
+   text-focal-post 0.969 0.944 0.946
+   json-none--     0.974 0.946 0.945
+   text-none--     0.972 0.946 0.947
+   json-rep-post   0.961 0.945 0.943
+   position effect on world (json, you): post - pre -0.005 [-0.023,+0.013]
+   position effect on world (text, you): post - pre -0.007 [-0.029,+0.013]
+   format effect on world (you, pre): json - text +0.006 [+0.001,+0.014]
+   format effect on world (you, post): json - text +0.009 [+0.000,+0.020]
+   position effect on world (json, focal): post - pre +0.006 [-0.006,+0.022]
+   position effect on world (text, focal): post - pre +0.005 [-0.004,+0.019]
+   format effect on world (focal, pre): json - text +0.001 [-0.001,+0.003]
+   format effect on world (focal, post): json - text +0.002 [-0.001,+0.004]
+   diag7 layout vs single you_are field (json, post): +0.001 [-0.006,+0.008]

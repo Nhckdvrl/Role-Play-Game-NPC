@@ -2,6 +2,8 @@
 (b) one framing cue remains: naming the character after the story pulls trained models to the character's view (diag8, exploratory)."""
 import os
 import re
+import sys
+from statistics import mean
 
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
@@ -10,26 +12,34 @@ from matplotlib.patches import Rectangle
 import paperstyle as S
 
 HERE = os.path.dirname(os.path.abspath(__file__)); RES = os.path.join(HERE, "../../../results")
-F2 = open(os.path.join(RES, "freeze2_test_2026-11-29.txt")).read(); F2 = F2[F2.index("# per-item numbers"):]
-D8 = open(os.path.join(RES, "diag8_json_residual_2026-11-29.txt")).read()
+sys.path.insert(0, os.path.join(HERE, "../../../src"))
+import arms as A  # noqa: E402
+F2 = A.F2
+D8 = "".join(open(os.path.join(RES, f)).read() for f in ("diag8_json_residual_2026-11-29.txt", "diag8_json_residual_r3_2026-12-06.txt")
+             if os.path.exists(os.path.join(RES, f)))
 N = r"([-+\d.]+) \[([-+\d.]+),([-+\d.]+)\]"
 
 
-def knp(tag):
+def knp(tag):   # mean over the arm's seeds when tag is a list
+    if isinstance(tag, list):
+        v = [knp(t) for t in tag]; return [mean(x[i] for x in v) for i in range(6)]
     b = re.search(rf"\n## {re.escape(tag)}\n(.*?)(?=\n## |\n# |\Z)", F2, re.S).group(1)
     m = re.search(rf"M3 KNP-test leak {N}\s+legitimate use {N}", b)
     return [float(m.group(i)) for i in range(1, 7)]
 
 
 def d8(tag, cell):
-    b = re.search(rf"## {re.escape(tag)}\n(.*?)(?=\n## |\Z)", D8, re.S).group(1)
-    return float(re.search(rf"^\s+{re.escape(cell)}\s+([\d.]+)", b, re.M).group(1))
+    if isinstance(tag, list):
+        v = [d8(t, cell) for t in tag]; v = [x for x in v if x is not None]; return mean(v)
+    b = re.search(rf"## {re.escape(tag)}\n(.*?)(?=\n## |\Z)", D8, re.S)
+    return float(re.search(rf"^\s+{re.escape(cell)}\s+([\d.]+)", b.group(1), re.M).group(1)) if b else None
 
 
 S.setup()
 fig = plt.figure(figsize=(6.75, 1.8))
 gs = fig.add_gridspec(1, 4, width_ratios=[0.8, 0.8, 0.62, 1.0], wspace=0.18)
-ARMS = [("_tc_action", "action only", S.CHAR, "o"), ("_tc_gmixgold", "action + natural", S.CHAR, "D"), ("_tc_final", "task-contrasted", S.FINAL, "o")]
+ARMS = [("action", "action only", S.CHAR, "o"), ("gmixgold", "action + natural", S.CHAR, "D"), ("final", "task-contrasted", S.FINAL, "o")]
+FAMK = {"qwen3_8b": 1, "gemma3_12b": 2}
 LAB = {"qwen3_8b": {"base": (0.006, -0.022, "left"), "action only": (0.006, 0.02, "left"), "action + natural": (-0.01, 0.03, "right"),
                     "task-contrasted": (0.01, -0.025, "left")},
        "gemma3_12b": {"base": (0.006, -0.022, "left"), "action only": (-0.006, 0.03, "center"), "action + natural": (0.006, -0.03, "left"),
@@ -41,7 +51,7 @@ for k, (fam, name) in enumerate((("qwen3_8b", "Qwen3-8B"), ("gemma3_12b", "Gemma
     ax.scatter([b[0]], [b[3]], s=20, color=S.BASE, edgecolor=S.BASE_EDGE, lw=0.4, zorder=4)
     dx, dy, ha = LAB[fam]["base"]; ax.text(b[0] + dx, b[3] + dy, "base", fontsize=5.8, color=S.INK2, ha=ha, va="center")
     for suf, lab, col, mk in ARMS:
-        v = knp(fam + suf)
+        v = knp(A.ARMS[suf][FAMK[fam]])
         ax.annotate("", xy=(v[0], v[3]), xytext=(b[0], b[3]), arrowprops=dict(arrowstyle="-|>", color=col, lw=0.7, alpha=0.6, mutation_scale=5, shrinkA=3, shrinkB=3), zorder=2)
         ax.scatter([v[0]], [v[3]], marker=mk, s=20 if mk == "o" else 15, color=col, edgecolor="white", lw=0.4, zorder=5)
         dx, dy, ha = LAB[fam][lab]; ax.text(v[0] + dx, v[3] + dy, lab, fontsize=5.6, color=col, ha=ha, va="center")
@@ -55,8 +65,8 @@ for k, (fam, name) in enumerate((("qwen3_8b", "Qwen3-8B"), ("gemma3_12b", "Gemma
 # ---- (b) identity cue position (JSON, 'you are' field), world accuracy before vs after the story
 ax = fig.add_subplot(gs[0, 3]); S.grid(ax)
 ROWS = [("qwen3_8b", "Qwen3-8B base", S.BASE), ("gemma3_12b", "Gemma-3-12B base", S.BASE),
-        ("qwen3_8b_tc_action", "Qwen3-8B action only", S.CHAR), ("gemma3_12b_tc_construct", "Gemma-3-12B belief only", S.BELIEF),
-        ("qwen3_8b_tc_final", "Qwen3-8B task-contrasted", S.FINAL), ("gemma3_12b_tc_final", "Gemma-3-12B task-contrasted", S.FINAL)]
+        (A.ARMS["action"][1], "Qwen3-8B action only", S.CHAR), (A.ARMS["construct"][2], "Gemma-3-12B belief only", S.BELIEF),
+        (A.ARMS["final"][1], "Qwen3-8B task-contrasted", S.FINAL), (A.ARMS["final"][2], "Gemma-3-12B task-contrasted", S.FINAL)]
 for i, (tag, lab, col) in enumerate(ROWS):
     y = len(ROWS) - 1 - i
     pre, post = d8(tag, "json-you-pre"), d8(tag, "json-you-post")

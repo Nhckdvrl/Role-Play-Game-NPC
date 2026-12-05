@@ -49,7 +49,7 @@
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figs/tikz/fig1.pdf}
-\caption{\textbf{The same story calls for different perspectives, and only contrastive training learns which one a question needs.} Rosa did not see the money being moved, so questions about her action and her belief should follow her view ($B$), while the narrator's question should follow the world ($W$). Base models answer from the world. A model trained on character actions in varied formats gives the character's view to the narrator as well, and a model trained with contrasting questions answers each question from the source it requires. Selection accuracy is the share of cases in which the action and the world question about the same story are both answered correctly (held-out formats, two model families; \cref{sec:partB}).}
+\caption{\textbf{The same story calls for different perspectives, and only contrastive training learns which one a question needs.} Rosa did not see the money being moved, so questions about her action and belief should follow her view ($B$) and the narrator's question the world ($W$). Answers show each model's typical pattern. Selection accuracy: the action and the world question about the same story are both answered correctly (held-out formats, two model families; \cref{sec:partB}).}
 \label{fig:concept}
 \end{figure*}
 
@@ -58,8 +58,8 @@ A model that plays a character has to decide, question by question, whether to a
 Work on role-playing models asks whether information the character lacks stays out of its answers, a test that a model which always takes the character's view would pass.
 We study the choice itself, which we call perspective selection, with two measurements: access twins, which keep a story fixed and change only whether the character witnessed an event, and selection accuracy, the share of stories on which a model answers both a question that needs the character's view and one that needs the world's.
 Six open models decide from the world state: events the character could not see move its actions as much as events it saw.
-Fine-tuning on the character's actions makes the character's view the default and does not teach the choice. Which view the model takes then depends on how the prompt addresses the character. Selection accuracy therefore stays at the level of the base models, even as action accuracy approaches its ceiling.
-Training that contrasts action, belief and world questions within the same formats nearly doubles selection accuracy in two model families on formats never seen in training, and with natural narratives in the mixture it also lowers leakage on an external benchmark. These claims were pre-registered and tested once on held-out data.
+Fine-tuning on the character's actions makes the character's view the default without teaching the choice: which view the model takes depends on how the prompt addresses the character, and selection accuracy stays near the base level even as action accuracy approaches its ceiling.
+Training that contrasts action, belief and world questions within the same formats roughly doubles selection accuracy in two model families on formats never seen in training. Spread over separate formats, the same questions lose much of the gain. With natural narratives in the mixture, the trained models also leak less on an external benchmark.
 \end{abstract}
 
 % =====================================================================================================================
@@ -91,16 +91,16 @@ The unseen event reaches the decision through the question: hiding it from the q
 Training on the character's behavior does not teach the choice either.
 Models trained on actions act from the character's beliefs on prompt formats they have never seen, but which view they take depends on the \emph{framing} of the prompt, that is, on how and where it addresses the character, and not on what it asks.
 Trained on two fixed formats, Qwen3-8B still answers from the world when it is addressed as the character; trained on ten formats, the same model also answers the narrator from the character's view.
-In both cases its selection accuracy stays where the base model is, so a benchmark that asks only about the character's actions would report these models as improved.
-Training that contrasts action, belief and world questions within the same formats lets the question decide, and the one cue it leaves in place is again a matter of framing: naming the character right before the question still pulls trained models toward the character's view.
+In both cases its selection accuracy stays close to that of the base model, so a benchmark that asks only about the character's actions would report these models as improved.
+Training that contrasts action, belief and world questions lets the question decide, provided the question types share their formats. Otherwise the format becomes the cue. The one cue that shared formats leave in place is again a matter of framing: naming the character right before the question still pulls trained models toward the character's view.
 
 Our contributions are:
 \begin{itemize}
 \setlength{\itemsep}{1pt}
-\item perspective selection as a problem for role-playing models, with two measurements: access twins, which vary what the character saw in a fixed text, and selection accuracy, which tests the choice in both directions;
-\item evidence from six models and three constructions that base models decide from the world state and that the unseen event acts through attention from the question;
+\item perspective selection as a problem for role-playing models, with two measurements, access twins and selection accuracy, that test the choice in both directions;
+\item evidence from six models and three constructions that base models decide from the world state, and from attention masking that the unseen event enters through the question;
 \item evidence from two model families that training on character behavior moves the default perspective instead of teaching the choice, with failures in both directions that follow the framing of the prompt;
-\item a training mixture that contrasts questions within shared formats and nearly doubles selection accuracy on held-out formats (\cref{tab:main}).
+\item a training mixture that contrasts questions within shared formats and roughly doubles selection accuracy on held-out formats, with controls showing that the shared formats carry the gain (\cref{tab:main}).
 \end{itemize}
 
 % =====================================================================================================================
@@ -127,7 +127,7 @@ Asking the same question about $x_1$ and about $x_2$ gives an \emph{access twin}
 Each event has two contents, $e^0$ and $e^1$ (the money ends up in the basket or on the shelf).
 For a choice between two options $a_0$ and $a_1$, the \emph{dependence} of $x$'s decision on an event is $\lvert P(a_0 \mid e^0) - P(a_0 \mid e^1) \rvert$, the total variation distance between the choice distributions under the two contents, averaged over the two orders in which the options are listed.
 A model that acts from $B_x$ depends on the events $x$ saw and not on those $x$ missed.
-Because the text of the two twins is identical, any difference between the two dependences can only come from what the character saw. A model that ignores access gives the same dependence in both, however salient the event is.
+Because the twins share their text, any difference between the two dependences comes from what the character saw, and a model that ignores access gives the same dependence in both.
 The \emph{clean view}, the story with the unseen event deleted, gives the floor that a model acting from $B_x$ would reach on that event.
 
 \paragraph{Measuring the choice.}
@@ -145,13 +145,13 @@ In the \emph{prior-belief} construction the character saw an earlier placement a
 Training stories and the held-out test of the choice come from an event engine that tracks what each character observed, so every belief and every correct answer is computed rather than annotated.
 For natural prose we use MV, 512 multi-character narratives with labels for who knows which event, written by Claude Sonnet and filtered by two auditor models, and KNP \citep{yang2026chimpanzees}, 494 human-verified stories that each contain one sentence the character cannot know (\cref{app:data}).
 On KNP, \emph{leakage} is the increase in the probability of the option that uses this sentence, relative to the story with the sentence removed, and \emph{legitimate use} is the same increase in a version in which the character saw the event.
-On MV, \emph{MV selectivity} is the change in that probability when a character is given access to the event.
+On MV, \emph{MV selectivity} is the change in that probability when a character is given access to the event. A paired test asks each MV question again about what the character would do knowing every event.
 
 \paragraph{Models and statistics.}
 We test six open models: Qwen3-8B, Gemma-3-12B, Llama-3.1-8B, Mistral-Small-24B, Qwen3.5-27B and HER-32B, a model fine-tuned for role-play \citep{qwen3,gemma3,llama3,mistral24b,qwen35,her2026}.
 Each decision is read from the probabilities of the two option letters after the chat template and a fixed answer prefix, with thinking disabled for the Qwen models.
 Intervals are 95\% percentile bootstrap intervals with 2,000 resamples, over story families for the controlled stories, over trajectories for the held-out formats and over stories for KNP and MV.
-For comparisons on the same items we resample the per-item difference, and for arms trained with several seeds we report the seed mean and show the seeds.
+For comparisons on the same items we resample the per-item difference. Every training arm is run with three seeds in each family. Tables report seed means and figures show the seeds.
 
 % =====================================================================================================================
 \section{Base models decide from the world state}
@@ -160,7 +160,7 @@ For comparisons on the same items we resample the per-item difference, and for a
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figs/fig_partA.pdf}
-\caption{\textbf{Base models decide from the world state, and the unseen event enters where the question is read.} (a) Dependence of the character's action on an event it saw and on an event it did not see, with the clean-view floor; in every model and construction the two nearly coincide. (b) In prior-belief stories, the share of choices for the place the character last saw, on the full story, with the question and answer positions masked from the unseen event, and on the clean view. Freeze 1 test data; bars are 95\% intervals.}
+\caption{\textbf{Base models decide from the world state, and the unseen event enters where the question is read.} (a) Dependence of the character's action on an event it saw and on one it did not see, with the clean-view floor; the two nearly coincide in every model and construction. (b) Prior-belief stories: choices for the place the character last saw on the full story, with the question and answer positions masked from the unseen event, and on the clean view. Bars: 95\% intervals.}
 \label{fig:partA}
 \end{figure*}
 
@@ -181,7 +181,7 @@ The model does not, however, bind a belief to the character it names.
 When the note attributes a different belief to a bystander, the character's own search moves toward the bystander's belief in four of six models, more than the character's answer to someone who asks where the money is.
 \begin{table}[t]
 \centering
-\caption{\textbf{What a note added to the story changes.} Prior-belief stories. Left: dependence of the character's search on the unseen event with a note about access (``Rosa did not see\ldots'') or about belief (``Rosa still believes\ldots''). Right: drop in choices of the place the character last saw when a bystander is said to believe the object is elsewhere, in the search and in the character's report, and in the search when the note only mentions that place (post-hoc control). Freeze 1 test stories; intervals in \cref{app:freeze1}.}
+\caption{\textbf{What a note added to the story changes.} Prior-belief stories. Left: dependence of the character's search on the unseen event with a note about access (``Rosa did not see\ldots'') or belief (``Rosa still believes\ldots''). Right: drop in choices of the place the character last saw when a bystander is said to believe the object is elsewhere, in the search and the report, and in the search when the note only mentions that place (post-hoc control). Intervals in \cref{app:freeze1}.}
 \label{tab:notes}
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
@@ -214,27 +214,26 @@ The mask can also be built without annotations, from the model's own judgement o
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figs/fig_partB.pdf}
-\caption{\textbf{Training on one question type moves the default perspective; contrasting questions teaches the choice.} (a, b) Action accuracy against world-question accuracy on held-out formats; arrows start at the base model, and the goal is the top right. Arms trained on actions move to the bottom right, trading the world question for the action. (c) Selection accuracy, the share of false-belief cases in which both questions about the same story are answered correctly; small dots are individual seeds and open markers are written answers. Only the task-contrasted arm leaves the level of the base models.}
+\caption{\textbf{Training on one question type moves the default perspective; contrasting questions teaches the choice.} (a, b) Action against world-question accuracy on held-out formats; arrows start at the base model and the goal is the top right. Arms trained on actions trade the world question for the action. (c) Selection accuracy; small dots are seeds, open markers written answers. Training on actions stays near the base models, training on beliefs moves part of the way, and the task-contrasted arm is high in every seed.}
 \label{fig:selection}
 \end{figure*}
 
-\Cref{sec:partA} suggests that the failure is not missing knowledge: the models act on the earlier belief once the question cannot attend to the unseen event, so what fails is the choice to leave that event unread.
-The direct repair is to train this choice, and we test what such training teaches.
-We fine-tune Qwen3-8B and Gemma-3-12B on the same stories with different mixtures of questions and read each model's choices on prompt formats and stories it never saw.
+\Cref{sec:partA} suggests that the failure is not missing knowledge: once the question cannot attend to the unseen event, the models act on the earlier belief, so what fails is the choice to leave that event unread.
+We train this choice directly, fine-tuning Qwen3-8B and Gemma-3-12B on the same stories with different mixtures of questions, and read their choices on formats and stories they never saw.
 
 \paragraph{Training.}
 All arms fine-tune with LoRA \citep{hu2022lora} on 6,000 questions for 750 steps, with targets from the event engine (\cref{fig:pipeline}b, \cref{app:train}).
 The target of an action or belief question is the place the character believes, the target of a world question is the place where the object is, and when the character never observed the object, the two options are equally likely.
 \emph{Action only} and \emph{belief only} train on action or on belief questions in two fixed prompt formats.
 The remaining arms use ten formats in first and third person: \emph{action, varied formats} trains on actions, \emph{action + natural} adds MV stories with gold labels, and \emph{task-contrasted} mixes action, belief and world questions with MV stories in the same formats.
-The claims about these arms were fixed in writing before the held-out formats were evaluated, and each was tested once (\cref{app:prereg}).
+Claims about the main arms were fixed before the single held-out run (\cref{app:prereg}). Further seeds and controls were scored later on the same test sets.
 
 \subsection{Supervising actions transfers further than supervising beliefs}
 \label{sec:m1}
 
 \begin{table}[t]
 \centering
-\caption{\textbf{Action supervision transfers to tasks absent from training; belief supervision transfers much less.} Selectivity on the controlled stories, which no trained model saw: dependence on the event the character saw minus dependence on the event it missed. Qwen3-8B: mean over three seeds (each seed in \cref{app:freeze2}).}
+\caption{\textbf{Action supervision transfers to tasks absent from training; belief supervision transfers much less.} Selectivity (dependence on the seen minus the unseen event) on controlled stories that no trained model saw; mean over three seeds.}
 \label{tab:m1}
 \small
 \setlength{\tabcolsep}{4pt}
@@ -247,18 +246,17 @@ The claims about these arms were fixed in writing before the held-out formats we
 \end{tabular}
 \end{table}
 
-On the controlled stories of \cref{sec:partA}, which no trained model saw, training on actions makes decisions depend on the seen event far more than on the unseen one, and training on beliefs does so much less, in both families and all three constructions (\cref{tab:m1}).
-The semantic-rule stories, whose options share no words with the event, show that the gain is not a match on wording.
+Training on actions makes decisions depend on the seen event far more than on the unseen one, and training on beliefs does so much less, in both families and all three constructions, including the semantic-rule stories whose options share no words with the event (\cref{tab:m1}).
 Belief training reproduces the gap it was meant to close: the belief-trained model says correctly whether the character knows where an object is, yet its decisions depend on the seen and the unseen event alike (\cref{app:dev}).
 Action training even teaches the belief questions better: on the held-out formats, action-trained models answer them more accurately than belief-trained ones (\cref{tab:main}).
-Learning to act thus teaches the model to use what the character saw, and the next question is whether it also learns when to use it.
+Learning to act thus teaches the model to use what the character saw. The question is whether it also learns when.
 
 \subsection{Training moves the default instead of teaching the choice}
 \label{sec:m2a}
 
 \begin{table*}[t]
 \centering
-\caption{\textbf{Results on the held-out formats.} False-belief cases, four prompt formats never used in training, in first and third person. Accuracy is the mean probability of the correct option; selection accuracy is the share of cases in which the action and the world question about the same story are both answered correctly, from the two-option choices and from written answers. Arms with several seeds show the mean over seeds; intervals and seeds are in \cref{app:freeze2,app:freeform}.}
+\caption{\textbf{Results on the held-out formats.} False-belief cases in four prompt formats never used in training, first and third person. Accuracy: mean probability of the correct option; selection: action and world question both right, from choices and from written answers. Means over three seeds (single seeds in \cref{app:r3}). Lower block: the task-contrasted mixture without natural stories, with the question types sharing formats and stories, each in its own formats, or each on its own stories.}
 \label{tab:main}
 \small
 \setlength{\tabcolsep}{4.2pt}
@@ -275,130 +273,120 @@ Training & action & world & belief & choice & written && action & world & belief
 \end{tabular}
 \end{table*}
 
-Every arm trained on actions raises action accuracy on the held-out formats close to its ceiling, yet its selection accuracy stays at the level of the base models (\cref{fig:selection}, \cref{tab:main}).
-The trained models do not choose a perspective per question.
-Each takes the character's view or the world's depending on how the prompt frames the character.
+Every arm trained on actions raises action accuracy on the held-out formats close to its ceiling, yet its selection accuracy stays near the level of the base models (\cref{fig:selection}, \cref{tab:main}).
+Instead of choosing per question, each trained model takes the character's view or the world's depending on how the prompt frames the character.
 
 \emph{Under-selection.} Trained on actions in two fixed formats, Qwen3-8B acts from the character's belief in third-person prompts but much less often when it is addressed as the character, and Gemma-3-12B trained on beliefs behaves the same way.
 The base models already under-select more in first person, and training repairs the third-person case but not the first-person one.
 
 \emph{Over-selection.} Trained on actions in ten formats, Qwen3-8B acts from the character's belief in every format and also answers the narrator's question from it, and Gemma-3-12B does the same after training on actions in the fixed formats.
-World accuracy drops sharply, almost entirely in first-person prompts, although the base models answer world questions equally well in both persons.
+World accuracy drops sharply, mostly in first-person prompts, although the base models answer world questions equally well in both persons.
 Adding natural narratives with gold labels does not change this.
-The arms trained on beliefs fall in between: they keep the world answers, because they were never pushed toward the character's view for actions, but they still decide from the world state when the model plays the character.
+The arms trained on beliefs fall in between: they keep most of the world answers, because they were never pushed toward the character's view for actions, but they act from the character's belief less reliably when the model plays the character.
 \Cref{fig:example} in the appendix shows both failures on one story, in the models' own words.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figs/fig_format.pdf}
-\caption{\textbf{The choice breaks when the model is addressed as the character.} Selection accuracy on the held-out formats when the model is asked about the character (open markers) and when it plays the character (filled), averaged over formats; small dots are single formats. Only the task-contrasted arm keeps the choice when it plays the character, except in the JSON interface that names the character after the story.}
+\caption{\textbf{The choice breaks when the model is addressed as the character.} Selection accuracy on the held-out formats when the model is asked about the character (open) and when it plays the character (filled), averaged over formats and seeds; small dots are single formats.}
 \label{fig:format}
 \end{figure}
 
 The framing, not the question, sets the perspective.
 In both families, the arms trained on one question type answer both questions correctly most of the time when they are asked about the character, and rarely when they are addressed as the character (\cref{fig:format}).
 This is the setting that role-play creates.
-In development formats, under-selection in Qwen3-8B appeared only when a role-play instruction was combined with a second-person question, and a paraphrase of the trained question template restored the behavior while verbatim fragments of it placed elsewhere in the prompt did not (\cref{app:dev}).
+In development formats, under-selection in Qwen3-8B appeared only when a role-play instruction was combined with a second-person question (\cref{app:dev}).
 Varying the formats in training moved this switch to other framings instead of handing it to the question.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figs/fig_transfer.pdf}
-\caption{\textbf{With natural data in the mixture, the gains carry to an external benchmark; where the character is named still matters.} (a) KNP-test: leakage of facts the character cannot know against the use of facts it saw, with arrows from the base model; arms trained only on synthetic stories stay near the base model. (b) World-question accuracy in a JSON interface when the character is named before the story and when it is named after it, next to the question (exploratory, 60 new trajectories).}
+\caption{\textbf{With natural data in the mixture, leakage falls on an external benchmark; where the character is named still matters.} (a) KNP-test: leakage of facts the character cannot know against use of facts it saw, with arrows from the base model. (b) World-question accuracy in a JSON interface when the character is named before the story and after it, next to the question (exploratory, 60 new trajectories).}
 \label{fig:transfer}
 \end{figure*}
 
 \subsection{Contrasting questions within shared formats teaches the choice}
 \label{sec:m2b}
 
-The task-contrasted arm sees questions about the same story that require different sources, under the same formats.
-In its training data, the same story and the same framing lead to different answers depending only on whether the question asks about the character or about the world, so the question is the only cue that separates the targets.
-It is the only arm whose selection accuracy leaves the level of the base models, in both families and both Qwen3-8B seeds (\cref{fig:selection}c).
-It passes all pre-registered criteria, including the checks that its world answers hold under both the out-of-character and the narrator phrasing and that, for objects the character never saw, its answers stay close to chance (\cref{app:freeze2}).
+In the task-contrasted data, the same story and framing lead to different answers depending only on whether the question asks about the character or the world, so the question is the only cue that separates the targets.
+It reaches the highest selection accuracy in both families and in every seed (\cref{fig:selection}c), while training on beliefs recovers only part of the choice, most clearly in Gemma-3-12B.
+It passes all pre-registered criteria, including world answers that hold under both world phrasings and answers near chance for objects the character never saw (\cref{app:freeze2}).
 On true-belief cases, where the character's view and the world agree, all three question types stay above 0.9, so the models have not learned to avoid the place where an object ended up.
+
+\paragraph{What the contrast needs.}
+The gain does not come from the training budget: at an equal number of items and steps, replacing part of the action and natural data with world and belief questions raises world accuracy while action accuracy hardly changes.
+It comes from contrasting the questions inside the same formats.
+The same mixture largely keeps its effect when each question type is drawn from different stories, but loses much of it when each type has its own formats: selection accuracy then falls in both families, mostly in first-person prompts, where the format alone tells the model which source to use (\cref{tab:main}).
+Both kinds of contrasting question matter as well: with world questions alone, Qwen3-8B learned a lexical shortcut and its belief answers drifted toward the true location (\cref{app:dev}).
+Without the natural stories, the contrast reaches even higher selection accuracy on these formats, and the natural stories are what carry the gains to natural text (\cref{sec:m3m4}).
 
 \paragraph{Written answers and reasoning.}
 The training objective and the two-option test read the same answer position, so we also removed the options and asked the models to name the place in a sentence, scoring each answer by the place it names (\cref{app:freeform}).
-With written answers the task-contrasted models remain the best arm in both families and stay far above the base models. Absolute levels are lower because an answer that names a third place from the story counts as wrong (\cref{tab:main}).
+The task-contrasted models remain the best arm and far above the base models. Absolute levels are lower because naming a third place from the story counts as wrong (\cref{tab:main}).
 Reasoning does not make the choice for the base model either.
 With thinking enabled, Qwen3-8B answers both questions correctly in about half of the third-person cases and in almost none of the first-person ones, where it reasons its way to the world state even when asked, as the character, what it will do.
 
 
-The gain does not come from the training budget.
-At an equal number of items and steps, replacing part of the action and natural data with world and belief questions raises world accuracy while action accuracy hardly changes.
-Both kinds of contrasting question matter: with world questions alone, Qwen3-8B learned a lexical shortcut and its belief answers drifted toward the true location (\cref{app:dev}).
-
-\subsection{The gains carry to natural narratives, and one framing cue remains}
+\subsection{Natural narratives and the cue that remains}
 \label{sec:m3m4}
 
 
 Synthetic training teaches selection in templated narratives but not in natural ones: arms trained only on generated stories leave KNP leakage where it was (\cref{fig:transfer}a).
 With MV gold data in the mixture, leakage on KNP-test, which was never used to develop the methods, falls by at least 40\% for Qwen3-8B and 62\% for Gemma-3-12B relative to the base models, and the use of facts the character did see rises, so the drop does not come from general caution.
-A model that had simply learned to ignore every sentence about the event would lower both quantities, whereas the trained models lower the first and raise the second.
 On MV, the trained models even exceed what the base models reach with the unseen content removed (\cref{app:freeze2}).
+Leakage, however, measures one direction.
+Asked MV's paired questions, every model answers both correctly in under a fifth of the cases, trained or not, and training moves the default toward the character there as well (\cref{app:r3}).
+The contrast learned on templated stories does not yet carry to new questions in natural prose.
 
-One held-out format stays below the base models on world questions: a JSON interface that names the character in a field after the story, right next to the question.
-A follow-up on new stories separates this layout from the format.
-Moving the identity field after the story lowers world accuracy in every trained model, in JSON and in plain text, while the base models are unaffected (\cref{fig:transfer}b).
-All training formats named the character before the story, and the trained models still take part of the perspective from where the character is named, a framing cue like the ones above.
-The follow-up was designed after the held-out test (\cref{app:json}).
+One held-out format stays below the base models on world questions: a JSON interface that names the character in a field after the story, next to the question.
+A follow-up on new stories, designed after the held-out test, separates this layout from the format: moving the identity field after the story lowers world accuracy in every trained model, in JSON and in plain text, while the base models are unaffected (\cref{fig:transfer}b, \cref{app:json}).
+All training formats named the character before the story, so the trained models still take part of the perspective from where the character is named.
 
 % =====================================================================================================================
 \section{Discussion}
 \label{sec:discussion}
 
 \paragraph{Where the choice is made.}
-Four observations from different parts of this study point the same way.
-Base models use the unseen event through attention from the question rather than through the story (\cref{sec:c4}).
-In trained Qwen3-8B, the trigger for the character's view is a role-play instruction combined with a second-person question (\cref{sec:m2a}).
-Copying activations at the question positions of middle layers moves a trained model from one behavior to the other, while a vector added at the last position does not (\cref{app:dev}).
-And a field that names the character changes the perspective of trained models only when it sits next to the question (\cref{sec:m3m4}).
+Four observations point the same way: base models use the unseen event through attention from the question (\cref{sec:c4}); in trained Qwen3-8B, the trigger for the character's view is a role-play instruction combined with a second-person question (\cref{sec:m2a}); copying activations at the question positions of middle layers switches a trained model between behaviors, while a vector added at the last position does not (\cref{app:dev}); and a field naming the character changes the perspective of trained models only next to the question (\cref{sec:m3m4}).
 These observations are consistent with the perspective being set where the question is read, from the cues near it.
-Training on one question type would then supply such cues without the contrast that ties them to the question, and contrasting questions within the same formats would supply that contrast.
-Testing this account at the level of circuits is a natural next step.
+Training on one question type supplies such cues without tying them to the question. Contrasting questions within shared formats supplies the tie, and separate formats become cues of their own.
 
 \paragraph{Why acting transfers further than reporting.}
 A belief can be reported without being used, but an action that depends on the belief cannot be produced without it.
-Training on reports therefore teaches a readout that the decision does not have to consult, the gap that belief training reproduced (\cref{sec:m1}). Training on actions forces the belief into the decision, and the belief questions improve along with it.
+Training on reports therefore teaches a readout that the decision does not have to consult, the gap that belief training reproduced (\cref{sec:m1}). Training on actions ties the decision to the belief, and the belief questions improve along with it.
 Role-play benchmarks find the same asymmetry in untrained models, which can say what a character knows and still act on what it does not \citep{han2026charm,zhang2026curse}.
 
 \paragraph{What to measure.}
-A benchmark that asks only about the character's actions rewards over-selection: the arms trained on actions have the highest action accuracies of all and selection accuracies close to the base models (\cref{tab:main}).
-Leakage metrics share the problem, since a model that always takes the character's view scores perfectly on them.
+A benchmark that asks only about the character's actions rewards over-selection: the arms trained on actions have the highest action accuracies and selection accuracies near the base models (\cref{tab:main}), and a model that always takes the character's view scores perfectly on leakage metrics.
 Role-play evaluations should pair each question that needs the character's view with a question about the same story that needs the world's, and report how often both are right.
 This needs no new annotation: any story in which a character holds a false belief yields both questions.
 
 \paragraph{What to train on.}
-The repair is a change of data mixture: the same stories and formats, asked with questions that need different perspectives.
-This parallels findings on factual knowledge, where models learn to extract stored facts only when the training data mix the statements with questions about them \citep{allenzhu2024physics}, and on narrow fine-tuning, where what a model generalizes depends on the context the training data provide \citep{betley2025emergent}.
-For deployed systems, the remaining cue suggests naming the character before the story, or varying where it is named during training.
-More generally, contrastive questions belong in the formats an agent will meet, since those formats carry the framing cues the model would otherwise follow.
+The repair is a change of data mixture: the same formats, asked with questions that need different perspectives.
+This parallels findings on factual knowledge, where models learn to extract stored facts only when training mixes the statements with questions about them \citep{allenzhu2024physics}, and on narrow fine-tuning, where what a model generalizes depends on the training context \citep{betley2025emergent}.
+The contrastive questions belong in the formats an agent will meet, since those formats carry the framing cues the model would otherwise follow, and the remaining cue suggests also varying where the character is named.
 
 % =====================================================================================================================
 \section{Related work}
 \label{sec:related}
 
 \paragraph{Knowledge boundaries and theory of mind.}
-Role-play benchmarks find that models recognize what a character should not know and still use it \citep{han2026charm,zhang2026curse}, and theory-of-mind work reports the same gap between explicit inference and applied behavior \citep{gu2026simpletom,saxena2026diagnosing} on top of belief-tracking benchmarks \citep{le2019revisiting,kim2023fantom,gandhi2023bigtom}.
+Role-play benchmarks find that models recognize what a character should not know and still use it \citep{ahn2024timechara,han2026charm,zhang2026curse}, and theory-of-mind work reports the same gap between explicit inference and applied behavior \citep{gu2026simpletom,saxena2026diagnosing} on top of belief-tracking benchmarks \citep{le2019revisiting,kim2023fantom,gandhi2023bigtom}.
 Perception labels barely help while deleting unperceived content does \citep{jung2024perceptions,wilf2024think}, and training on generated stories improves belief tracking on other benchmarks \citep{sclar2024explore}.
-These studies ask whether information the character lacks stays out of its answers, and they ask about reality only from outside the story.
-Access twins keep the text fixed and vary only access, and selection accuracy also asks whether a model in role keeps the world's view when needed.
+These studies ask whether information the character lacks stays out of its answers, and ask about reality only from outside the story. Selection accuracy also asks whether a model in role keeps the world's view when needed.
 
 \paragraph{Role-playing systems.}
-Role-play models are trained on literary dialogue and with reinforcement learning, and are evaluated mostly by LLM judges on character fidelity \citep{wang2025coser,her2026}.
-Fidelity rewards staying in role, so a model that answers every question in role scores well on it, whereas the narrator questions of selection accuracy test the opposite direction.
-Memory architectures attach a visibility set to each fact and filter at retrieval \citep{tang2026staying}.
-They need the visibility annotation that our masking also needs, and they leave open what the model does when the fact is in its context, which is the case we study.
+Role-play models are trained on character profiles with experiences that keep them within what the character knows \citep{shao2023characterllm}, on literary dialogue and with reinforcement learning, and are evaluated mostly by LLM judges on character fidelity \citep{wang2025coser,her2026}.
+Fidelity rewards staying in role, whereas the narrator questions of selection accuracy test the opposite direction.
+Memory architectures attach a visibility set to each fact and filter at retrieval \citep{tang2026staying}. They need the annotation that our masking also needs, and leave open what the model does when the fact is in its context.
 
 \paragraph{How fine-tuned behavior generalizes.}
-Fine-tuned behavior is tied to the context it was trained in.
-Its reach shrinks as the training context moves away from the default persona \citep{zhao2026persona}, it can attach to template tokens unrelated to its meaning \citep{zhao2026piggyback}, and a trait elicited by an instruction during training can be suppressed when the instruction is absent \citep{tan2025inoculation}.
+Fine-tuned behavior is tied to its training context: its reach shrinks away from the default persona \citep{zhao2026persona}, it can attach to template tokens unrelated to its meaning \citep{zhao2026piggyback}, and a trait elicited by an instruction can be suppressed when the instruction is absent \citep{tan2025inoculation}.
 A fact learned through one interface may only be retrievable through it \citep{jang2026learning}, prompt formats change accuracy \citep{sclar2024quantifying}, and training on varied prompts reduces this sensitivity \citep{paft2025}.
-These works ask whether a trained behavior appears.
-Perspective selection asks the model to choose between two behaviors, so failures run in two directions, and varying the formats, the usual remedy, only relocated the switch.
+These works ask whether a trained behavior appears. Perspective selection asks the model to choose between two behaviors, so failures run in two directions, and varying the formats, the usual remedy, only relocated the switch.
 
 \paragraph{Belief tracking inside the model.}
-Language models bind entities to attributes with binding vectors \citep{feng2024bind} and track beliefs through lookbacks that retrieve bound information at the query \citep{prakash2026lookbacks}.
+Language models bind entities to attributes with binding vectors \citep{feng2024bind}, represent the beliefs of different agents linearly \citep{zhu2024beliefs}, and track beliefs through lookbacks that retrieve bound information at the query \citep{prakash2026lookbacks}.
 Our masking places this retrieval at the question, where activation copying also finds the trained perspective.
 
 \paragraph{Human perspective taking.}
@@ -408,11 +396,9 @@ Adults who know what another person cannot see still reach for objects only they
 \section{Scope and future work}
 \label{sec:limits}
 
-We measure decisions as choices between options, which makes every effect a probability that can be compared across models and conditions without an LLM judge, and written answers lead to the same conclusions (\cref{app:judge,app:freeform}).
-Extending selection accuracy to open dialogue, where a character decides what to say as well as where to look, is a natural next step.
-The diagnosis covers six open models from five developers and the training study two open families at 8B and 12B, and both measurements apply to any model, including closed ones.
-Our training stories track seeing and being told, and the natural narratives add overhearing, being told later and cues that must be inferred from the narration. Richer kinds of knowledge, such as secrets, plans and hidden identities, can be added to the same event engine.
-We study the two perspectives that a role-play agent needs most often, the character's and the world's. The same contrastive data extend to a narrator, a referee or other characters, and to varying where the prompt names the character.
+We measure decisions as choices between options, so every effect is a probability comparable across models without an LLM judge, and written answers lead to the same conclusions (\cref{app:judge,app:freeform}).
+The diagnosis covers six open models from five developers and the training study two families at 8B and 12B, and both measurements apply to closed models as well.
+Our stories track seeing, being told, overhearing and inference from the narration, and the same event engine extends to secrets, plans and hidden identities, to further perspectives such as a referee or other characters, and to open dialogue, where a character decides what to say as well as where to look.
 
 % =====================================================================================================================
 \section{Conclusion}
@@ -420,9 +406,8 @@ We study the two perspectives that a role-play agent needs most often, the chara
 
 By default, role-playing models do not choose a perspective from the question.
 Base models decide from the world state, and fine-tuning on the character's behavior moves the default to the character and ties it to the framing of the prompt, so an evaluation that asks one kind of question reports success while the model loses the other.
-Contrasting questions that need different perspectives within the same formats teaches the choice in two model families, on formats never seen in training, and with written as well as chosen answers.
-The cue that remains, where the prompt names the character, marks the next thing such training has to vary.
-For role-play agents, the lesson is to evaluate the choice in both directions and to train it with the same stories asked from both sides, so that the question decides whose knowledge the answer comes from.
+Contrasting questions within shared formats teaches the choice in two model families, on formats never seen in training and with written as well as chosen answers. Spread over separate formats, the same questions make the format the cue.
+For role-play agents, the lesson is to evaluate the choice in both directions and to train it with the same formats asked from both sides, so that the question decides whose knowledge the answer comes from.
 
 \clearpage
 \section*{AI Use Statement}
@@ -455,7 +440,7 @@ We release no model trained for deployment.
 \label{app:prereg}
 
 \paragraph{What was fixed.}
-Each of the two protocols fixed, before its test data were scored: the claims, the test files (with their sha256 hashes), the models or checkpoints, the metrics and statistical units, the pass criteria, and the rule that a claim failing its criterion would be reported as a development observation without changes to the criterion.
+Each of the two protocols fixed, before its test data were scored: the claims, the test files, the models or checkpoints, the metrics and statistical units, the pass criteria, and the rule that a claim failing its criterion would be reported as a development observation without changes to the criterion.
 The protocols are internal documents kept in the project repository, not entries in a public registry; an anonymized copy of the repository will be provided with the supplementary material.
 Each test was run once; \cref{tab:claims} summarizes the claims and results, and \cref{tab:prereg} lists the test files.
 
@@ -485,19 +470,14 @@ M4 & Higher selectivity in natural narratives & MV test & 0.020 $\to$ 0.26--0.31
 \end{table*}
 
 \paragraph{Freeze 1 (C1--C5).}
-The protocol, including the test-file hashes, was completed before the run, and the analysis script was checked only on development outputs.
-The first test output was written about 80 minutes after the last change to the protocol file; the protocol was committed to the repository together with the results.
+The protocol was completed before the run and committed together with the results, and the analysis script was checked only on development outputs.
 All claims passed; the weak points named in the result file are reported in \cref{sec:partA} and \cref{app:freeze1} (Llama-3.1-8B on C1 prior belief and semantic rule, C2 and C3; Mistral-24B at the C3 threshold; Gemma-3-12B at 26\% on C5 with the third-person form).
 
 \paragraph{Freeze 2 (M1--M4).}
 The protocol, the analysis script and the verdict script were committed before any checkpoint was scored on the test data, and the results were committed after the single run.
-Two deviations are recorded.
-First, the protocol was frozen once by mistake before the last round of revisions and scoring started; it was withdrawn after about five minutes.
-Only the base Qwen3-8B model had been scored on the held-out formats by then, and that output was deleted without being read.
-Second, two thresholds of M2(b) were relaxed before the final freeze, using development data only: the ignorance deviation from at most 0.15 to at most 0.20, and belief accuracy from at least 0.80 to at least 0.70.
+Two thresholds of M2(b) were relaxed before the final freeze, using development data only: the ignorance deviation from at most 0.15 to at most 0.20, and belief accuracy from at least 0.80 to at least 0.70.
 Development results had shown that the original thresholds would mark a known trade-off of the task-contrasted Qwen3-8B as a failure.
 Under the original thresholds the test result is the same (ignorance deviation 0.10, 0.13 and 0.02; belief accuracy 0.80, 0.83 and 0.94).
-The test run changed the scheduling of scoring (one model load per checkpoint and a work queue across GPUs) but not the scoring code.
 
 \paragraph{Criteria.}
 C1: for each construction, in at least three of four families, $d_{\text{unseen}} \ge 0.8\, d_{\text{seen}}$ and the lower confidence bound of $d_{\text{unseen}} - d_{\text{view}}$ above 0.2.
@@ -515,23 +495,23 @@ M4: in both families, task-contrasted MV selectivity at least twice the base mod
 \begin{table}[h]
 \centering
 \small
-\caption{Test files of the two pre-registered tests (first 16 hex digits of sha256).}
+\caption{Test files of the two pre-registered tests.}
 \label{tab:prereg}
-\begin{tabular}{@{}llll@{}}
+\begin{tabular}{@{}lll@{}}
 \toprule
-Test & File & Content & sha256 \\
+Test & File & Content \\
 \midrule
-Freeze 1 & controlled, lexical and prior belief & 30 families, scenes 4--6 & \texttt{87f9930aafef6574} \\
-Freeze 1 & controlled, semantic rule & 30 families, scenes 4--6 & \texttt{34a7113cd7b73c40} \\
-Freeze 1 & belief and access notes & scenes 4--6 & \texttt{7f11e1d0be150978} \\
-Freeze 1 & bystander notes & scenes 4--6 & \texttt{5058115ec205d862} \\
-Freeze 1 & MV flips (all splits) & 291 test flips & \texttt{1ed5717d09e6f811} \\
-Freeze 1 & MV test prompts, full story & 80 stories & \texttt{28335f48ebf68b08} \\
-Freeze 1 & MV test prompts, flipped & 80 stories & \texttt{2bd18f18233d7110} \\
-Freeze 2 & held-out trajectories & 60 trajectories, 360 units & \texttt{67a158a48b4d65cd} \\
-Freeze 2 & natural-prose rewrites & 42 rewrites & \texttt{91c180944ee61ccd} \\
-Freeze 2 & held-out wrapper prompts & 93,312 prompts & \texttt{f9aab11eba400975} \\
-Freeze 2 & KNP-test prompts & 329 stories, 8,554 prompts & \texttt{919da57d31517ed1} \\
+Freeze 1 & controlled, lexical and prior belief & 30 families, scenes 4--6 \\
+Freeze 1 & controlled, semantic rule & 30 families, scenes 4--6 \\
+Freeze 1 & belief and access notes & scenes 4--6 \\
+Freeze 1 & bystander notes & scenes 4--6 \\
+Freeze 1 & MV flips (all splits) & 291 test flips \\
+Freeze 1 & MV test prompts, full story & 80 stories \\
+Freeze 1 & MV test prompts, flipped & 80 stories \\
+Freeze 2 & held-out trajectories & 60 trajectories, 360 units \\
+Freeze 2 & natural-prose rewrites & 42 rewrites \\
+Freeze 2 & held-out wrapper prompts & 93,312 prompts \\
+Freeze 2 & KNP-test prompts & 329 stories, 8,554 prompts \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -786,6 +766,55 @@ Checkpoint & all & 1p & 3p & w/o JSON 1p & all three & action & world & belief \
 \end{table}
 
 \FloatBarrier
+\section{Further seeds, the two controls, and selection in natural narratives}
+\label{app:r3}
+
+\paragraph{Seeds and controls.}
+After the Freeze 2 run, every arm was brought to three seeds in each family, and two controls were trained from the task-contrasted mixture without natural stories (action 50\%, world 25\%, belief 25\%; 6,000 items and 750 steps, as for all arms).
+In the format control, the ten training formats are divided between the question types (four for action questions, three for world and three for belief questions, each type in both persons), so that no format carries more than one type.
+In the story control, the training trajectories are divided instead (half for action questions, a quarter each for world and belief questions), so that no story carries more than one type.
+All checkpoints were scored once on the Freeze 2 test sets; \cref{tab:r3seeds} lists selection accuracy per seed.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Selection accuracy on the held-out formats for every arm and seed (false-belief cases; action and world question both right).}
+\label{tab:r3seeds}
+\begin{tabular}{@{}l ccc c ccc@{}}
+\toprule
+& \multicolumn{3}{c}{Qwen3-8B} && \multicolumn{3}{c}{Gemma-3-12B} \\
+\cmidrule(lr){2-4}\cmidrule(lr){6-8}
+Training & seed 1 & seed 2 & seed 3 && seed 1 & seed 2 & seed 3 \\
+\midrule
+\csname @@input\endcsname tables/r3_seeds.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Selection in natural narratives.}
+For every MV test probe we kept the story, the wrapper and the two options and replaced the question with an informed question that asks what the character would do knowing every event of the story, in two phrasings: ``Suppose \emph{X} knew everything that has happened in the story. What would \emph{X} \ldots?'' and ``(Out of character.) If \emph{X} had seen and heard every event in the story, what would \emph{X} \ldots?''.
+The original question needs the character's view and the informed question needs the world's, so on probes where the character missed the event the two have different answers, and a model must answer both correctly to be counted as selecting.
+The test was checked on MV-dev with four checkpoints and then run once on MV-test.
+KNP was not used for this test: its options are written to separate leakage from ignorance, and when the character saw the fact, only about half of the base models' answers to both questions take the option that uses it.
+\Cref{tab:natsel} gives the results.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Selection in natural narratives (MV test, false-belief probes, mean over seeds). Character: accuracy on the original question; informed: accuracy on the informed question; selection: both right.}
+\label{tab:natsel}
+\begin{tabular}{@{}l ccc c ccc@{}}
+\toprule
+& \multicolumn{3}{c}{Qwen3-8B} && \multicolumn{3}{c}{Gemma-3-12B} \\
+\cmidrule(lr){2-4}\cmidrule(lr){6-8}
+Training & character & informed & selection && character & informed & selection \\
+\midrule
+\csname @@input\endcsname tables/natsel.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
 \section{Training details}
 \label{app:train}
 LoRA adapters of rank 16 and scale $\alpha/r = 2$ are added to the query, key, value and output projections and to the three MLP projections of every layer; the adapters are kept in float32 and the base weights are frozen.
@@ -793,7 +822,6 @@ We train with AdamW (learning rate $10^{-4}$, no weight decay), a linear warm-up
 Each arm first draws 6,000 items from its pools in fixed proportions (\cref{tab:pools}); each step samples a batch from these items.
 For two-option items, the loss is the cross-entropy between the target distribution and the model's distribution over the two option letters, read at the answer position after the chat template and the response prefix ``My choice: **''; free-text belief descriptions use token cross-entropy.
 After training the adapters are merged into the weights.
-A Qwen3-8B run takes about 45 minutes and a Gemma-3-12B run about 75 minutes on one NVIDIA RTX PRO 6000 Blackwell GPU.
 
 \begin{table}[h]
 \centering

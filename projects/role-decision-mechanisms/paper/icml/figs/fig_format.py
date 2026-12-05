@@ -3,6 +3,7 @@ addressed as the character (first person), on the held-out formats (post hoc fro
 src/analyze_selection_by_format.py).  Dumbbells show the person contrast directly; small dots are single formats."""
 import os
 import re
+import sys
 from statistics import mean
 
 import matplotlib.pyplot as plt
@@ -11,14 +12,19 @@ from matplotlib.lines import Line2D
 import paperstyle as S
 
 HERE = os.path.dirname(os.path.abspath(__file__)); RES = os.path.join(HERE, "../../../results")
-T = open(os.path.join(RES, "selection_by_format_2026-12-05.txt")).read()
+sys.path.insert(0, os.path.join(HERE, "../../../src"))
+import arms as A  # noqa: E402
+T = "".join(open(os.path.join(RES, f)).read() for f in ("selection_by_format_2026-12-05.txt", "selection_by_format_r3_2026-12-06.txt")
+            if os.path.exists(os.path.join(RES, f)))
 KINDS = ["script", "json", "groupchat", "questlog"]
-ARMS = [("base", S.BASE, "o", [""]), ("action only", S.CHAR, "o", ["_tc_action"]), ("action, varied", S.CHAR, "D", ["_tc_wrapdiv"]),
-        ("belief only", S.BELIEF, "^", ["_tc_construct"]), ("task-contrasted", S.FINAL, "o", ["_tc_final", "_tc_final_s2"])]
+# (label, colour, marker, {family: tags}); three seeds per arm (src/arms.py)
+ARMS = [(lab, col, mk, {"qwen3_8b": A.ARMS[k][1], "gemma3_12b": A.ARMS[k][2]}) for lab, col, mk, k in
+        (("base", S.BASE, "o", "base"), ("action only", S.CHAR, "o", "action"), ("action, varied", S.CHAR, "D", "wrapdiv"),
+         ("belief only", S.BELIEF, "^", "construct"), ("task-contrasted", S.FINAL, "o", "final"))]
 
 
 def vals(tag, person):
-    b = re.search(rf"## {tag}\n(.*?)(?=\n## |\Z)", T, re.S)
+    b = re.search(rf"## {re.escape(tag)}\n(.*?)(?=\n## |\Z)", T, re.S)
     return [float(re.search(rf"{k}-{person} ([\d.]+)", b.group(1)).group(1)) for k in KINDS] if b else None
 
 
@@ -30,7 +36,7 @@ for ax, (fam, name) in zip(axs, (("qwen3_8b", "Qwen3-8B"), ("gemma3_12b", "Gemma
         y = len(ARMS) - 1 - i
         per = {}
         for p in ("p3", "p1"):
-            runs = [v for v in (vals(fam + s, p) for s in sufs) if v]
+            runs = [v for v in (vals(t, p) for t in sufs[fam]) if v]
             per[p] = [mean(r[k] for r in runs) for k in range(len(KINDS))]
         m3, m1 = mean(per["p3"]), mean(per["p1"])
         ax.plot([m1, m3], [y, y], color=S.line(col), lw=1.1, alpha=0.55, zorder=2, solid_capstyle="round")

@@ -1,9 +1,9 @@
 """Main-text table: selectivity on the controlled stories after training (Freeze 2, M1): dependence on the seen event minus
-dependence on the unseen event.  Qwen3-8B arms: mean over three seeds with the range.  -> paper/icml/tables/m1.tex"""
+dependence on the unseen event.  Trained arms: mean over three seeds (src/arms.py).  -> paper/icml/tables/m1.tex"""
 import re
 from statistics import mean
 
-F2 = open("results/freeze2_test_2026-11-29.txt").read(); F2 = F2[F2.index("# per-item numbers"):]
+from arms import ARMS, F2
 
 
 def sel(tag, c):
@@ -12,9 +12,8 @@ def sel(tag, c):
 
 
 f2 = lambda x: "0.00" if f"{x:.2f}" == "-0.00" else f"{x:.2f}"
-ROWS = [("Qwen3-8B", [("base", ["qwen3_8b"]), ("trained on beliefs", ["qwen3_8b_tc_construct", "qwen3_8b_tc_construct_qwen3_8b_s2", "qwen3_8b_tc_construct_qwen3_8b_s3"]),
-                      ("trained on actions", ["qwen3_8b_tc_action", "qwen3_8b_tc_action_qwen3_8b_s2", "qwen3_8b_tc_action_qwen3_8b_s3"])]),
-        ("Gemma-3-12B", [("base", ["gemma3_12b"]), ("trained on beliefs", ["gemma3_12b_tc_construct"]), ("trained on actions", ["gemma3_12b_tc_action"])])]
+ROWS = [(fam, [("base", ARMS["base"][k]), ("trained on beliefs", ARMS["construct"][k]), ("trained on actions", ARMS["action"][k])])
+        for fam, k in (("Qwen3-8B", 1), ("Gemma-3-12B", 2))]
 out = []
 for fam, arms in ROWS:
     if out:

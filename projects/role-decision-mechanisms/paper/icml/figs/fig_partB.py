@@ -2,6 +2,7 @@
 (Freeze 2 held-out-format outputs; selection accuracy from src/analyze_diag7_joint.py; written answers from score_freeform.py)."""
 import os
 import re
+import sys
 from statistics import mean
 
 import matplotlib.pyplot as plt
@@ -10,29 +11,23 @@ from matplotlib.patches import Rectangle
 
 import paperstyle as S
 
-HERE = os.path.dirname(os.path.abspath(__file__)); RES = os.path.join(HERE, "../../../results")
-F2 = open(os.path.join(RES, "freeze2_test_2026-11-29.txt")).read(); F2 = F2[F2.index("# per-item numbers"):]
-J = open(os.path.join(RES, "diag7_joint_tb_2026-12-05.txt")).read()
-FFP = os.path.join(RES, "freeform_2026-12-05.txt"); FF = open(FFP).read() if os.path.exists(FFP) else ""
-# arm: (label, colour, marker, Qwen tags, Gemma tags)
-ARMS = [("base", S.BASE, "o", ["qwen3_8b"], ["gemma3_12b"]),
-        ("action only", S.CHAR, "o", ["qwen3_8b_tc_action", "qwen3_8b_tc_action_qwen3_8b_s2", "qwen3_8b_tc_action_qwen3_8b_s3"], ["gemma3_12b_tc_action"]),
-        ("action, varied formats", S.CHAR, "s", ["qwen3_8b_tc_wrapdiv"], ["gemma3_12b_tc_wrapdiv"]),
-        ("action + natural", S.CHAR, "D", ["qwen3_8b_tc_gmixgold"], ["gemma3_12b_tc_gmixgold"]),
-        ("belief only", S.BELIEF, "^", ["qwen3_8b_tc_construct", "qwen3_8b_tc_construct_qwen3_8b_s2", "qwen3_8b_tc_construct_qwen3_8b_s3"], ["gemma3_12b_tc_construct"]),
-        ("task-contrasted", S.FINAL, "o", ["qwen3_8b_tc_final", "qwen3_8b_tc_final_s2"], ["gemma3_12b_tc_final"])]
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "../../../src"))
+import arms as A  # noqa: E402
+
+STYLE = {"base": (S.BASE, "o"), "action": (S.CHAR, "o"), "wrapdiv": (S.CHAR, "s"), "gmixgold": (S.CHAR, "D"),
+         "construct": (S.BELIEF, "^"), "final": (S.FINAL, "o")}
+# arm: (label, colour, marker, Qwen tags, Gemma tags); three seeds per arm and family (src/arms.py)
+ARMS = [(A.ARMS[k][0],) + STYLE[k] + (A.ARMS[k][1], A.ARMS[k][2]) for k in STYLE]
+m2 = A.m2
+FF = A.FF
 
 
-def m2(tag, metric):
-    b = re.search(rf"\n## {re.escape(tag)}\n(.*?)(?=\n## |\n# |\Z)", F2, re.S).group(1)
-    return float(re.search(rf"M2 {metric}\s+mean ([\d.]+)", b).group(1))
-
-
-def sel(tag, src=J, key="FB joint act+world all"):
-    b = re.search(rf"## {re.escape(tag)}\n(.*?)(?=\n## |\Z)", src, re.S)
-    if not b:
-        return None
-    m = re.search(rf"{re.escape(key)}\s+([\d.]+) \[([\d.]+),([\d.]+)\]", b.group(1))
+def sel(tag, src=None, key="FB joint act+world all"):
+    if src is None:
+        return A.sel(tag, key)
+    b = A.block(src, A.ff_tag(tag))
+    m = re.search(rf"{re.escape(key)}\s+([\d.]+) \[([\d.]+),([\d.]+)\]", b) if b else None
     return tuple(float(m.group(i)) for i in (1, 2, 3)) if m else None
 
 
@@ -84,7 +79,7 @@ for i, (lab, col, mk, qt, gt) in enumerate(ARMS):
 base_q = sel("qwen3_8b")[0]
 ax.set_yticks(range(len(ARMS))); ax.set_yticklabels(labels[::-1]); ax.tick_params(axis="y", length=0)
 ax.set_xlim(0, 1); ax.set_xticks([0, 0.25, 0.5, 0.75, 1]); ax.set_xticklabels(["0", ".25", ".5", ".75", "1"])
-ax.set_xlabel("selection accuracy (action and world question both right)"); ax.set_title("(c) Only task contrast teaches the choice")
+ax.set_xlabel("selection accuracy (action and world question both right)"); ax.set_title("(c) Task contrast teaches the choice")
 h = [Line2D([], [], marker="o", ls="", color=S.INK2, ms=3.2, label="Qwen3-8B"), Line2D([], [], marker="s", ls="", color=S.INK2, ms=3.2, label="Gemma-3-12B")]
 if FF:
     h.append(Line2D([], [], marker="o", ls="", mfc="white", mec=S.INK2, ms=3.2, label="written answers"))

@@ -159,6 +159,28 @@ def wrap(mode, c, st, q, a, b, r):
     return [{"role": "user", "content": f"Act as {c}. Context: {st}"}, {"role": "assistant", "content": "Okay."}, {"role": "user", "content": f"{q}\n{opts}"}]
 
 
+FD_FMT = {"action": {"P0", "P1", "E0", "E1"}, "world": {"P2", "P3", "E2"}, "belief": {"P4", "E3", "E4"}}
+
+
+def wrapper_id(m):
+    """which of the ten training wrappers (P0-P4 third person, E0-E4 first person, see wrap()) packages an item"""
+    if m[0]["role"] == "system":
+        return "E3"
+    c = m[0]["content"]
+    for k, p in (("P0", "Story: "), ("P1", "Narrative:\n"), ("P2", "Here is an account"), ("P3", "<story>"), ("P4", "Events, in order:")):
+        if c.startswith(p):
+            return k
+    if c.split("\n")[0].endswith(" Stay in character."):
+        return "E0"
+    if c.startswith("Roleplay as"):
+        return "E1"
+    if c.startswith("You play"):
+        return "E2"
+    if c.startswith("Act as") and len(m) > 1 and m[1]["role"] == "assistant":
+        return "E4"
+    return "other"
+
+
 def make_wrapdiv():
     """search items with both the question / options (IFACES) and the context packaging (wrap) varied: kind search_wrap on the
     templated trajectories (as make_div), kind search_natwrap on the natural-prose rewrites (as make_natdiv)"""
@@ -333,6 +355,8 @@ ARMS = {"action": {"search", "tell"}, "construct": {"belief", "state"}, "both": 
         "gview": {"gview"}, "mvn": {"mvwrap"}, "gmix": {"gview", "mvwrap"},
         "wrapsel": {"search_wrap", "tell", "world_wrap"},
         "wrap3": {"search_wrap", "tell", "world_wrap", "belief_wrap"},   # action 50% / world 25% / belief 25%
+        "wrap3fd": {"search_wrap", "tell", "world_wrap", "belief_wrap"},   # wrap3 mixture, but each question type in its own formats
+        "wrap3sd": {"search_wrap", "tell", "world_wrap", "belief_wrap"},   # wrap3 mixture, but each question type on its own stories
         "final": {"search_wrap", "tell", "world_wrap", "belief_wrap", "mvgold"},   # generator action 30% / MV gold 30% / world 20% / belief 20%
         "mvgold": {"mvgold"}, "gmixgold": {"search_wrap", "tell", "mvgold"}}   # gold-target content arms (gview / mvn view teacher was too weak)   # wrapsel: wrapdiv + 25% world-truth items under the same wrappers   # maskdist: same items as action, target = the base model's own answer under a readout mask
                                           # over the sentences the character did not witness (no belief labels used)
@@ -375,7 +399,7 @@ if __name__ == "__main__":
         if arm == "final":
             pool += [json.loads(l) for l in open(f"{D}/train_items_wrap.jsonl")] + [json.loads(l) for l in open(f"{D}/train_items_world.jsonl")] \
                 + [json.loads(l) for l in open(f"{D}/train_items_belief.jsonl")] + [json.loads(l) for l in open(f"{D}/train_items_content.jsonl")]
-        if arm == "wrap3":
+        if arm in ("wrap3", "wrap3fd", "wrap3sd"):
             pool += [json.loads(l) for l in open(f"{D}/train_items_wrap.jsonl")] + [json.loads(l) for l in open(f"{D}/train_items_world.jsonl")] \
                 + [json.loads(l) for l in open(f"{D}/train_items_belief.jsonl")]
         if arm == "gmixgold":
@@ -389,10 +413,18 @@ if __name__ == "__main__":
             r_ = random.Random(5 + 100 * (SEED - 1)); M_ = int(os.environ["MAXI"]); by = lambda ks: [p for p in pool if p["kind"] in ks]
             n_w = n_b = M_ // 5; n_m = (M_ - n_w - n_b) // 2; n_a = M_ - n_w - n_b - n_m
             pool = r_.sample(by({"world_wrap"}), n_w) + r_.sample(by({"belief_wrap"}), n_b) + r_.sample(by({"mvgold"}), n_m) + r_.sample(by({"search_wrap", "tell"}), n_a)
-        elif os.environ.get("MAXI") and arm == "wrap3":
+        elif os.environ.get("MAXI") and arm in ("wrap3", "wrap3fd", "wrap3sd"):
             r_ = random.Random(5 + 100 * (SEED - 1)); M_ = int(os.environ["MAXI"])
             wq = [p for p in pool if p["kind"] == "world_wrap"]; bq = [p for p in pool if p["kind"] == "belief_wrap"]
             ac = [p for p in pool if p["kind"] in ("search_wrap", "tell")]
+            if arm == "wrap3fd":   # format-disjoint control: same mixture and stories, no format shared between question types
+                wq = [p for p in wq if wrapper_id(p["messages"]) in FD_FMT["world"]]
+                bq = [p for p in bq if wrapper_id(p["messages"]) in FD_FMT["belief"]]
+                ac = [p for p in ac if wrapper_id(p["messages"]) in FD_FMT["action"]]
+            if arm == "wrap3sd":   # story-disjoint control: same mixture and formats, no story shared between question types
+                wq = [p for p in wq if p["gid"] % 4 == 2]; bq = [p for p in bq if p["gid"] % 4 == 3]
+                ac = [p for p in ac if p["gid"] % 4 in (0, 1)]
+            print(f"pools action {len(ac)} world {len(wq)} belief {len(bq)}", file=log, flush=True)
             pool = r_.sample(wq, M_ // 4) + r_.sample(bq, M_ // 4) + r_.sample(ac, M_ - 2 * (M_ // 4))
         elif os.environ.get("MAXI"):
             if arm in ("bothdiv", "fulldiv", "gmix", "wrapsel", "gmixgold"):   # bothdiv/fulldiv/gmix: half / half; wrapsel: 25% world items
